@@ -205,6 +205,19 @@ class GuideFlowTests(unittest.TestCase):
         self.assertEqual(g.status, 'SUMMARY')
 
 
+class SavedGuideTests(unittest.TestCase):
+    def test_saved_guide_gives_the_checks_without_any_network(self):
+        from probe_guide import SavedGuideProvider
+        from demo_board import draw_charger_board
+        with tempfile.TemporaryDirectory() as tmp, mock.patch('urllib.request.urlopen', side_effect=AssertionError('network used')):
+            g = GuideSession(tmp, SavedGuideProvider(FIXTURE), demo_photo=draw_charger_board())
+            g.acknowledge_safety(); g.import_photo(g.demo_photo, 'board.png'); g.give_consent(g.photo_sha256)
+            checks = g.propose()
+            self.assertEqual(len(checks), 5)
+            self.assertTrue(all(c.source == 'SAVED_GUIDE' for c in checks))
+            self.assertEqual(g.state()['provider']['name'], 'SAVED_GUIDE')
+
+
 class FakeHTTPResponse:
     def __init__(self, data): self.data = data
     def read(self): return self.data

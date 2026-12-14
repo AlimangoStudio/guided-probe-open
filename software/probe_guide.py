@@ -341,6 +341,11 @@ class FakeProvider:
         return json.loads(self.fixture.read_text(encoding='utf-8'))
 
 
+class SavedGuideProvider(FakeProvider):
+    """A guide a person prepared earlier for one board photo. No network; the validator still applies."""
+    name = 'SAVED_GUIDE'
+
+
 class OpenAIProvider:
     """Sends ONLY the image and the fixed PROMPT. The key is read from OPENAI_API_KEY and never logged."""
     name = 'OPENAI'

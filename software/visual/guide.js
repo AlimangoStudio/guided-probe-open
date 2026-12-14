@@ -46,6 +46,25 @@ function drawMarkers(pairs){
   const layer=$('markers');layer.replaceChildren();
   for(const [color,p,label] of pairs){if(!p)continue;const m=el('div',null,'marker '+color);const pos=markerPos(p);m.style.left=pos.left;m.style.top=pos.top;
     m.title=label||'';m.appendChild(el('span',color==='red'?'RED':'BLACK'));layer.appendChild(m);}
+  applyZoom(pairs);
+}
+// While reading, zoom the photo onto the two probe points so a beginner can see exactly where they are.
+let zoomOff=false;
+function zoomFor(red,black){
+  if(!red||!black)return null;
+  const d=Math.hypot(red.x-black.x,red.y-black.y),k=Math.max(1,Math.min(6,0.22/Math.max(d,0.001)));
+  return {k,mx:(red.x+black.x)/2,my:(red.y+black.y)/2};
+}
+function applyZoom(pairs){
+  const frame=$('frame'),btn=$('zoom-toggle'),reading=!!(S&&S.current);
+  if(!frame||!frame.style)return;const kids=Array.from(($('markers')||{}).children||[]);
+  const red=pairs.find(p=>p[0]==='red'),black=pairs.find(p=>p[0]==='black');
+  const z=reading&&!zoomOff?zoomFor(red&&red[1],black&&black[1]):null;
+  if(btn){btn.hidden=!reading;btn.textContent=zoomOff?'Zoom in on the probe points':'Show the whole board';}
+  if(!z||z.k<=1.05){frame.style.transform='';frame.style.transformOrigin='';for(const m of kids)m.style.transform='';return;}
+  frame.style.transformOrigin=`${z.mx*100}% ${z.my*100}%`;
+  frame.style.transform=`translate(${(0.5-z.mx)*100}%,${(0.5-z.my)*100}%) scale(${z.k})`;
+  for(const m of kids)m.style.transform=`scale(${1/z.k})`;
 }
 function activePairs(){
   if(!S)return [];
@@ -63,13 +82,13 @@ function render(s){
   $('safety-list').replaceChildren(...s.safety.map(t=>el('li',t)));
   const hasPhoto=!!s.photo;show('photo-step',s.safety_ok&&!['READING','SUMMARY'].includes(s.status));show('demo-photo',s.demo_photo);
   show('board',hasPhoto);
-  const img=$('board-img'),src=s.status==='READING'?'/overlay.svg?'+s.current?.id+(s.history?.length||0):'/photo.png?'+(s.photo?.sha256||'');
+  const img=$('board-img'),src=s.status==='READING'&&zoomOff?'/overlay.svg?'+s.current?.id+(s.history?.length||0):'/photo.png?'+(s.photo?.sha256||'');
   if(hasPhoto&&img.dataset.src!==src){img.src=src;img.dataset.src=src;}
   $('hash').textContent=hasPhoto?`Photo SHA-256 ${s.photo.sha256}. Markers are bound to this photo; a new photo clears them.`:'';
   const editingStage=hasPhoto&&['PHOTO_READY','CONFIRM'].includes(s.status);
   show('ai',editingStage&&!!s.provider&&!s.checks.some(c=>c.source!=='PLACED_BY_USER'));
-  if(s.provider)$('consent-text').textContent=`To suggest checks, this photo is sent to the AI provider (${s.provider.name==='OPENAI'?'OpenAI':'demo fixture, nothing leaves this computer'}). Only the photo and a fixed instruction are sent: no name, no file name, no location data. The answer is only a suggestion and can be wrong.`;
-  $('ask-ai').disabled=s.proposing;$('ask-ai').textContent=s.proposing?'Waiting for suggestions…':'Send this photo and suggest checks';
+  if(s.provider&&s.provider.name==='SAVED_GUIDE')$('consent-text').textContent='The checks for this photo come from a guide prepared earlier for this board. Nothing leaves this computer. The marker positions can still be wrong: confirm each one.';else if(s.provider)$('consent-text').textContent=`To suggest checks, this photo is sent to the AI provider (${s.provider.name==='OPENAI'?'OpenAI':'demo fixture, nothing leaves this computer'}). Only the photo and a fixed instruction are sent: no name, no file name, no location data. The answer is only a suggestion and can be wrong.`;
+  $('ask-ai').disabled=s.proposing;const saved=s.provider&&s.provider.name==='SAVED_GUIDE';$('ask-ai').textContent=s.proposing?'Waiting for suggestions…':(saved?'Show the checks for this board':'Send this photo and suggest checks');if(saved)$('demo-photo').textContent='Use the saved board photo';
   show('confirm',editingStage);renderConfirm(s);
   show('reading',s.status==='READING');renderReading(s);
   show('summary',s.status==='SUMMARY');renderSummary(s);
@@ -134,6 +153,7 @@ function wire(){
   $('ol').onclick=()=>act({action:'reading',step_id:S.current.id,overload:true}).catch(report);
   $('skip').onclick=()=>act({action:'skip',step_id:S.current.id}).catch(report);
   const frame=$('frame');
+  $('zoom-toggle').onclick=()=>{zoomOff=!zoomOff;if(S)render(S);};
   frame.addEventListener('pointerdown',e=>{
     if(!placing||!S)return;const p=normPoint($('board-img').getBoundingClientRect(),e.clientX,e.clientY);if(!p)return;e.preventDefault();
     const which=placing;placing=which==='red'?'black':null;

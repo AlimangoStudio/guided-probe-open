@@ -11,7 +11,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 import argparse, json, secrets
 
 from workstation import Rejected
-from probe_guide import GuideSession, FakeProvider, OpenAIProvider
+from probe_guide import GuideSession, FakeProvider, OpenAIProvider, SavedGuideProvider
 
 ROOT = Path(__file__).resolve().parent
 FIXTURE = ROOT / 'guide_fixtures/demo_charger_checks.json'
@@ -94,7 +94,14 @@ def make_server(guide, port=8766):
             if guide.demo_photo is None: raise Rejected('No demo photo in this mode')
             guide.import_photo(guide.demo_photo, 'demo-charger-board.png')
         elif a == 'consent': guide.give_consent(cmd['photo_sha256'])
-        elif a == 'propose': guide.propose()
+        elif a == 'propose':
+            guide.propose()
+            if getattr(guide.provider, 'name', '') == 'SAVED_GUIDE':
+                # A saved guide was prepared and checked by a person for this exact photo: go straight to the readings.
+                from probe_guide import DISCHARGE_ID
+                if guide.capacitor['red'] and guide.capacitor['black']: guide.decide(DISCHARGE_ID, 'CONFIRMED')
+                for k in list(guide.proposals): guide.decide(k, 'CONFIRMED')
+                guide.begin()
         elif a == 'add_manual': guide.add_manual(cmd['template'], cmd['red'], cmd['black'])
         elif a == 'move': guide.move(cmd['check_id'], cmd['which'], cmd['x'], cmd['y'])
         elif a == 'decide': guide.decide(cmd['check_id'], cmd['decision'])
@@ -116,15 +123,20 @@ if __name__ == '__main__':
     p.add_argument('--port', type=int, default=8766)
     p.add_argument('--output', type=Path, default=ROOT.parent / '.tooling/guide-session')
     p.add_argument('--no-ai', action='store_true', help='Never call an AI provider; place markers by hand')
+    p.add_argument('--guide', type=Path, help='A saved guide file (checks JSON) prepared for one board photo; no network')
+    p.add_argument('--photo', type=Path, help='The board photo the saved guide belongs to')
     a = p.parse_args()
-    if a.demo:
+    if bool(a.guide) != bool(a.photo): p.error('--guide and --photo go together')
+    if a.guide:
+        guide = GuideSession(a.output, SavedGuideProvider(a.guide), demo_photo=a.photo.read_bytes())
+    elif a.demo:
         guide = demo_guide(a.output)
     else:
         provider = None if a.no_ai else OpenAIProvider()
         if provider is not None and not provider.available: provider = None
         guide = GuideSession(a.output, provider)
     srv = make_server(guide, a.port)
-    print(f'Photo to probe guide: http://127.0.0.1:{srv.server_port} (' + ('DEMO, NO NETWORK' if a.demo else ('AI: ' + guide.provider.name if guide.provider else 'NO AI, MARKERS BY HAND')) + ')', flush=True)
+    print(f'Photo to probe guide: http://127.0.0.1:{srv.server_port} (' + ('SAVED GUIDE, NO NETWORK' if a.guide else 'DEMO, NO NETWORK' if a.demo else ('AI: ' + guide.provider.name if guide.provider else 'NO AI, MARKERS BY HAND')) + ')', flush=True)
     try: srv.serve_forever()
     except KeyboardInterrupt: pass
     finally: srv.server_close()

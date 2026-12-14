@@ -44,23 +44,60 @@ assert.ok(vm.runInContext('dialSvg("diode", {text: ".550", align: "right"})', co
 assert.equal(vm.runInContext('dialSvg("nope", null)', context), '', 'An unknown position draws nothing');
 assert.match(vm.runInContext('tileHtml({text: "V⎓ 200", colour: "white", group: "V⎓"})', context), /V⎓ 200[\s\S]*white V⎓ group/);
 
+// Whole-board labels never overlap: two close points get different spots.
+const near = vm.runInContext(`layoutLabels([{x: 0.2, y: 0.5, label: '1+4 RED'}, {x: 0.21, y: 0.5, label: '4 BLACK'}, {x: 0.2, y: 0.52, label: '5 RED'}], 600, 400)`, context);
+const boxes = near.map((o, i) => { const w = ['1+4 RED', '4 BLACK', '5 RED'][i].length * 8 + 16, cx = [0.2, 0.21, 0.2][i] * 600 + o.dx, cy = [0.5, 0.5, 0.52][i] * 400 + o.dy; return {l: cx - w / 2, r: cx + w / 2, t: cy - 10, b: cy + 10}; });
+for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++)
+  assert.ok(boxes[i].r <= boxes[j].l || boxes[j].r <= boxes[i].l || boxes[i].b <= boxes[j].t || boxes[j].b <= boxes[i].t, `labels ${i} and ${j} overlap`);
+assert.equal(vm.runInContext('fmtValue(0.02, "V")', context), '20 mV'); assert.equal(vm.runInContext('fmtValue(2000000, "OHM")', context), '2 MΩ');
+assert.equal(vm.runInContext('resultText({status: "waiting", ok: null})', context), 'waiting');
+assert.equal(vm.runInContext('resultText({status: "done", ok: false, overload: true})', context), 'OL · Not OK');
+assert.equal(vm.runInContext('bannerText({last: {n: 1, ok: true, words: "Good."}, current: {n: 2}})', context), 'Check 1: OK. Good. Now check 2.');
+assert.equal(vm.runInContext('bannerText({last: {n: 1, ok: false, words: "Wait."}, current: {n: 1}})', context), 'Check 1: Not OK. Wait.', 'A failed capacitor check does not say "now check 2"');
+assert.equal(vm.runInContext('bannerText({last: null, current: {n: 1}})', context), '');
+
 // An action error must survive the next status poll (the poll carries no error).
-const els = new Map();
-const fake = () => ({textContent: '', hidden: false, disabled: false, value: '', dataset: {}, style: {}, className: '',
-  replaceChildren() {}, appendChild() {}, append() {}, getBoundingClientRect: () => ({left: 0, top: 0, width: 1, height: 1})});
+const els = new Map(), calls = [];
+const fake = () => ({textContent: '', innerHTML: '', hidden: false, disabled: false, value: '', dataset: {}, style: {}, className: '',
+  replaceChildren() {}, appendChild() {}, append() {}, getBoundingClientRect: () => ({left: 0, top: 0, width: 1, height: 1}),
+  addEventListener(type, fn) { this['on_' + type] = fn; }, scrollIntoView(o) { calls.push(['scroll', o]); }, focus(o) { calls.push(['focus', o]); }});
 const state = {status: 'PHOTO_READY', error: null, mode_note: '', safety: [], safety_ok: true, demo_photo: false, photo: {sha256: 'a'},
   provider: null, proposing: false, checks: [], dropped: [], capacitor: {red: null, black: null, decision: 'PENDING', none_on_board: false},
-  history: [], current: null, summary: null};
+  history: [], current: null, summary: null, results: [], overview: [], last: null};
+const fetches = [];
 const ctx2 = vm.createContext({
   document: {querySelector: () => ({content: 't'}), getElementById: id => { if (!els.has(id)) els.set(id, fake()); return els.get(id); }, createElement: fake},
-  fetch: async () => ({ok: false, json: async () => ({...state, error: 'Type the number shown on the meter, for example 0.62'})}),
+  fetch: async (url, opts) => { fetches.push(opts && opts.body); return {ok: false, json: async () => ({...state, error: 'Type the number shown on the meter, for example 0.62'})}; },
   setTimeout: () => {}, state,
 });
 vm.runInContext(fs.readFileSync(__dirname + '/guide.js', 'utf8'), ctx2);
+const step = (n, id, extra) => ({id, n, total: 6, title: 'T' + n, why: 'w', kind: 'continuity', meter_position: 'diode', lcd: {text: '0.4', align: 'right'},
+  tile: {text: '▶| •)))', colour: 'green', group: 'Ω'}, units: ['OHM'], can_skip: true, red: {x: 0.2, y: 0.2, label: 'a'}, black: {x: 0.3, y: 0.2, label: 'b'},
+  expected_words: 'e', meter_guide: {dial: 'd', warning: '', other_meter: 'o', red_socket: 'r', black_socket: 'b', check_meter: 'c', unit_hint: 'u', screen: 's'}, ...extra});
+const reading = (cur, last) => ({...state, status: 'READING', current: cur, last, results: [], overview: [], photo: {sha256: 'a'}});
+ctx2.s1 = reading(step(1, 'discharge'), null);
+ctx2.s2 = reading(step(2, 'fuse'), {n: 1, ok: true, words: 'The capacitor is empty.'});
+vm.runInContext('render(s1)', ctx2);
+assert.match(els.get('step-title').textContent, /^Check 1 of 6: T1/);
+els.get('value').value = '0.02'; calls.length = 0;
+vm.runInContext('render(s2)', ctx2); // the server moved on to check 2
+assert.match(els.get('step-title').textContent, /^Check 2 of 6: T2/, 'The title shows the next number');
+assert.equal(els.get('value').value, '', 'The number field is cleared');
+assert.ok(calls.some(c => c[0] === 'scroll' && c[1].block === 'start'), 'The top of the step is scrolled into view on an advance');
+assert.ok(calls.some(c => c[0] === 'focus'), 'The number field is focused');
+assert.equal(els.get('advance-banner').textContent, 'Check 1: OK. The capacitor is empty. Now check 2.');
+assert.equal(els.get('advance-banner').hidden, false); assert.match(els.get('advance-banner').className, /ok/);
+assert.match(els.get('step-title').className, /flash/);
+calls.length = 0; vm.runInContext('render(s2)', ctx2); // a poll with the same step must not scroll or steal focus again
+assert.equal(calls.length, 0, 'A poll does not re-scroll');
+// Enter in the number field does the same as the button
+vm.runInContext('wire()', ctx2); els.get('value').value = '0.3'; fetches.length = 0;
+els.get('value').on_keydown({key: 'Enter', preventDefault() {}});
+assert.ok(String(fetches[0]).includes('"action":"reading"') && String(fetches[0]).includes('"step_id":"fuse"') && String(fetches[0]).includes('"text":"0.3"'), 'Enter submits the reading');
 vm.runInContext('act({action: "reading"})', ctx2).then(ok => {
   assert.equal(ok, false);
   vm.runInContext('render(state)', ctx2); // a poll arrives with error null
   assert.match(els.get('reading-error').textContent, /Type the number/, 'The reading error must stay visible next to the input');
   assert.match(els.get('error').textContent, /Type the number/);
-  console.log('Guide marker placement, dial drawing and error persistence regressions passed');
+  console.log('Guide marker placement, dial drawing, numbering, advance and error persistence regressions passed');
 });

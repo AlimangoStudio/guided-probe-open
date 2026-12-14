@@ -92,6 +92,60 @@ class MeterPositionTests(unittest.TestCase):
         self.assertEqual(lcd_example(c, 'diode')[1], 'right')
 
 
+class NumberedChecksTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
+        self.g = GuideSession(self.tmp.name, FakeProvider(FIXTURE), demo_photo=draw_charger_board())
+        self.g.acknowledge_safety(); self.g.import_photo(self.g.demo_photo, 'demo.png'); self.g.give_consent(self.g.photo_sha256); self.g.propose()
+        for key in list(self.g.proposals): self.g.decide(key, 'CONFIRMED')
+        self.g.decide(DISCHARGE_ID, 'CONFIRMED'); self.g.begin()
+
+    def test_numbers_come_from_the_server_and_stay_stable(self):
+        s = self.g.state()
+        self.assertEqual([r['id'] for r in s['results']], [DISCHARGE_ID, 'fuse', 'bridge', 'bulk-cap', 'switch', 'output'])
+        self.assertEqual([r['n'] for r in s['results']], [1, 2, 3, 4, 5, 6])
+        self.assertEqual((s['current']['n'], s['current']['total']), (1, 6))
+        self.g.submit(DISCHARGE_ID, '0.02', 'V')
+        self.assertEqual((self.g.state()['current']['id'], self.g.state()['current']['n']), ('fuse', 2))
+        self.g.skip('fuse'); self.assertEqual(self.g.state()['current']['n'], 3)
+        self.assertEqual([r['n'] for r in self.g.state()['results']], [1, 2, 3, 4, 5, 6])  # skipping renumbers nothing
+
+    def test_results_list_is_ordered_and_fills_in(self):
+        self.g.submit(DISCHARGE_ID, '0.02', 'V'); self.g.submit('fuse', '0.3', 'OHM'); self.g.submit('bridge', None, None, overload=True)
+        rows = {r['id']: r for r in self.g.state()['results']}
+        self.assertEqual((rows[DISCHARGE_ID]['status'], rows[DISCHARGE_ID]['ok'], rows[DISCHARGE_ID]['unit']), ('done', True, 'V'))
+        self.assertAlmostEqual(rows['fuse']['value'], 0.3); self.assertEqual(rows['fuse']['source'], 'TYPED_BY_USER')
+        self.assertTrue(rows['bridge']['overload']); self.assertIs(rows['bridge']['ok'], False); self.assertTrue(rows['bridge']['words'])
+        self.assertEqual((rows['bulk-cap']['status'], rows['bulk-cap']['value'], rows['bulk-cap']['ok']), ('current', None, None))
+        self.assertEqual(rows['output']['status'], 'waiting')
+        self.assertEqual(set(rows['fuse']), {'n', 'id', 'title', 'value', 'unit', 'overload', 'ok', 'source', 'words', 'status'})
+
+    def test_skipped_row_and_failed_capacitor_do_not_advance(self):
+        self.g.submit(DISCHARGE_ID, '12', 'V')
+        s = self.g.state(); self.assertEqual(s['current']['id'], DISCHARGE_ID)
+        self.assertEqual((s['results'][0]['status'], s['results'][0]['ok']), ('current', False))
+        self.assertEqual((s['last']['n'], s['last']['ok']), (1, False))
+        self.g.submit(DISCHARGE_ID, '0.1', 'V'); self.g.skip('fuse')
+        s = self.g.state(); self.assertEqual(s['results'][1]['status'], 'skipped'); self.assertEqual(s['last'], {'n': 2, 'ok': None, 'words': 'Skipped.'})
+
+    def test_last_result_carries_the_banner_words(self):
+        self.assertIsNone(self.g.state()['last'])
+        self.g.submit(DISCHARGE_ID, '0.02', 'V'); self.g.submit('fuse', '0.3', 'OHM')
+        last = self.g.state()['last']; self.assertEqual((last['n'], last['ok']), (2, True)); self.assertIn('fuse', last['words'])
+
+    def test_points_on_the_same_spot_share_one_marker_label(self):
+        ov = self.g.state()['overview']; labels = {m['label']: m for m in ov}
+        self.assertIn('1+4 RED', labels); self.assertIn('1+4 BLACK', labels)  # the capacitor check and the "capacitor shorted" check share pads
+        self.assertEqual(labels['1+4 RED']['numbers'], [1, 4]); self.assertEqual(len(labels['1+4 RED']['titles']), 2)
+        self.assertEqual(len(ov), 12 - 2)  # 6 checks x 2 points, minus the two merged pairs
+        self.assertEqual(labels['1+4 RED']['state'], 'current')
+        self.g.submit(DISCHARGE_ID, '0.02', 'V'); self.g.submit('fuse', '0.3', 'OHM'); self.g.submit('bridge', '0.55', 'V')
+        st = {m['label']: m['state'] for m in self.g.state()['overview']}
+        self.assertEqual((st['2 RED'], st['3 BLACK'], st['4 RED'] if '4 RED' in st else st['1+4 RED'], st['5 RED']), ('ok', 'ok', 'current', 'waiting'))
+        self.g.submit('bulk-cap', None, None, overload=True); self.g.submit('switch', '0.2', 'OHM')
+        self.assertEqual({m['label']: m['state'] for m in self.g.state()['overview']}['5 RED'], 'bad')
+
+
 class ValidatorTests(unittest.TestCase):
     def test_fixture_is_valid(self):
         checks, dropped, cap = validate_response(json.loads(FIXTURE.read_text(encoding='utf-8')))

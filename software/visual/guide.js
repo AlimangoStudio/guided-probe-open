@@ -61,8 +61,38 @@ function dialSvg(pos,lcd){
    `<g class="not-this"><path d="M60 510 L80 530 M80 510 L60 530" stroke="#ff5252" stroke-width="5" stroke-linecap="round"/><text x="70" y="562" text-anchor="middle" font-size="12" font-weight="700" fill="#ff8a80">not this one</text></g>`+
    `<text x="${CX-34}" y="580" text-anchor="end" font-size="12" font-weight="700" fill="#ff8a80">RED</text><text x="232" y="580" font-size="12" font-weight="700" fill="#f4f4f4">BLACK</text></svg>`;
 }
-function tileHtml(t){const e=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  return `<div class="tile-note">Look for this on the knob</div><div class="tile-text" style="color:${COLOUR[t.colour]};border-color:${COLOUR[t.colour]}">${e(t.text)}</div><div class="tile-group" style="color:${COLOUR[t.colour]}">${e(t.colour)} ${e(t.group)} group</div>`;}
+function tileHtml(t,n){const e=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  return `<div class="tile-note">${n?'Check '+n+': l':'L'}ook for this on the knob</div><div class="tile-text" style="color:${COLOUR[t.colour]};border-color:${COLOUR[t.colour]}">${e(t.text)}</div><div class="tile-group" style="color:${COLOUR[t.colour]}">${e(t.colour)} ${e(t.group)} group</div>`;}
+// Place overview labels so they do not overlap: first free spot among a few offsets, else the least bad; items need x,y (0..1) and label.
+function layoutLabels(items,w,h){
+  const spots=[[0,-26],[0,26],[48,-28],[-48,28],[48,28],[-48,-28],[0,-54],[0,54],[84,0],[-84,0],[84,-30],[-84,30]];
+  const placed=[],out=[];
+  for(const it of items){
+    const bw=String(it.label).length*8.5+18,bh=22,cx=it.x*w,cy=it.y*h;let best=null,bestHit=1e9;
+    for(const [dx,dy] of spots){
+      const box={l:cx+dx-bw/2,r:cx+dx+bw/2,t:cy+dy-bh/2,b:cy+dy+bh/2};
+      const hit=placed.filter(q=>box.l<q.r&&box.r>q.l&&box.t<q.b&&box.b>q.t).length;
+      if(hit<bestHit){best={dx,dy,box};bestHit=hit;}if(!hit)break;
+    }
+    placed.push(best.box);out.push({dx:best.dx,dy:best.dy});
+  }
+  return out;
+}
+function fmtValue(v,unit){
+  if(v==null)return '';const a=Math.abs(v),r=x=>String(+x.toPrecision(3));
+  if(unit==='OHM')return a>=1e6?r(v/1e6)+' MΩ':a>=1e3?r(v/1e3)+' kΩ':r(v)+' Ω';
+  return a<1&&a>0?r(v*1000)+' mV':r(v)+' V';
+}
+function resultText(r){
+  if(r.status==='skipped')return 'skipped';
+  if(r.ok===null||r.ok===undefined)return r.status==='current'?'now':'waiting';
+  return (r.overload?'OL':fmtValue(r.value,r.unit))+' · '+(r.ok?'OK':'Not OK');
+}
+function bannerText(s){
+  const l=s&&s.last;if(!l)return '';
+  const head=l.ok===null?`Check ${l.n}: skipped.`:`Check ${l.n}: ${l.ok?'OK':'Not OK'}. ${l.words}`;
+  return head+(s.current&&s.current.n!==l.n?` Now check ${s.current.n}.`:'');
+}
 const UNIT_LABEL={OHM:'Ω',KOHM:'kΩ',MOHM:'MΩ',V:'V',MV:'mV'};
 
 // ---- network ----
@@ -82,9 +112,25 @@ function btn(text,fn,cls){const b=el('button',text,cls);b.type='button';b.onclic
 function show(id,on){$(id).hidden=!on;}
 function drawMarkers(pairs){
   const layer=$('markers');layer.replaceChildren();
-  for(const [color,p,label] of pairs){if(!p)continue;const m=el('div',null,'marker '+color);const pos=markerPos(p);m.style.left=pos.left;m.style.top=pos.top;
-    m.title=label||'';m.appendChild(el('span',color==='red'?'RED':'BLACK'));layer.appendChild(m);}
+  for(const [color,p,label,text] of pairs){if(!p)continue;const m=el('div',null,'marker '+color);const pos=markerPos(p);m.style.left=pos.left;m.style.top=pos.top;
+    m.title=label||'';m.appendChild(el('span',text||(color==='red'?'RED':'BLACK')));layer.appendChild(m);}
   applyZoom(pairs);
+}
+// Whole-board view: every check's points at once, numbered; the current one bright, done ones ticked or crossed, the rest dim.
+function drawOverview(list){
+  const layer=$('markers');layer.replaceChildren();
+  const fr=$('frame'),w=fr.offsetWidth||600,h=fr.offsetHeight||400; // layout size: a zoom transform must not change it
+  const sorted=list.slice().sort((a,b)=>a.y-b.y||a.x-b.x),spots=layoutLabels(sorted,w,h);
+  sorted.forEach((g,i)=>{
+    const m=el('div',null,`marker ov ${g.kind} ${g.state}`),pos=markerPos(g),{dx,dy}=spots[i];
+    m.style.left=pos.left;m.style.top=pos.top;m.title=g.numbers.map((n,k)=>n+': '+g.titles[k]).join(' | ');
+    const tick=g.state==='ok'?' ✓':g.state==='bad'?' ✗':'',label=el('span',g.label+tick);
+    label.style.left=(15+dx)+'px';label.style.top=(15+dy)+'px';label.style.bottom='auto';label.style.transform='translate(-50%,-50%)';
+    if(dx||dy){const len=Math.hypot(dx,dy),ln=el('i',null,'leader');ln.style.width=len+'px';ln.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`;m.appendChild(ln);}
+    m.appendChild(label);m.onclick=()=>{$('placing').textContent=g.numbers.map((n,k)=>`Check ${n}: ${g.titles[k]}`).join(' · ');};
+    layer.appendChild(m);
+  });
+  applyZoom([]);
 }
 // While reading, zoom the photo onto the two probe points so a beginner can see exactly where they are.
 let zoomOff=false;
@@ -107,7 +153,7 @@ function applyZoom(pairs){
 function activePairs(){
   if(!S)return [];
   // Reading: the image is the engine's hash-bound overlay; larger markers on top for a beginner.
-  if(S.current)return [['red',S.current.red,S.current.red.label],['black',S.current.black,S.current.black.label]];
+  if(S.current)return [['red',S.current.red,S.current.red.label,S.current.n+' RED'],['black',S.current.black,S.current.black.label,S.current.n+' BLACK']];
   if(editing==='discharge')return [['red',S.capacitor.red,'+'],['black',S.capacitor.black,'-']];
   if(editing==='manual')return [['red',manualDraft.red,'red'],['black',manualDraft.black,'black']];
   const c=S.checks.find(c=>c.id===editing);
@@ -128,11 +174,21 @@ function render(s){
   if(s.provider&&s.provider.name==='SAVED_GUIDE')$('consent-text').textContent='The checks for this photo come from a guide prepared earlier for this board. Nothing leaves this computer. The marker positions can still be wrong: confirm each one.';else if(s.provider)$('consent-text').textContent=`To suggest checks, this photo is sent to the AI provider (${s.provider.name==='OPENAI'?'OpenAI':'demo fixture, nothing leaves this computer'}). Only the photo and a fixed instruction are sent: no name, no file name, no location data. The answer is only a suggestion and can be wrong.`;
   $('ask-ai').disabled=s.proposing;const saved=s.provider&&s.provider.name==='SAVED_GUIDE';$('ask-ai').textContent=s.proposing?'Waiting for suggestions…':(saved?'Show the checks for this board':'Send this photo and suggest checks');if(saved)$('demo-photo').textContent='Use the saved board photo';
   show('confirm',editingStage);renderConfirm(s);
+  $('main').dataset.status=s.status;show('step-bar',s.status==='READING'&&!!s.current);
   show('reading',s.status==='READING');renderReading(s);
   show('summary',s.status==='SUMMARY');renderSummary(s);
-  $('history').replaceChildren(...(s.history||[]).map(h=>el('div',`${h.step}: ${h.overload?'OL':h.value} ${h.overload?'':(h.unit==='OHM'?'Ω':h.unit)} · ${h.interpretation==='WITHIN_EXPECTED'?'as expected':'NOT as expected'} · typed by you`,'entry')));
-  drawMarkers(activePairs());
+  show('results',!!(s.results&&s.results.length));renderResults(s);
+  if(s.current&&zoomOff&&s.overview&&s.overview.length)drawOverview(s.overview);else drawMarkers(activePairs());
   $('placing').textContent=placing?`Tap the photo where the ${placing.toUpperCase()} probe goes.`:'';
+}
+function renderResults(s){
+  const rows=s.results||[],box=$('history');
+  if(!rows.length){box.textContent='None yet.';return;}
+  box.replaceChildren(...rows.map(r=>{
+    const d=el('div',null,'res-row '+r.status+(r.ok===true?' ok':r.ok===false?' bad':''));
+    d.append(el('b',String(r.n),'res-n'),el('span',r.title,'res-title'),el('span',resultText(r),'res-val'));
+    if(r.ok===false&&r.words)d.appendChild(el('div','Not OK: '+r.words,'res-why'));
+    return d;}));
 }
 function renderConfirm(s){
   const cap=s.capacitor,box=$('cap-card');box.replaceChildren();
@@ -158,18 +214,24 @@ function renderConfirm(s){
 function startMove(id){editing=id;placing='red';if(id==='manual')manualDraft={red:null,black:null};render(S);}
 function renderReading(s){
   const c=s.current;if(!c)return;
-  $('step-title').textContent=c.title;$('step-why').textContent=c.why;
-  const key=c.id+'|'+c.meter_position;
-  if($('dial').dataset.key!==key){$('dial').innerHTML=dialSvg(c.meter_position,c.lcd);$('dial-tile').innerHTML=tileHtml(c.tile);$('dial').dataset.key=key;}
+  $('step-title').textContent=`Check ${c.n} of ${c.total}: ${c.title}`;$('step-why').textContent=c.why;
+  const key=c.id+'|'+c.meter_position+'|'+c.n;
+  if($('dial').dataset.key!==key){$('dial').innerHTML=dialSvg(c.meter_position,c.lcd);$('dial-tile').innerHTML=tileHtml(c.tile,c.n);$('dial').dataset.key=key;}
   $('dial-line').textContent=c.meter_guide.dial;$('dial-warn').textContent=c.meter_guide.warning;$('dial-other').textContent=c.meter_guide.other_meter;
   $('setup-list').replaceChildren(...[c.meter_guide.red_socket,c.meter_guide.black_socket,c.meter_guide.check_meter,c.meter_guide.unit_hint].map(t=>el('li',t)));
   $('probe-where').textContent=`How to do this check:\n1. Turn the knob to the yellow position shown on the meter above.\n2. Plug the leads in as drawn: red in the middle hole, black in the right hole.\n3. Touch the RED probe tip to the ${c.red.label}.\n4. Touch the BLACK probe tip to the ${c.black.label}.\n5. Hold both still for two seconds, read the meter screen, and type the number below.`;
   $('expect').textContent='The meter should show: '+c.expected_words;$('ol-help').textContent=c.meter_guide.screen;
-  const unit=$('unit');if(unit.dataset.for!==c.id){unit.replaceChildren(...c.units.map(u=>{const o=el('option',UNIT_LABEL[u]);o.value=u;return o;}));unit.dataset.for=c.id;$('value').value='';}
+  const unit=$('unit');if(unit.dataset.for!==c.id){unit.replaceChildren(...c.units.map(u=>{const o=el('option',UNIT_LABEL[u]);o.value=u;return o;}));unit.dataset.for=c.id;$('value').value='';advance();}
   $('skip').hidden=!c.can_skip;
   $('discharge-wait').hidden=!s.discharge_wait;
-  const last=(s.history||[]).at(-1),v=last&&(last.step==='discharge'?s.capacitor.verdict:s.checks.find(x=>x.id===last.step)?.verdict);
-  $('verdict').textContent=v?'Last check: '+v.words:'';$('verdict').className=v?(v.ok?'ok':'bad'):'';
+  const l=s.last,bn=$('advance-banner');bn.textContent=bannerText(s);bn.hidden=!l;bn.className='banner'+(l?(l.ok===true?' ok':l.ok===false?' bad':''):'');
+}
+// A new check: unmissable. Banner is already set; bring the top of the step into view, flash the title, focus the number field.
+let flip=false;
+function advance(){
+  flip=!flip;$('step-title').className=flip?'flashA':'flashB';
+  const bar=$('step-bar');if(bar&&bar.scrollIntoView)bar.scrollIntoView({block:'start',behavior:'smooth'});
+  const f=$('value');if(f&&f.focus)f.focus({preventScroll:true});
 }
 function renderSummary(s){
   const m=s.summary;if(!m)return;$('sum-head').textContent=m.headline;
@@ -189,6 +251,7 @@ function wire(){
   $('manual-add').onclick=()=>{if(!manualDraft.red||!manualDraft.black){report(Error('Tap the photo for the red and then the black probe first'));return;}
     act({action:'add_manual',template:$('manual-kind').value,red:{...manualDraft.red,label:$('manual-red').value||'red probe spot'},black:{...manualDraft.black,label:$('manual-black').value||'black probe spot'}}).then(ok=>{if(ok){manualDraft={red:null,black:null};editing=null;placing=null;}}).catch(report);};
   $('begin').onclick=()=>{editing=null;placing=null;act({action:'begin'}).catch(report);};
+  $('value').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('enter').onclick();}});
   $('enter').onclick=()=>act({action:'reading',step_id:S.current.id,text:$('value').value,unit:$('unit').value}).catch(report);
   $('ol').onclick=()=>act({action:'reading',step_id:S.current.id,overload:true}).catch(report);
   $('skip').onclick=()=>act({action:'skip',step_id:S.current.id}).catch(report);

@@ -543,6 +543,7 @@ class GuideSession:
         self.consent_for = None; self.proposals = OrderedDict(); self.dropped = []; self.session = None
         self.capacitor = {'red': None, 'black': None, 'decision': 'PENDING', 'source': None}
         self.no_capacitor = False; self.verdicts = {}; self.discharge_wait = False; self.proposing = False
+        self.order = []; self.last = None
 
     def acknowledge_safety(self):
         with self.lock:
@@ -707,6 +708,7 @@ class GuideSession:
             session = Session(steps, self.photo_path, w, h, HandHeldMeter(), self.out / 'guide-readings.jsonl')
             session.begin_typed()
             self.session = session; self.status = 'READING'; self.verdicts = {}
+            self.order = [st.id for st in steps]; self.last = None  # step numbers: position in this list + 1, fixed for the session
 
     def submit(self, step_id, text=None, unit=None, overload=False):
         with self.lock:
@@ -734,6 +736,7 @@ class GuideSession:
             else:
                 c = self.proposals[step_id]['check']
                 self.verdicts[step_id] = {'ok': ok, 'words': c.if_pass if ok else c.if_fail}
+            self.last = {'n': self.step_number(step_id), 'ok': ok, 'words': self.verdicts[step_id]['words']}
             if self.session.status == 'COMPLETE':
                 self.status = 'SUMMARY'
             return entry
@@ -742,13 +745,14 @@ class GuideSession:
         with self.lock:
             if self.session is None:
                 raise Rejected('No checks started')
-            self.session.retype(step_id); self.verdicts.pop(step_id, None); self.status = 'READING'
+            self.session.retype(step_id); self.verdicts.pop(step_id, None); self.last = None; self.status = 'READING'
 
     def skip(self, step_id):
         with self.lock:
             if self.session is None or step_id == DISCHARGE_ID:
                 raise Rejected('The capacitor check cannot be skipped')
             self.session.skip_typed(step_id); self.verdicts[step_id] = {'ok': None, 'words': 'Skipped.'}
+            self.last = {'n': self.step_number(step_id), 'ok': None, 'words': 'Skipped.'}
             if self.session.status == 'COMPLETE':
                 self.status = 'SUMMARY'
 
@@ -796,9 +800,68 @@ class GuideSession:
             return {'id': key, 'kind': 'dc_volts', 'title': DISCHARGE['title'], 'part': DISCHARGE['part'], 'why': DISCHARGE['why'],
                     'red': asdict(self.capacitor['red']), 'black': asdict(self.capacitor['black']), 'meter_guide': words,
                     'expected_words': 'Less than 5 V (a minus sign in front is fine). If it shows more, touch nothing, wait 10 minutes and measure again: it drains by itself.',
-                    'units': ['V', 'MV'], 'can_skip': False} | more
+                    'units': ['V', 'MV'], 'can_skip': False} | more | self.numbering(key)
         c = self.proposals[key]['check']
-        return c.public() | {'units': list(KINDS[c.kind]['units']) if c.kind != 'continuity' else ['OHM'], 'can_skip': True}
+        return c.public() | {'units': list(KINDS[c.kind]['units']) if c.kind != 'continuity' else ['OHM'], 'can_skip': True} | self.numbering(key)
+
+    # -- numbered checks: ONE place. The capacitor check is 1 when there is one, then the confirmed checks in order.
+    def step_number(self, step_id):
+        return self.order.index(step_id) + 1
+
+    def numbering(self, step_id):
+        return {'n': self.step_number(step_id), 'total': len(self.order)}
+
+    def _step_points(self, key):
+        if key == DISCHARGE_ID:
+            return DISCHARGE['title'], self.capacitor['red'], self.capacitor['black']
+        c = self.proposals[key]['check']
+        return c.title, c.red, c.black
+
+    def results(self):
+        """The ordered record, one row per check from the start: this is what a later analysis reads."""
+        if self.session is None:
+            return []
+        latest = {h['step']: h for h in self.session.history}
+        cur = self.session.current if self.status == 'READING' else None
+        rows = []
+        for i, key in enumerate(self.order):
+            v = self.verdicts.get(key); h = latest.get(key)
+            row = {'n': i + 1, 'id': key, 'title': self._step_points(key)[0], 'value': None, 'unit': None, 'overload': False,
+                   'ok': None, 'source': None, 'words': None, 'status': 'current' if key == cur else 'waiting'}
+            if v is not None and v['ok'] is None:
+                row['status'] = 'skipped'; row['words'] = v['words']
+            elif v is not None and h is not None:
+                row.update(value=h['value'], unit=h['unit'], overload=bool(h.get('overload')), ok=v['ok'], source=h.get('source'), words=v['words'])
+                if key != cur:
+                    row['status'] = 'done'
+            rows.append(row)
+        return rows
+
+    def overview(self):
+        """Every check's two points for the whole-board view. Points of the same colour that sit on the same spot
+        (within 1.5% of the photo) are one marker carrying all their numbers, e.g. '1+4 RED'."""
+        rows = self.results()
+        if not rows:
+            return []
+        state = {r['n']: ('current' if r['status'] == 'current' and r['ok'] is None else
+                          'bad' if r['ok'] is False else 'ok' if r['ok'] else 'skipped' if r['status'] == 'skipped' else 'waiting') for r in rows}
+        out = []
+        for kind, idx in (('red', 1), ('black', 2)):
+            groups = []
+            for r in rows:
+                m = self._step_points(r['id'])[idx]
+                for g in groups:
+                    if math.hypot(g['x'] - m.x, g['y'] - m.y) <= 0.015:
+                        g['numbers'].append(r['n']); g['titles'].append(r['title']); break
+                else:
+                    groups.append({'kind': kind, 'x': m.x, 'y': m.y, 'numbers': [r['n']], 'titles': [r['title']]})
+            for g in groups:
+                st = [state[n] for n in g['numbers']]
+                g['label'] = '+'.join(str(n) for n in g['numbers']) + (' RED' if kind == 'red' else ' BLACK')
+                g['state'] = ('current' if 'current' in st else 'bad' if 'bad' in st else 'waiting' if 'waiting' in st
+                              else 'skipped' if set(st) == {'skipped'} else 'ok')
+                out.append(g)
+        return out
 
     def state(self):
         with self.lock:
@@ -818,5 +881,6 @@ class GuideSession:
                                   'decision': cap['decision'], 'source': cap['source'], 'none_on_board': self.no_capacitor,
                                   'verdict': self.verdicts.get(DISCHARGE_ID)},
                     'discharge_wait': self.discharge_wait, 'current': self.current_step(), 'history': history,
+                    'results': self.results(), 'overview': self.overview(), 'last': self.last,
                     'summary': self.summary() if self.status == 'SUMMARY' else None,
                     'manual_templates': {k: {'title': v['title'], 'dial': v['dial']} for k, v in MANUAL_TEMPLATES.items()}}

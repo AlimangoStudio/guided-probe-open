@@ -68,7 +68,7 @@ Works (from the repository's own records and the runs described here):
 - The Python software runs a guided session in simulation: a step plan, a "why this test" text for every step, expected ranges, a simulated meter, stability checks and a measurement history written as JSONL.
 - Photo import keeps the original bytes and binds probe markers to the image hash. Markers must be placed and verified by a person.
 - Offline OBD-II style data decoding (`car-module/`), with no connection to any vehicle.
-- Tests: **188 software tests ran in this release tree, 187 passed and 1 is skipped** (it needs a private case record that is not published). Run with Python 3.14.6.
+- Tests: **192 software tests ran in this release tree, 191 passed and 1 is skipped** (it needs a private case record that is not published). Run with Python 3.14.6.
 - The seven stage-F development boards (controller, HMI, four-layer ADC, signal isolator, hardware latch, load, load monitor) have KiCad sources and recorded KiCad ERC/DRC results (`stage-F/native-checks/`). The stage-F notes report zero violations and zero unconnected items for them. Earlier stage boards are historical checkpoints and some still had open connections. KiCad was not re-run when this release was prepared, so treat those results as the project's records.
 - The HMI firmware sketch has a recorded compile result (`stage-F/firmware-build/manifest.json`). The build outputs are not included.
 
@@ -93,7 +93,7 @@ python visual_app.py --demo
 python guide_app.py --demo
 ```
 
-- The tests should end with `Ran 188 tests` and `OK (skipped=1)`.
+- The tests should end with `Ran 192 tests` and `OK (skipped=1)`.
 - The command-line demo prints a short JSON summary with `"status": "SIMULATED"` and `"stable_value": 21.0018`, and writes the readings to the file you name.
 - `visual_app.py --demo` starts the local interface at http://127.0.0.1:8765 (it prints this address). Press Ctrl+C to stop it.
 

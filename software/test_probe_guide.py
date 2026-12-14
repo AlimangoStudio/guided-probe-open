@@ -156,6 +156,28 @@ class GuideFlowTests(unittest.TestCase):
             self.g.submit(key, text, unit)
         self.assertIn('needs more than a basic repair', self.g.state()['summary']['advice'])
 
+    def test_skipped_checks_are_not_reported_as_passed(self):
+        self.ready(); self.confirm_all()
+        self.g.submit(DISCHARGE_ID, '.3', 'V')  # leading-dot numbers are accepted
+        self.g.submit('fuse', '0.2', 'OHM'); self.g.skip('bridge')
+        for key, text, unit in (('bulk-cap', '900', 'KOHM'), ('switch', '2', 'MOHM'), ('output', '20', 'KOHM')):
+            self.g.submit(key, text, unit)
+        m = self.g.state()['summary']
+        self.assertNotIn('All the basic checks passed', m['headline']); self.assertIn('not done', m['headline'])
+        self.assertEqual(m['skipped'], ['the bridge rectifier BD1'])
+
+    def test_diode_reading_in_millivolts(self):
+        self.ready(); self.confirm_all(); self.g.submit(DISCHARGE_ID, '0', 'V'); self.g.submit('fuse', '0.2', 'OHM')
+        self.assertEqual(self.g.submit('bridge', '543', 'MV')['interpretation'], 'WITHIN_EXPECTED')
+
+    def test_no_second_send_while_waiting(self):
+        self.ready(); self.g.give_consent(self.g.photo_sha256); self.g.proposing = True
+        with self.assertRaises(Rejected): self.g.propose()
+        self.assertEqual(self.provider.calls, 0)
+
+    def test_prompt_steers_away_from_words_the_validator_drops(self):
+        self.assertIn('wall input', PROMPT)
+
     def test_markers_are_bound_to_the_photo_and_dropped_on_new_import(self):
         self.ready(); self.confirm_all()
         old = self.g.session.steps['fuse'].plan; old_photo = self.g.photo_path

@@ -2,7 +2,7 @@
 'use strict';
 const token=document.querySelector('meta[name="session-token"]').content;
 const $=id=>document.getElementById(id);
-let S=null,editing=null,placing=null,manualDraft={red:null,black:null};
+let S=null,editing=null,placing=null,manualDraft={red:null,black:null},lastErr='';
 
 // ---- pure helpers (tested in test_guide.cjs) ----
 function normPoint(rect,clientX,clientY){
@@ -30,7 +30,7 @@ const UNIT_LABEL={OHM:'Ω',KOHM:'kΩ',MOHM:'MΩ',V:'V',MV:'mV'};
 // ---- network ----
 async function act(body){
   const r=await fetch('/action',{method:'POST',headers:{'X-Session-Token':token,'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const s=await r.json();render(s);return r.ok;
+  const s=await r.json();lastErr=r.ok?'':(s.error||'That did not work');render(s);return r.ok;
 }
 async function sendPhoto(f){
   if(!f)return;
@@ -57,7 +57,8 @@ function activePairs(){
   return c?[['red',c.red,c.red.label],['black',c.black,c.black.label]]:[];
 }
 function render(s){
-  S=s;$('error').textContent=s.error||'';$('mode-note').textContent=s.mode_note;
+  S=s;const msg=lastErr||s.error||'';$('error').textContent=msg;$('reading-error').textContent=msg; // an action error stays until the next action
+ $('mode-note').textContent=s.mode_note;
   show('safety',s.status==='SAFETY');
   $('safety-list').replaceChildren(...s.safety.map(t=>el('li',t)));
   const hasPhoto=!!s.photo;show('photo-step',s.safety_ok&&!['READING','SUMMARY'].includes(s.status));show('demo-photo',s.demo_photo);
@@ -102,7 +103,7 @@ function renderReading(s){
   const c=s.current;if(!c)return;
   $('step-title').textContent=c.title;$('step-why').textContent=c.why;
   $('dial').innerHTML=dialSvg(c.kind);
-  $('setup-list').replaceChildren(...[c.meter_guide.red_socket,c.meter_guide.black_socket,c.meter_guide.dial,c.meter_guide.check_meter].map(t=>el('li',t)));
+  $('setup-list').replaceChildren(...[c.meter_guide.red_socket,c.meter_guide.black_socket,c.meter_guide.dial,c.meter_guide.check_meter,c.meter_guide.unit_hint].map(t=>el('li',t)));
   $('probe-where').textContent=`Put the RED probe on the ${c.red.label}. Put the BLACK probe on the ${c.black.label}. Hold them still and read the screen.`;
   $('expect').textContent='The meter should show: '+c.expected_words;$('ol-help').textContent=c.meter_guide.screen;
   const unit=$('unit');if(unit.dataset.for!==c.id){unit.replaceChildren(...c.units.map(u=>{const o=el('option',UNIT_LABEL[u]);o.value=u;return o;}));unit.dataset.for=c.id;$('value').value='';}
@@ -140,6 +141,6 @@ function wire(){
     act({action:'move',check_id:editing,which,x:p.x,y:p.y}).catch(report);
   });
 }
-const report=e=>{$('error').textContent=e.message;};
+const report=e=>{lastErr=e.message;$('error').textContent=e.message;$('reading-error').textContent=e.message;};
 async function poll(){try{const r=await fetch('/state');if(r.ok)render(await r.json());}catch(e){report(e);}setTimeout(poll,1000);}
 if(typeof window!=='undefined'&&window.addEventListener){wire();poll();}

@@ -25,4 +25,24 @@ for (const kind of ['continuity', 'resistance', 'diode', 'dc_volts']) {
 }
 const a = vm.runInContext('dialSvg("diode")', context), b = vm.runInContext('dialSvg("continuity")', context);
 assert.notEqual(a, b, 'Each check type points the dial somewhere else');
-console.log('Guide marker placement and dial drawing regressions passed');
+
+// An action error must survive the next status poll (the poll carries no error).
+const els = new Map();
+const fake = () => ({textContent: '', hidden: false, disabled: false, value: '', dataset: {}, style: {}, className: '',
+  replaceChildren() {}, appendChild() {}, append() {}, getBoundingClientRect: () => ({left: 0, top: 0, width: 1, height: 1})});
+const state = {status: 'PHOTO_READY', error: null, mode_note: '', safety: [], safety_ok: true, demo_photo: false, photo: {sha256: 'a'},
+  provider: null, proposing: false, checks: [], dropped: [], capacitor: {red: null, black: null, decision: 'PENDING', none_on_board: false},
+  history: [], current: null, summary: null};
+const ctx2 = vm.createContext({
+  document: {querySelector: () => ({content: 't'}), getElementById: id => { if (!els.has(id)) els.set(id, fake()); return els.get(id); }, createElement: fake},
+  fetch: async () => ({ok: false, json: async () => ({...state, error: 'Type the number shown on the meter, for example 0.62'})}),
+  setTimeout: () => {}, state,
+});
+vm.runInContext(fs.readFileSync(__dirname + '/guide.js', 'utf8'), ctx2);
+vm.runInContext('act({action: "reading"})', ctx2).then(ok => {
+  assert.equal(ok, false);
+  vm.runInContext('render(state)', ctx2); // a poll arrives with error null
+  assert.match(els.get('reading-error').textContent, /Type the number/, 'The reading error must stay visible next to the input');
+  assert.match(els.get('error').textContent, /Type the number/);
+  console.log('Guide marker placement, dial drawing and error persistence regressions passed');
+});

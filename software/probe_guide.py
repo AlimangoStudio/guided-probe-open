@@ -125,9 +125,17 @@ class Check:
         return data
 
 
+UNIT_HINT = {
+    'continuity': 'Type the number on the screen. If you also see a small k or M next to it, choose kΩ or MΩ; anything with k or M is not a good connection.',
+    'resistance': 'Look for a small k (thousand) or M (million) next to the number and choose the same unit: 4.7 with a k is 4.7 kΩ.',
+    'diode': 'Some meters show this in mV, for example 543 instead of 0.543. If the number is bigger than 10, choose mV.',
+    'dc_volts': 'If you see a small m next to the V, choose mV.',
+}
+
+
 def meter_words(kind):
     return {'dial': METER_GUIDE[kind]['dial'], 'check_meter': METER_GUIDE[kind]['check_meter'],
-            'red_socket': SOCKETS['red'], 'black_socket': SOCKETS['black'], 'screen': SCREEN_OL}
+            'red_socket': SOCKETS['red'], 'black_socket': SOCKETS['black'], 'screen': SCREEN_OL, 'unit_hint': UNIT_HINT[kind]}
 
 
 def _num(v):
@@ -297,7 +305,8 @@ PROMPT = (
     'sit on the right spots; if_pass and if_fail in plain words for a beginner, saying what to do next; repair: '
     'through_hole_soldering, small_parts_soldering or not_worth_repairing for replacing that part. '
     'If you see a big cylinder capacitor, give its two legs in bulk_capacitor (red on the + leg, black on the - leg); '
-    'otherwise null. Do not invent parts you cannot see.')
+    'otherwise null. Do not invent parts you cannot see. In all text say "wall input" instead of words like mains '
+    'or AC, and never tell the person to plug anything in or switch anything on.')
 
 # OpenAI Responses API, as documented (checked 2026-12-14):
 #   https://developers.openai.com/api/docs/guides/structured-outputs  (POST /v1/responses, text.format json_schema strict)
@@ -480,6 +489,8 @@ class GuideSession:
                 raise Rejected('Agree to send the photo to the AI provider first')
             if self.session is not None:
                 raise Rejected('Checks already started')
+            if self.proposing:
+                raise Rejected('Already waiting for suggestions')
             digest, image = self.photo_sha256, self.view.png
             self.proposing = True; self.error = None
         try:
@@ -612,7 +623,7 @@ class GuideSession:
             if overload:
                 value = None
             else:
-                if not isinstance(text, str) or not re.fullmatch(r'\s*-?\d+(?:[.,]\d+)?\s*', text or ''):
+                if not isinstance(text, str) or not re.fullmatch(r'\s*-?(?:\d+(?:[.,]\d*)?|[.,]\d+)\s*', text or ''):
                     raise Rejected('Type the number shown on the meter, for example 0.62')
                 kind = 'dc_volts' if step_id == DISCHARGE_ID else self.proposals[step_id]['check'].kind
                 units = {'OHM': 1.0, 'KOHM': 1e3, 'MOHM': 1e6} if kind in ('continuity', 'resistance') else {'V': 1.0, 'MV': 1e-3}
@@ -672,6 +683,10 @@ class GuideSession:
                     advice = 'Replace that part with one of exactly the same rating, then run the checks again before anything else.'
                 if any(f['repair_level'] != 'through_hole_soldering' for f in failed):
                     advice += ' Honest note: part of this repair needs more than basic skills or is not worth doing.'
+            elif skipped:
+                headline = f'No check failed, but {len(skipped)} of them were not done.'
+                advice = ('A skipped check tells us nothing, so the fault may be exactly there. Do the skipped checks if you can. '
+                          'If you cannot reach those points, this needs more than a basic repair.')
             else:
                 headline = 'All the basic checks passed.'
                 advice = ('The fault is somewhere these simple checks cannot reach, for example the control chip or a part that only fails '

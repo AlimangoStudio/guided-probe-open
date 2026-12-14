@@ -8,7 +8,7 @@ from unittest import mock
 from PIL import Image
 from workstation import Rejected, ProbePlan, Point, Reading, record_measurement, overlay_svg
 from probe_guide import (GuideSession, FakeProvider, OpenAIProvider, PoweredCheck, validate_check, validate_response,
-                         RESPONSE_SCHEMA, PROMPT, suspect_words, POSITIONS, meter_position, knob_words, look_alike_warning, lcd_example, meter_words, OPENAI_DEFAULT_MODEL, OPENAI_URL, DISCHARGE_ID, provider_image)
+                         RESPONSE_SCHEMA, PROMPT, suspect_words, POSITIONS, meter_position, knob_words, look_alike_warning, lcd_example, meter_words, POSITION_UNIT, display_unit_rule, unit_fixed, OPENAI_DEFAULT_MODEL, OPENAI_URL, DISCHARGE_ID, provider_image)
 from demo_board import draw_charger_board
 
 HERE = Path(__file__).resolve().parent
@@ -112,14 +112,14 @@ class NumberedChecksTests(unittest.TestCase):
         self.assertEqual([r['n'] for r in self.g.state()['results']], [1, 2, 3, 4, 5, 6])  # skipping renumbers nothing
 
     def test_results_list_is_ordered_and_fills_in(self):
-        self.g.submit(DISCHARGE_ID, '0.02', 'V'); self.g.submit('fuse', '0.3', 'OHM'); self.g.submit('bridge', None, None, overload=True)
+        self.g.submit(DISCHARGE_ID, '0.02', 'V'); self.g.submit('fuse', '0.3', 'OHM', beep='yes'); self.g.submit('bridge', None, None, overload=True)
         rows = {r['id']: r for r in self.g.state()['results']}
         self.assertEqual((rows[DISCHARGE_ID]['status'], rows[DISCHARGE_ID]['ok'], rows[DISCHARGE_ID]['unit']), ('done', True, 'V'))
-        self.assertAlmostEqual(rows['fuse']['value'], 0.3); self.assertEqual(rows['fuse']['source'], 'TYPED_BY_USER')
+        self.assertIsNone(rows['fuse']['value']); self.assertEqual((rows['fuse']['beep'], rows['fuse']['shown'], rows['fuse']['source']), (True, 'beep', 'TYPED_BY_USER'))
         self.assertTrue(rows['bridge']['overload']); self.assertIs(rows['bridge']['ok'], False); self.assertTrue(rows['bridge']['words'])
         self.assertEqual((rows['bulk-cap']['status'], rows['bulk-cap']['value'], rows['bulk-cap']['ok']), ('current', None, None))
         self.assertEqual(rows['output']['status'], 'waiting')
-        self.assertEqual(set(rows['fuse']), {'n', 'id', 'title', 'value', 'unit', 'overload', 'ok', 'source', 'words', 'status', 'suspect'})
+        self.assertEqual(set(rows['fuse']), {'n', 'id', 'title', 'value', 'unit', 'overload', 'ok', 'source', 'words', 'status', 'suspect', 'shown', 'typed', 'display_unit', 'beep', 'lone_one', 'unit_source'})
 
     def test_skipped_row_and_failed_capacitor_do_not_advance(self):
         self.g.submit(DISCHARGE_ID, '12', 'V')
@@ -131,7 +131,7 @@ class NumberedChecksTests(unittest.TestCase):
 
     def test_last_result_carries_the_banner_words(self):
         self.assertIsNone(self.g.state()['last'])
-        self.g.submit(DISCHARGE_ID, '0.02', 'V'); self.g.submit('fuse', '0.3', 'OHM')
+        self.g.submit(DISCHARGE_ID, '0.02', 'V'); self.g.submit('fuse', '0.3', 'OHM', beep='yes')
         last = self.g.state()['last']; self.assertEqual((last['n'], last['ok']), (2, True)); self.assertIn('fuse', last['words'])
 
     def test_points_on_the_same_spot_share_one_marker_label(self):
@@ -140,7 +140,7 @@ class NumberedChecksTests(unittest.TestCase):
         self.assertEqual(labels['1+4 RED']['numbers'], [1, 4]); self.assertEqual(len(labels['1+4 RED']['titles']), 2)
         self.assertEqual(len(ov), 12 - 2)  # 6 checks x 2 points, minus the two merged pairs
         self.assertEqual(labels['1+4 RED']['state'], 'current')
-        self.g.submit(DISCHARGE_ID, '0.02', 'V'); self.g.submit('fuse', '0.3', 'OHM'); self.g.submit('bridge', '0.55', 'V')
+        self.g.submit(DISCHARGE_ID, '0.02', 'V'); self.g.submit('fuse', '0.3', 'OHM', beep='yes'); self.g.submit('bridge', '0.55', 'V')
         st = {m['label']: m['state'] for m in self.g.state()['overview']}
         self.assertEqual((st['2 RED'], st['3 BLACK'], st['4 RED'] if '4 RED' in st else st['1+4 RED'], st['5 RED']), ('ok', 'ok', 'current', 'waiting'))
         self.g.submit('bulk-cap', None, None, overload=True); self.g.submit('switch', '0.2', 'OHM')
@@ -188,7 +188,7 @@ class SuspectTests(unittest.TestCase):
         good_values = {'fuse': ('0.2', 'OHM'), 'bridge': ('0.55', 'V'), 'bulk-cap': ('900', 'KOHM'), 'switch': ('2', 'MOHM'), 'output': ('20', 'KOHM')}
         for key, (text, unit) in good_values.items():
             if key in bad: self.g.submit(key, None, None, overload=(key == 'bridge')) if key == 'bridge' else self.g.submit(key, '0.1', 'OHM')
-            else: self.g.submit(key, text, unit)
+            else: self.g.submit(key, text, unit, beep='yes')
         return self.g.state()
 
     def test_one_failed_check_gives_one_lettered_suspect_with_its_marker(self):
@@ -222,6 +222,107 @@ class SuspectTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup)
         g = GuideSession(tmp.name, None, demo_photo=draw_charger_board()); g.acknowledge_safety(); g.import_photo(g.demo_photo, 'd.png')
         c = g.add_manual('continuity', {'x': .2, 'y': .3, 'label': 'a'}, {'x': .3, 'y': .3, 'label': 'b'}); self.assertIsNone(c.part_marker)
+
+
+class UnitAndAmbiguityTests(unittest.TestCase):
+    """The knob position fixes the unit; a bare 1 is asked about; a continuity check follows the beep."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
+        self.g = GuideSession(self.tmp.name, FakeProvider(FIXTURE), demo_photo=draw_charger_board())
+        self.g.acknowledge_safety(); self.g.import_photo(self.g.demo_photo, 'demo.png'); self.g.give_consent(self.g.photo_sha256); self.g.propose()
+        for key in list(self.g.proposals): self.g.decide(key, 'CONFIRMED')
+        self.g.decide(DISCHARGE_ID, 'CONFIRMED'); self.g.begin(); self.g.submit(DISCHARGE_ID, '0.1', 'V')
+        self.g.submit('fuse', '0.3', beep='yes'); self.g.submit('bridge', '0.55')
+
+    def rows(self): return {r['id']: r for r in self.g.state()['results']}
+
+    def test_unit_table_matches_the_face(self):
+        self.assertEqual(POSITION_UNIT['ohm200k'], 'KOHM'); self.assertEqual(POSITION_UNIT['vdc200m'], 'MV'); self.assertEqual(POSITION_UNIT['vdc600'], 'V')
+        self.assertEqual(POSITION_UNIT['ohm200'], 'OHM'); self.assertEqual(POSITION_UNIT['ohm2m'], 'MOHM')
+        self.assertTrue(set(POSITION_UNIT) <= set(POSITIONS)); self.assertNotIn('diode', POSITION_UNIT)  # diode/beep unit is not verified
+        self.assertEqual(unit_fixed('resistance', 'ohm200k')['label'], 'kΩ'); self.assertIn('Ω 200k', unit_fixed('resistance', 'ohm200k')['because'])
+        self.assertEqual(display_unit_rule('.550'), 'V'); self.assertEqual(display_unit_rule('550'), 'MV')
+
+    def test_the_unit_comes_from_the_position_not_the_user(self):
+        cur = self.g.state()['current']; self.assertEqual(cur['id'], 'bulk-cap')
+        self.assertEqual(cur['meter_position'], 'ohm200k'); self.assertEqual(cur['unit_fixed']['unit'], 'KOHM')
+        self.g.submit('bulk-cap', '62')  # no unit sent: 62 kΩ, which is over the 10 kΩ minimum, so a pass
+        r = self.rows()['bulk-cap']
+        self.assertEqual((r['value'], r['unit'], r['shown'], r['ok'], r['unit_source']), (62000.0, 'OHM', '62 kΩ', True, 'POSITION'))
+
+    def test_the_old_wrong_unit_cannot_happen_without_the_user_choosing_it(self):
+        self.g.submit('bulk-cap', '5')  # 5 kΩ on the 200k range: below the 10 kΩ minimum, a real short
+        self.assertEqual((self.rows()['bulk-cap']['value'], self.rows()['bulk-cap']['ok']), (5000.0, False))
+
+    def test_a_bare_1_asks_and_blocks_advance(self):
+        for typed in ('1', '1.', '1 .', '-1', ' 1 '):
+            self.assertIsNone(self.g.submit('bulk-cap', typed))
+            q = self.g.state()['question']; self.assertEqual((q['kind'], q['step_id']), ('lone_one', 'bulk-cap'))
+            self.assertEqual(self.g.state()['current']['id'], 'bulk-cap'); self.assertEqual(self.rows()['bulk-cap']['status'], 'current')
+            with self.assertRaises(Rejected): self.g.submit('switch', '5')
+            self.g.cancel_question(); self.assertIsNone(self.g.state()['question'])
+        self.g.submit('bulk-cap', '1.00')  # other digits or a decimal: a real number, no question
+        self.assertIsNone(self.g.state()['question']); self.assertEqual(self.g.state()['current']['id'], 'switch')
+        self.assertEqual(self.rows()['bulk-cap']['value'], 1000.0)
+
+    def test_lone_1_answered_over_the_limit_records_ol(self):
+        self.g.submit('bulk-cap', '1'); self.g.answer('bulk-cap', 'lone_one', 'ol')
+        r = self.rows()['bulk-cap']; self.assertEqual((r['overload'], r['shown'], r['ok'], r['lone_one']), (True, 'OL', True, 'ol'))  # OL is the pass for "not shorted"
+        self.assertEqual(self.g.state()['current']['id'], 'switch'); self.assertIsNone(self.g.state()['question'])
+
+    def test_lone_1_answered_as_the_number_one_records_one_in_the_position_unit(self):
+        self.g.submit('bulk-cap', '1'); self.g.answer('bulk-cap', 'lone_one', 'one')
+        r = self.rows()['bulk-cap']; self.assertEqual((r['value'], r['overload'], r['shown'], r['ok'], r['lone_one']), (1000.0, False, '1 kΩ', False, 'one'))
+
+    def test_wrong_or_stray_answers_are_refused(self):
+        with self.assertRaises(Rejected): self.g.answer('bulk-cap', 'lone_one', 'ol')  # nothing asked yet
+        self.g.submit('bulk-cap', '1')
+        with self.assertRaises(Rejected): self.g.answer('bulk-cap', 'beep', 'yes')
+        with self.assertRaises(Rejected): self.g.answer('bulk-cap', 'lone_one', 'maybe')
+        with self.assertRaises(Rejected): self.g.answer('switch', 'lone_one', 'ol')
+
+    def test_skipping_clears_the_question(self):
+        self.g.submit('bulk-cap', '1'); self.g.skip('bulk-cap'); self.assertIsNone(self.g.state()['question'])
+
+    def test_continuity_follows_the_beep_and_records_both(self):
+        tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup)
+        g = GuideSession(tmp.name, FakeProvider(FIXTURE), demo_photo=draw_charger_board())
+        g.acknowledge_safety(); g.import_photo(g.demo_photo, 'd.png'); g.give_consent(g.photo_sha256); g.propose()
+        for key in list(g.proposals): g.decide(key, 'CONFIRMED')
+        g.decide(DISCHARGE_ID, 'CONFIRMED'); g.begin(); g.submit(DISCHARGE_ID, '0.1')
+        self.assertIsNone(g.submit('fuse', '0.3')); q = g.state()['question']; self.assertEqual(q['kind'], 'beep')
+        self.assertEqual(g.state()['current']['id'], 'fuse')  # no advance before the beep answer
+        g.answer('fuse', 'beep', 'no')  # a small number but no beep: not connected
+        r = {x['id']: x for x in g.state()['results']}['fuse']
+        self.assertEqual((r['ok'], r['beep'], r['typed'], r['shown']), (False, False, '0.3', 'no beep'))
+        self.assertEqual(g.state()['current']['id'], 'bridge')
+        rows = [json.loads(x) for x in (Path(tmp.name) / 'guide-answers.jsonl').read_text(encoding='utf-8').splitlines()]
+        self.assertEqual([x['step'] for x in rows], [DISCHARGE_ID, 'fuse']); self.assertIs(rows[1]['beep'], False)
+
+    def test_continuity_lone_1_then_no_beep_fails_and_beep_yes_with_a_number_passes(self):
+        # continuity is not in this session's current step; rebuild a session where the fuse is first
+        tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup)
+        g = GuideSession(tmp.name, FakeProvider(FIXTURE), demo_photo=draw_charger_board())
+        g.acknowledge_safety(); g.import_photo(g.demo_photo, 'd.png'); g.give_consent(g.photo_sha256); g.propose()
+        for key in list(g.proposals): g.decide(key, 'CONFIRMED')
+        g.decide(DISCHARGE_ID, 'CONFIRMED'); g.begin(); g.submit(DISCHARGE_ID, '0.1')
+        g.submit('fuse', '1'); self.assertEqual(g.state()['question']['kind'], 'lone_one'); g.answer('fuse', 'lone_one', 'ol')
+        self.assertEqual(g.state()['question']['kind'], 'beep'); g.answer('fuse', 'beep', 'no')
+        r = {x['id']: x for x in g.state()['results']}['fuse']; self.assertEqual((r['ok'], r['shown'], r['overload']), (False, 'OL, no beep', True))
+
+    def test_expected_ranges_still_judge_in_base_units(self):
+        self.g.submit('bulk-cap', '900'); self.g.submit('switch', '2')  # 900 kΩ and 2 kΩ... on their own positions
+        rows = self.rows(); self.assertEqual(rows['bulk-cap']['value'], 900000.0)
+        self.assertEqual(rows['switch']['unit'], 'OHM')
+
+    def test_diode_number_uses_the_decimal_point_rule(self):
+        tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup)
+        g = GuideSession(tmp.name, FakeProvider(FIXTURE), demo_photo=draw_charger_board())
+        g.acknowledge_safety(); g.import_photo(g.demo_photo, 'd.png'); g.give_consent(g.photo_sha256); g.propose()
+        for key in list(g.proposals): g.decide(key, 'CONFIRMED')
+        g.decide(DISCHARGE_ID, 'CONFIRMED'); g.begin(); g.submit(DISCHARGE_ID, '0.1'); g.submit('fuse', '0.3', beep='yes')
+        g.submit('bridge', '550'); r = {x['id']: x for x in g.state()['results']}['bridge']
+        self.assertEqual((r['display_unit'], r['unit_source'], r['ok'], r['shown']), ('MV', 'RULE', True, '550 mV'))
 
 
 class ValidatorTests(unittest.TestCase):
@@ -330,13 +431,13 @@ class GuideFlowTests(unittest.TestCase):
     def test_fake_provider_end_to_end_from_photo_to_summary(self):
         self.ready(); self.confirm_all()
         s = self.g.state(); self.assertEqual(s['current']['id'], DISCHARGE_ID)
-        with self.assertRaises(Rejected): self.g.submit('fuse', '0.2', 'OHM')  # capacitor first
+        with self.assertRaises(Rejected): self.g.submit('fuse', '0.2', 'OHM', beep='yes')  # capacitor first
         with self.assertRaises(Rejected): self.g.skip(DISCHARGE_ID)
         self.g.submit(DISCHARGE_ID, '12', 'V')
         self.assertTrue(self.g.discharge_wait); self.assertEqual(self.g.state()['current']['id'], DISCHARGE_ID)
         self.g.submit(DISCHARGE_ID, '-0.4', 'V'); self.assertFalse(self.g.discharge_wait)
         with self.assertRaises(Rejected): self.g.submit('fuse', 'about two', 'OHM')
-        self.assertEqual(self.g.submit('fuse', '0.3', 'OHM')['interpretation'], 'WITHIN_EXPECTED')
+        self.assertEqual(self.g.submit('fuse', '0.3', 'OHM', beep='yes')['interpretation'], 'WITHIN_EXPECTED')
         self.assertEqual(self.g.submit('bridge', None, None, overload=True)['interpretation'], 'OUTSIDE_EXPECTED')
         self.assertEqual(self.g.submit('bulk-cap', None, None, overload=True)['interpretation'], 'WITHIN_EXPECTED')
         self.assertEqual(self.g.submit('switch', '0.2', 'OHM')['interpretation'], 'OUTSIDE_EXPECTED')
@@ -354,13 +455,13 @@ class GuideFlowTests(unittest.TestCase):
         self.ready(); self.confirm_all()
         self.g.submit(DISCHARGE_ID, '0.1', 'V')
         for key, text, unit in (('fuse', '0.2', 'OHM'), ('bridge', '0.55', 'V'), ('bulk-cap', '900', 'KOHM'), ('switch', '2', 'MOHM'), ('output', '20', 'KOHM')):
-            self.g.submit(key, text, unit)
+            self.g.submit(key, text, unit, beep='yes')
         self.assertIn('needs more than a basic repair', self.g.state()['summary']['advice'])
 
     def test_skipped_checks_are_not_reported_as_passed(self):
         self.ready(); self.confirm_all()
         self.g.submit(DISCHARGE_ID, '.3', 'V')  # leading-dot numbers are accepted
-        self.g.submit('fuse', '0.2', 'OHM'); self.g.skip('bridge')
+        self.g.submit('fuse', '0.2', 'OHM', beep='yes'); self.g.skip('bridge')
         for key, text, unit in (('bulk-cap', '900', 'KOHM'), ('switch', '2', 'MOHM'), ('output', '20', 'KOHM')):
             self.g.submit(key, text, unit)
         m = self.g.state()['summary']
@@ -368,7 +469,7 @@ class GuideFlowTests(unittest.TestCase):
         self.assertEqual(m['skipped'], ['the bridge rectifier BD1'])
 
     def test_diode_reading_in_millivolts(self):
-        self.ready(); self.confirm_all(); self.g.submit(DISCHARGE_ID, '0', 'V'); self.g.submit('fuse', '0.2', 'OHM')
+        self.ready(); self.confirm_all(); self.g.submit(DISCHARGE_ID, '0', 'V'); self.g.submit('fuse', '0.2', 'OHM', beep='yes')
         self.assertEqual(self.g.submit('bridge', '543', 'MV')['interpretation'], 'WITHIN_EXPECTED')
 
     def test_no_second_send_while_waiting(self):
@@ -402,7 +503,7 @@ class GuideFlowTests(unittest.TestCase):
         with self.assertRaises(Rejected): g.propose()
         g.add_manual('continuity', {'x': .16, 'y': .31, 'label': 'left end of the fuse'}, {'x': .27, 'y': .31, 'label': 'right end of the fuse'})
         g.set_no_capacitor(True); g.decide('my-continuity-1', 'CONFIRMED'); g.begin()
-        self.assertEqual(g.submit('my-continuity-1', None, None, overload=True)['interpretation'], 'OUTSIDE_EXPECTED')
+        self.assertEqual(g.submit('my-continuity-1', None, None, overload=True, beep='no')['interpretation'], 'OUTSIDE_EXPECTED')
         self.assertEqual(g.status, 'SUMMARY')
 
 

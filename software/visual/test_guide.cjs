@@ -72,7 +72,7 @@ const ctx2 = vm.createContext({
 });
 vm.runInContext(fs.readFileSync(__dirname + '/guide.js', 'utf8'), ctx2);
 const step = (n, id, extra) => ({id, n, total: 6, title: 'T' + n, why: 'w', kind: 'continuity', meter_position: 'diode', lcd: {text: '0.4', align: 'right'},
-  tile: {text: '▶| •)))', colour: 'green', group: 'Ω'}, units: ['OHM'], can_skip: true, red: {x: 0.2, y: 0.2, label: 'a'}, black: {x: 0.3, y: 0.2, label: 'b'},
+  tile: {text: '▶| •)))', colour: 'green', group: 'Ω'}, units: ['OHM', 'KOHM'], unit_fixed: {unit: 'KOHM', label: 'kΩ', because: 'because the knob is on Ω 200k'}, can_skip: true, red: {x: 0.2, y: 0.2, label: 'a'}, black: {x: 0.3, y: 0.2, label: 'b'},
   expected_words: 'e', meter_guide: {dial: 'd', warning: '', other_meter: 'o', red_socket: 'r', black_socket: 'b', check_meter: 'c', unit_hint: 'u', screen: 's'}, ...extra});
 const reading = (cur, last) => ({...state, status: 'READING', current: cur, last, results: [], overview: [], photo: {sha256: 'a'}});
 ctx2.s1 = reading(step(1, 'discharge'), null);
@@ -118,6 +118,37 @@ ctx2.sum0 = summaryState([]);
 vm.runInContext('zoomOff = false; render(sum0)', ctx2);
 assert.equal(rings().length, 0, 'All pass: no ring'); assert.equal(els.get('sum-pointer').hidden, true);
 
+// The unit is fixed by the knob: shown as text, sent only if the person changed it under "Different meter?".
+vm.runInContext('render(s2)', ctx2);
+assert.equal(els.get('unit-fixed').textContent, 'kΩ because the knob is on Ω 200k');
+assert.equal(els.get('unit').value, 'KOHM', 'The select defaults to the position unit');
+fetches.length = 0; els.get('value').value = '7'; els.get('enter').onclick();
+assert.ok(!String(fetches[0]).includes('"unit"'), 'The unit is not sent unless the person changed it');
+els.get('unit').onchange(); els.get('value').value = '5'; fetches.length = 0; els.get('enter').onclick();
+assert.ok(String(fetches[0]).includes('"unit":"KOHM"'), 'A changed unit is sent');
+assert.equal(vm.runInContext('resultText({status: "done", ok: true, shown: "62 kΩ"})', context), '62 kΩ · OK');
+assert.equal(vm.runInContext('resultText({status: "done", ok: false, shown: "no beep"})', context), 'no beep · Not OK');
+// Questions: a bare 1 and "did it beep" replace the number row and send the answer; nothing is recorded by the page itself.
+const qbox = {children: [], hidden: true, dataset: {}, replaceChildren(...k) { this.children = k; }}; els.set('question', qbox);
+const rowBox = fake(); els.set('entry-row', rowBox);
+ctx2.q1 = {...reading(step(2, 'fuse'), {n: 1, ok: true, words: 'x'}), question: {kind: 'lone_one', step_id: 'fuse', typed: '1'}};
+vm.runInContext('render(q1)', ctx2);
+assert.equal(qbox.hidden, false); assert.equal(rowBox.hidden, true, 'The number row is replaced by the question');
+assert.match(qbox.children[0].textContent, /You typed 1/);
+const picks = qbox.children.filter(c => /qbtn/.test(c.className));
+assert.equal(picks.length, 2, 'Two LCD pictures to choose from');
+assert.match(picks[0].innerHTML, /<svg/); assert.match(picks[0].innerHTML, /Only a 1 at the far left, nothing else/);
+assert.match(picks[1].innerHTML, /The number 1 with other digits or a decimal, like 1.00 or 001/);
+assert.match(picks[0].innerHTML, /text-anchor="start"[^>]*>1 \.</, 'The first picture has the 1 at the far left');
+fetches.length = 0; picks[0].onclick();
+assert.ok(String(fetches[0]).includes('"action":"answer"') && String(fetches[0]).includes('"question":"lone_one"') && String(fetches[0]).includes('"choice":"ol"'));
+fetches.length = 0; picks[1].onclick(); assert.ok(String(fetches[0]).includes('"choice":"one"'));
+ctx2.q2 = {...reading(step(2, 'fuse'), null), question: {kind: 'beep', step_id: 'fuse', typed: '0.3'}};
+vm.runInContext('render(q2)', ctx2);
+assert.match(qbox.children[0].textContent, /Did the meter beep/); fetches.length = 0; qbox.children[1].onclick();
+assert.ok(String(fetches[0]).includes('"question":"beep"') && String(fetches[0]).includes('"choice":"yes"'));
+ctx2.q3 = reading(step(2, 'fuse'), null); vm.runInContext('render(q3)', ctx2);
+assert.equal(qbox.hidden, true); assert.equal(rowBox.hidden, false, 'No question: the number row is back');
 vm.runInContext('act({action: "reading"})', ctx2).then(ok => {
   assert.equal(ok, false);
   vm.runInContext('render(state)', ctx2); // a poll arrives with error null

@@ -86,7 +86,7 @@ function fmtValue(v,unit){
 function resultText(r){
   if(r.status==='skipped')return 'skipped';
   if(r.ok===null||r.ok===undefined)return r.status==='current'?'now':'waiting';
-  return (r.overload?'OL':fmtValue(r.value,r.unit))+' · '+(r.ok?'OK':'Not OK');
+  return (r.shown||(r.overload?'OL':fmtValue(r.value,r.unit)))+' · '+(r.ok?'OK':'Not OK');
 }
 function bannerText(s){
   const l=s&&s.last;if(!l)return '';
@@ -254,12 +254,35 @@ function renderReading(s){
   $('setup-list').replaceChildren(...[c.meter_guide.red_socket,c.meter_guide.black_socket,c.meter_guide.check_meter,c.meter_guide.unit_hint].map(t=>el('li',t)));
   $('probe-where').textContent=`How to do this check:\n1. Turn the knob to the yellow position shown on the meter above.\n2. Plug the leads in as drawn: red in the middle hole, black in the right hole.\n3. Touch the RED probe tip to the ${c.red.label}.\n4. Touch the BLACK probe tip to the ${c.black.label}.\n5. Hold both still for two seconds, read the meter screen, and type the number below.`;
   $('expect').textContent='The meter should show: '+c.expected_words;$('ol-help').textContent=c.meter_guide.screen;
-  const unit=$('unit');if(unit.dataset.for!==c.id){unit.replaceChildren(...c.units.map(u=>{const o=el('option',UNIT_LABEL[u]);o.value=u;return o;}));unit.dataset.for=c.id;$('value').value='';advance();}
+  const unit=$('unit');
+  if(unit.dataset.for!==c.id){unit.replaceChildren(...c.units.map(u=>{const o=el('option',UNIT_LABEL[u]);o.value=u;return o;}));unit.dataset.for=c.id;unit.value=c.unit_fixed.unit||c.units[0];unitTouched=false;$('value').value='';advance();}
+  const uf=c.unit_fixed;$('unit-fixed').textContent=uf.label?`${uf.label} ${uf.because}`:uf.because;
+  renderQuestion(s,c);
   $('skip').hidden=!c.can_skip;
   $('discharge-wait').hidden=!s.discharge_wait;
   const l=s.last,bn=$('advance-banner');bn.textContent=bannerText(s);bn.hidden=!l;bn.className='banner'+(l?(l.ok===true?' ok':l.ok===false?' bad':''):'');
 }
 // A new check: unmissable. Banner is already set; bring the top of the step into view, flash the title, focus the number field.
+let unitTouched=false;
+// A small LCD picture for the "which one is on your screen" question.
+function lcdMini(text,align){
+  const left=align==='left';
+  return `<svg viewBox="0 0 170 64" width="104" height="38" aria-hidden="true"><rect x="2" y="2" width="166" height="60" rx="6" fill="#c9d4b8" stroke="#050607" stroke-width="3"/>`+
+    `<text x="${left?14:156}" y="46" text-anchor="${left?'start':'end'}" font-size="40" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="#22301f" xml:space="preserve">${text}</text></svg>`;
+}
+function qbutton(html,fn,cls){const b=el('button',null,'qbtn'+(cls?' '+cls:''));b.type='button';b.innerHTML=html;b.onclick=fn;return b;}
+function renderQuestion(s,c){
+  const q=s.question&&s.question.step_id===c.id?s.question:null,box=$('question');
+  $('entry-row').hidden=!!q;box.hidden=!q;if(!q)return;
+  const key=q.kind+'|'+q.typed+'|'+c.id;if(box.dataset.key===key)return;box.dataset.key=key;
+  const ans=choice=>()=>act({action:'answer',step_id:c.id,question:q.kind,choice}).catch(report);
+  const again=btn('Type the number again',()=>act({action:'cancel_question'}).catch(report),'ghost');
+  if(q.kind==='lone_one')box.replaceChildren(el('p','You typed 1. Which one is on your meter screen?','q-title'),
+    qbutton(lcdMini('1 .','left')+'<span>Only a 1 at the far left, nothing else</span>',ans('ol')),
+    qbutton(lcdMini('1.00','right')+'<span>The number 1 with other digits or a decimal, like 1.00 or 001</span>',ans('one')),again);
+  else box.replaceChildren(el('p','Did the meter beep?','q-title'),
+    qbutton('<b class="beep">)))</b><span>Yes, it beeped</span>',ans('yes'),'inline'),qbutton('<b class="beep">×</b><span>No beep</span>',ans('no'),'inline'),again);
+}
 let flip=false;
 function advance(){
   flip=!flip;$('step-title').className=flip?'flashA':'flashB';
@@ -285,7 +308,8 @@ function wire(){
     act({action:'add_manual',template:$('manual-kind').value,red:{...manualDraft.red,label:$('manual-red').value||'red probe spot'},black:{...manualDraft.black,label:$('manual-black').value||'black probe spot'}}).then(ok=>{if(ok){manualDraft={red:null,black:null};editing=null;placing=null;}}).catch(report);};
   $('begin').onclick=()=>{editing=null;placing=null;act({action:'begin'}).catch(report);};
   $('value').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('enter').onclick();}});
-  $('enter').onclick=()=>act({action:'reading',step_id:S.current.id,text:$('value').value,unit:$('unit').value}).catch(report);
+  $('unit').onchange=()=>{unitTouched=true;};
+  $('enter').onclick=()=>act({action:'reading',step_id:S.current.id,text:$('value').value,unit:unitTouched?$('unit').value:undefined}).catch(report);
   $('ol').onclick=()=>act({action:'reading',step_id:S.current.id,overload:true}).catch(report);
   $('skip').onclick=()=>act({action:'skip',step_id:S.current.id}).catch(report);
   const frame=$('frame');

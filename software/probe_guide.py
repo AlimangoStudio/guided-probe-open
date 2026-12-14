@@ -55,6 +55,14 @@ POSITIONS = OrderedDict([
     ('ohm200k', ('Ω 200k', 'Ω', 'green')), ('ohm2m', ('Ω 2M', 'Ω', 'green')),
     ('vdc200m', ('V⎓ 200m', 'V⎓', 'white')), ('vdc2', ('V⎓ 2', 'V⎓', 'white')), ('vdc20', ('V⎓ 20', 'V⎓', 'white')),
     ('vdc200', ('V⎓ 200', 'V⎓', 'white')), ('vdc600', ('V⎓ 600', 'V⎓', 'white'))])
+# The unit the screen shows at each knob position, so the beginner never picks it (typing "1" with the wrong unit
+# gave wrong verdicts). Ranges: V 600/200/20/2 read volts, 200m reads millivolts, ohm 200 reads ohms, 2k/20k/200k read
+# kilohms, 2M reads megohms (the printed range is the full-scale value, the screen shows the number in that unit).
+# The diode/beep position is deliberately absent: its display unit could NOT be verified here (the DT830 class shows the
+# forward drop, but we did not confirm mV against a datasheet), so diode checks use display_unit_rule() and continuity
+# checks are decided by the beep question, not by the number.
+POSITION_UNIT = {'vdc600': 'V', 'vdc200': 'V', 'vdc20': 'V', 'vdc2': 'V', 'vdc200m': 'MV', 'ohm200': 'OHM',
+                 'ohm2k': 'KOHM', 'ohm20k': 'KOHM', 'ohm200k': 'KOHM', 'ohm2m': 'MOHM'}
 OHM_POSITIONS = (('ohm200', 200.0), ('ohm2k', 2e3), ('ohm20k', 2e4), ('ohm200k', 2e5), ('ohm2m', 2e6))
 OTHER_METER = {
     'dc_volts': 'DC volts, 600 V range or higher',
@@ -90,6 +98,11 @@ def lookalike_groups(pos):
         if pid != pos and len(w) > 1 and w[-1] == words[-1] and group != POSITIONS[pos][1] and group not in out:
             out.append(group)
     return out
+
+
+def display_unit_rule(text):
+    """Diode position, UNVERIFIED rule: a number with a decimal point is volts (.550), a whole number is millivolts (550)."""
+    return 'V' if re.search(r'[.,]', text) else 'MV'
 
 
 def knob_words(pos):
@@ -149,6 +162,8 @@ SAFETY_SCREEN = [
 ]
 
 DISCHARGE_ID = 'discharge'
+LONE_ONE = re.compile(r'\s*-?1\s*[.,]?\s*')  # a bare 1 (or 1. / 1 . / -1): over the limit, or the number one?
+
 DISCHARGE = {
     'title': 'Measure the big capacitor to check it is empty',
     'part': 'the big capacitor',
@@ -211,19 +226,29 @@ class Check:
         return data
 
 
-UNIT_HINT = {
-    'continuity': 'Type the number on the screen. If you also see a small k or M next to it, choose kΩ or MΩ; anything with k or M is not a good connection.',
-    'resistance': 'Look for a small k (thousand) or M (million) next to the number and choose the same unit: 4.7 with a k is 4.7 kΩ.',
-    'diode': 'Some meters show this in mV, for example 543 instead of 0.543. If the number is bigger than 10, choose mV.',
-    'dc_volts': 'If you see a small m next to the V, choose mV.',
-}
+def unit_words(kind, pos):
+    if kind == 'continuity':
+        return 'On this setting the beep matters more than the number: you will be asked if it beeped.'
+    if pos in POSITION_UNIT:
+        return f'Type the number exactly as shown. It is in {UNIT_WORDS[POSITION_UNIT[pos]]} because the knob is on {POSITIONS[pos][0]}.'
+    return 'Type the number exactly as shown. A number with a decimal point is volts, a whole number is millivolts.'
+
+
+def unit_fixed(kind, pos):
+    """What the page shows next to the number field. unit None = nothing to pick or show."""
+    if kind == 'continuity':
+        return {'unit': None, 'label': '', 'because': 'The beep decides.'}
+    if pos in POSITION_UNIT:
+        u = POSITION_UNIT[pos]
+        return {'unit': u, 'label': UNIT_WORDS[u], 'because': f'because the knob is on {POSITIONS[pos][0]}'}
+    return {'unit': None, 'label': 'V or mV', 'because': 'a decimal point means volts, a whole number means mV'}
 
 
 def meter_words(kind, *, expected_min=0.0, ol_is_pass=False):
     pos = meter_position(kind, expected_min=expected_min, ol_is_pass=ol_is_pass)
     return {'dial': knob_words(pos), 'warning': look_alike_warning(pos), 'other_meter': other_meter_words(kind, pos),
             'check_meter': METER_GUIDE[kind]['check_meter'], 'red_socket': SOCKETS['red'], 'black_socket': SOCKETS['black'],
-            'screen': SCREEN_OL, 'unit_hint': UNIT_HINT[kind]}
+            'screen': SCREEN_OL, 'unit_hint': unit_words(kind, pos)}
 
 
 def suspect_words(suspects):
@@ -563,7 +588,7 @@ class GuideSession:
         self.consent_for = None; self.proposals = OrderedDict(); self.dropped = []; self.session = None
         self.capacitor = {'red': None, 'black': None, 'decision': 'PENDING', 'source': None}
         self.no_capacitor = False; self.verdicts = {}; self.discharge_wait = False; self.proposing = False
-        self.order = []; self.last = None
+        self.order = []; self.last = None; self.pending = None; self.answers = {}
 
     def acknowledge_safety(self):
         with self.lock:
@@ -729,49 +754,112 @@ class GuideSession:
             session = Session(steps, self.photo_path, w, h, HandHeldMeter(), self.out / 'guide-readings.jsonl')
             session.begin_typed()
             self.session = session; self.status = 'READING'; self.verdicts = {}
-            self.order = [st.id for st in steps]; self.last = None  # step numbers: position in this list + 1, fixed for the session
+            self.order = [st.id for st in steps]; self.last = None; self.pending = None; self.answers = {}  # step numbers: position in this list + 1, fixed for the session
 
-    def submit(self, step_id, text=None, unit=None, overload=False):
+    # A typed reading is settled in steps. Nothing reaches the session (so nothing advances) until every question is
+    # answered: a lone "1" (over the limit, or the number 1?) and, for a continuity check, "did it beep?".
+    def submit(self, step_id, text=None, unit=None, overload=False, *, one=None, beep=None):
         with self.lock:
             if self.session is None or self.status != 'READING':
                 raise Rejected('No check is waiting for a reading')
-            if overload:
-                value = None
+            if step_id != self.session.current:
+                raise Rejected('Type the result for the current check')
+            if not overload and (not isinstance(text, str) or not (re.fullmatch(r'\s*-?(?:\d+(?:[.,]\d*)?|[.,]\d+)\s*', text) or LONE_ONE.fullmatch(text))):
+                raise Rejected('Type the number shown on the meter, for example 0.62')
+            kind = self._kind(step_id)
+            if unit is not None and unit not in self._unit_factors(kind):
+                raise Rejected('Choose the unit shown on the meter')
+            self.pending = {'step_id': step_id, 'text': (text or '').strip(), 'unit': unit, 'overload': bool(overload), 'one': one, 'beep': beep}
+            return self._settle()
+
+    def answer(self, step_id, question, choice):
+        with self.lock:
+            p = self.pending
+            if p is None or p['step_id'] != step_id or self._question() is None or self._question()['kind'] != question:
+                raise Rejected('No such question is waiting')
+            if question == 'lone_one' and choice in ('ol', 'one'):
+                p['one'] = choice
+            elif question == 'beep' and choice in ('yes', 'no'):
+                p['beep'] = choice
             else:
-                if not isinstance(text, str) or not re.fullmatch(r'\s*-?(?:\d+(?:[.,]\d*)?|[.,]\d+)\s*', text or ''):
-                    raise Rejected('Type the number shown on the meter, for example 0.62')
-                kind = 'dc_volts' if step_id == DISCHARGE_ID else self.proposals[step_id]['check'].kind
-                units = {'OHM': 1.0, 'KOHM': 1e3, 'MOHM': 1e6} if kind in ('continuity', 'resistance') else {'V': 1.0, 'MV': 1e-3}
-                if unit not in units:
-                    raise Rejected('Choose the unit shown on the meter')
-                value = float(text.strip().replace(',', '.')) * units[unit]
-            entry = self.session.submit_typed_reading(step_id, value, overload=overload)
-            ok = entry['interpretation'] == 'WITHIN_EXPECTED'
-            if step_id == DISCHARGE_ID:
-                self.verdicts[step_id] = {'ok': ok, 'words': DISCHARGE['pass'] if ok else DISCHARGE['fail']}
-                if not ok:
-                    self.discharge_wait = True
-                    self.session.retype(DISCHARGE_ID)  # nothing else unlocks until it reads under 5 V
-                else:
-                    self.discharge_wait = False
+                raise Rejected('Choose one of the pictures')
+            return self._settle()
+
+    def cancel_question(self):
+        with self.lock:
+            self.pending = None
+
+    def _kind(self, step_id):
+        return 'dc_volts' if step_id == DISCHARGE_ID else self.proposals[step_id]['check'].kind
+
+    @staticmethod
+    def _unit_factors(kind):
+        return {'OHM': 1.0, 'KOHM': 1e3, 'MOHM': 1e6} if kind in ('continuity', 'resistance') else {'V': 1.0, 'MV': 1e-3}
+
+    def _position(self, step_id):
+        if step_id == DISCHARGE_ID:
+            return meter_position('dc_volts')
+        c = self.proposals[step_id]['check']
+        return meter_position(c.kind, expected_min=c.base_range()[0], ol_is_pass=c.ol_is_pass)
+
+    def _question(self):
+        p = self.pending
+        if p is None:
+            return None
+        if not p['overload'] and p['one'] is None and LONE_ONE.fullmatch(p['text']):
+            return {'kind': 'lone_one', 'step_id': p['step_id'], 'typed': p['text']}
+        if self._kind(p['step_id']) == 'continuity' and p['beep'] is None:
+            return {'kind': 'beep', 'step_id': p['step_id'], 'typed': 'OL' if (p['overload'] or p['one'] == 'ol') else p['text']}
+        return None
+
+    def _settle(self):
+        if self._question() is not None:
+            return None
+        p = self.pending; step_id = p['step_id']; kind = self._kind(step_id)
+        overload = p['overload'] or p['one'] == 'ol'
+        text = '1' if p['one'] == 'one' else p['text']
+        if p['unit'] is not None:
+            unit, unit_source = p['unit'], 'USER_OVERRIDE'
+        elif kind == 'continuity':
+            unit, unit_source = 'OHM', 'NONE'  # the number is informational here; the beep decides
+        elif self._position(step_id) in POSITION_UNIT:
+            unit, unit_source = POSITION_UNIT[self._position(step_id)], 'POSITION'
+        else:
+            unit, unit_source = display_unit_rule(text), 'RULE'
+        value = None if overload else float(text.replace(',', '.')) * self._unit_factors(kind)[unit]
+        entry = self.session.submit_typed_reading(step_id, value, overload=overload)
+        ok = (p['beep'] == 'yes') if kind == 'continuity' else entry['interpretation'] == 'WITHIN_EXPECTED'
+        self.pending = None
+        self.answers[step_id] = {'typed': 'OL' if overload else text, 'display_unit': None if (overload or kind == 'continuity') else unit,
+                                 'unit_source': unit_source, 'lone_one': p['one'], 'beep': None if kind != 'continuity' else p['beep'] == 'yes'}
+        with open(self.out / 'guide-answers.jsonl', 'a', encoding='utf-8') as fh:
+            fh.write(json.dumps({'step': step_id, 'kind': kind, 'position': self._position(step_id)} | self.answers[step_id]) + '\n')
+        if step_id == DISCHARGE_ID:
+            self.verdicts[step_id] = {'ok': ok, 'words': DISCHARGE['pass'] if ok else DISCHARGE['fail']}
+            if not ok:
+                self.discharge_wait = True
+                self.session.retype(DISCHARGE_ID)  # nothing else unlocks until it reads under 5 V
             else:
-                c = self.proposals[step_id]['check']
-                self.verdicts[step_id] = {'ok': ok, 'words': c.if_pass if ok else c.if_fail}
-            self.last = {'n': self.step_number(step_id), 'ok': ok, 'words': self.verdicts[step_id]['words']}
-            if self.session.status == 'COMPLETE':
-                self.status = 'SUMMARY'
-            return entry
+                self.discharge_wait = False
+        else:
+            c = self.proposals[step_id]['check']
+            self.verdicts[step_id] = {'ok': ok, 'words': c.if_pass if ok else c.if_fail}
+        self.last = {'n': self.step_number(step_id), 'ok': ok, 'words': self.verdicts[step_id]['words']}
+        if self.session.status == 'COMPLETE':
+            self.status = 'SUMMARY'
+        return entry
 
     def retype(self, step_id):
         with self.lock:
             if self.session is None:
                 raise Rejected('No checks started')
-            self.session.retype(step_id); self.verdicts.pop(step_id, None); self.last = None; self.status = 'READING'
+            self.session.retype(step_id); self.verdicts.pop(step_id, None); self.answers.pop(step_id, None); self.pending = None; self.last = None; self.status = 'READING'
 
     def skip(self, step_id):
         with self.lock:
             if self.session is None or step_id == DISCHARGE_ID:
                 raise Rejected('The capacitor check cannot be skipped')
+            self.pending = None
             self.session.skip_typed(step_id); self.verdicts[step_id] = {'ok': None, 'words': 'Skipped.'}
             self.last = {'n': self.step_number(step_id), 'ok': None, 'words': 'Skipped.'}
             if self.session.status == 'COMPLETE':
@@ -787,7 +875,7 @@ class GuideSession:
                 c = p['check']; res = self.session.sequence.results.get(key)
                 if key in self.session.sequence.skipped or res is None:
                     skipped.append(c.part); continue
-                if res['interpretation'] == 'WITHIN_EXPECTED':
+                if self.verdicts[key]['ok']:
                     passed.append(c.part)
                 else:
                     failed.append({'title': c.title, 'part': c.part, 'meaning': c.if_fail, 'repair': REPAIR_WORDS[c.repair], 'repair_level': c.repair,
@@ -829,9 +917,9 @@ class GuideSession:
             return {'id': key, 'kind': 'dc_volts', 'title': DISCHARGE['title'], 'part': DISCHARGE['part'], 'why': DISCHARGE['why'],
                     'red': asdict(self.capacitor['red']), 'black': asdict(self.capacitor['black']), 'meter_guide': words,
                     'expected_words': 'Less than 5 V (a minus sign in front is fine). If it shows more, touch nothing, wait 10 minutes and measure again: it drains by itself.',
-                    'units': ['V', 'MV'], 'can_skip': False} | more | self.numbering(key)
+                    'units': ['V', 'MV'], 'can_skip': False, 'unit_fixed': unit_fixed('dc_volts', self._position(key))} | more | self.numbering(key)
         c = self.proposals[key]['check']
-        return c.public() | {'units': list(KINDS[c.kind]['units']) if c.kind != 'continuity' else ['OHM'], 'can_skip': True} | self.numbering(key)
+        return c.public() | {'units': list(KINDS[c.kind]['units']) if c.kind != 'continuity' else ['OHM'], 'can_skip': True, 'unit_fixed': unit_fixed(c.kind, self._position(key))} | self.numbering(key)
 
     # -- numbered checks: ONE place. The capacitor check is 1 when there is one, then the confirmed checks in order.
     def step_number(self, step_id):
@@ -856,11 +944,17 @@ class GuideSession:
         for i, key in enumerate(self.order):
             v = self.verdicts.get(key); h = latest.get(key)
             row = {'n': i + 1, 'id': key, 'title': self._step_points(key)[0], 'value': None, 'unit': None, 'overload': False,
-                   'ok': None, 'source': None, 'words': None, 'suspect': None, 'status': 'current' if key == cur else 'waiting'}
+                   'ok': None, 'source': None, 'words': None, 'suspect': None, 'shown': None, 'typed': None, 'display_unit': None, 'beep': None, 'lone_one': None, 'unit_source': None, 'status': 'current' if key == cur else 'waiting'}
             if v is not None and v['ok'] is None:
                 row['status'] = 'skipped'; row['words'] = v['words']
             elif v is not None and h is not None:
-                row.update(value=h['value'], unit=h['unit'], overload=bool(h.get('overload')), ok=v['ok'], source=h.get('source'), words=v['words'])
+                a = self.answers.get(key, {})
+                cont = self._kind(key) == 'continuity'
+                row.update(value=None if cont else h['value'], unit=None if cont else h['unit'], overload=bool(h.get('overload')), ok=v['ok'],
+                           source=h.get('source'), words=v['words'], typed=a.get('typed'), display_unit=a.get('display_unit'), beep=a.get('beep'),
+                           lone_one=a.get('lone_one'), unit_source=a.get('unit_source'))
+                row['shown'] = (('OL, ' if row['overload'] else '') + ('beep' if row['beep'] else 'no beep')) if cont else (
+                    'OL' if row['overload'] else f"{a.get('typed')} {UNIT_WORDS[a['display_unit']]}" if a.get('display_unit') else None)
                 if key != cur:
                     row['status'] = 'done'
             rows.append(row)
@@ -914,6 +1008,6 @@ class GuideSession:
                                   'decision': cap['decision'], 'source': cap['source'], 'none_on_board': self.no_capacitor,
                                   'verdict': self.verdicts.get(DISCHARGE_ID)},
                     'discharge_wait': self.discharge_wait, 'current': self.current_step(), 'history': history,
-                    'results': self.results(), 'overview': self.overview(), 'last': self.last,
+                    'results': self.results(), 'overview': self.overview(), 'last': self.last, 'question': self._question(),
                     'summary': self.summary() if self.status == 'SUMMARY' else None,
                     'manual_templates': {k: {'title': v['title'], 'dial': v['dial']} for k, v in MANUAL_TEMPLATES.items()}}

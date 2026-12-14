@@ -195,6 +195,7 @@ class Check:
     if_pass: str
     if_fail: str
     repair: str
+    part_marker: Marker | None
     source: str = 'AI_SUGGESTION'
 
     def base_range(self):
@@ -223,6 +224,19 @@ def meter_words(kind, *, expected_min=0.0, ol_is_pass=False):
     return {'dial': knob_words(pos), 'warning': look_alike_warning(pos), 'other_meter': other_meter_words(kind, pos),
             'check_meter': METER_GUIDE[kind]['check_meter'], 'red_socket': SOCKETS['red'], 'black_socket': SOCKETS['black'],
             'screen': SCREEN_OL, 'unit_hint': UNIT_HINT[kind]}
+
+
+def suspect_words(suspects):
+    """The one line above the result: what is ringed on the photo."""
+    if not suspects:
+        return ''
+    nums = [s['n'] for s in suspects]
+    if len(suspects) == 1:
+        s = suspects[0]
+        return (f"Check {s['n']} failed. The part to look at is ringed on the photo." if s['marker']
+                else f"Check {s['n']} failed. The fault is between the two ringed points on the photo.")
+    joined = ', '.join(str(n) for n in nums[:-1]) + f' and {nums[-1]}'
+    return f'Checks {joined} failed. The parts to look at are ringed on the photo, marked ' + ', '.join(s['letter'] for s in suspects) + '.'
 
 
 def _num(v):
@@ -255,7 +269,7 @@ def _marker(raw, key):
 
 
 CHECK_FIELDS = {'id', 'title', 'part', 'why', 'meter_setup', 'red', 'black', 'expected', 'expected_text',
-                'power_state', 'confidence', 'if_pass', 'if_fail', 'repair'}
+                'power_state', 'confidence', 'if_pass', 'if_fail', 'repair', 'part_marker'}
 
 
 def validate_check(raw, *, source='AI_SUGGESTION'):
@@ -274,6 +288,8 @@ def validate_check(raw, *, source='AI_SUGGESTION'):
     for m in ('red', 'black'):
         if isinstance(raw[m], dict) and isinstance(raw[m].get('label'), str):
             texts[m] = raw[m]['label']
+    if isinstance(raw['part_marker'], dict) and isinstance(raw['part_marker'].get('label'), str):
+        texts['part_marker'] = raw['part_marker']['label']
     if any(FORBIDDEN_TEXT.search(t) for t in texts.values()) or FORBIDDEN_TEXT.search(str(raw.get('why', ''))):
         raise PoweredCheck('Suggestion mentions power, mains or a powered measurement')
     if not isinstance(raw['id'], str) or not ID_RE.match(raw['id']) or raw['id'] == DISCHARGE_ID:
@@ -305,9 +321,10 @@ def validate_check(raw, *, source='AI_SUGGESTION'):
         raise Rejected('Confidence must be between 0 and 1')
     if raw['repair'] not in REPAIR_LEVELS:
         raise Rejected('Unknown repair level')
+    part_marker = None if raw['part_marker'] is None else _marker(raw, 'part_marker')  # where the part sits, drawn if this check fails
     return Check(raw['id'], texts['title'], texts['part'], raw['why'].strip(), kind, dict(setup), red, black,
                  float(lo), float(hi), exp['unit'], exp['ol_is_pass'], texts['expected_text'], 'unplugged',
-                 None if conf is None else float(conf), texts['if_pass'], texts['if_fail'], raw['repair'], source)
+                 None if conf is None else float(conf), texts['if_pass'], texts['if_fail'], raw['repair'], part_marker, source)
 
 
 def validate_response(raw, *, source='AI_SUGGESTION'):
@@ -370,7 +387,8 @@ RESPONSE_SCHEMA = {
                 'power_state': {'type': 'string', 'enum': ['unplugged']},
                 'confidence': {'type': 'number', 'minimum': 0, 'maximum': 1},
                 'if_pass': {'type': 'string'}, 'if_fail': {'type': 'string'},
-                'repair': {'type': 'string', 'enum': list(REPAIR_LEVELS)}}}},
+                'repair': {'type': 'string', 'enum': list(REPAIR_LEVELS)},
+                'part_marker': {'anyOf': [{'type': 'null'}, _marker_schema()]}}}},
         'bulk_capacitor': {'anyOf': [{'type': 'null'}, {
             'type': 'object', 'additionalProperties': False, 'required': ['red', 'black'],
             'properties': {'red': _marker_schema(), 'black': _marker_schema()}}]}}}
@@ -390,7 +408,9 @@ PROMPT = (
     'and continuity, V or MV for diode), and ol_is_pass true when "OL" on the meter is the good answer (for '
     '"not shorted" checks); expected_text in plain words; power_state "unplugged"; confidence 0 to 1 that the markers '
     'sit on the right spots; if_pass and if_fail in plain words for a beginner, saying what to do next; repair: '
-    'through_hole_soldering, small_parts_soldering or not_worth_repairing for replacing that part. '
+    'through_hole_soldering, small_parts_soldering or not_worth_repairing for replacing that part; '
+    'part_marker: the centre of the body of the part named in part, as x and y between 0 and 1 with a short label, '
+    'or null if you cannot see that part in the photo. '
     'If you see a big cylinder capacitor, give its two legs in bulk_capacitor (red on the + leg, black on the - leg); '
     'otherwise null. Do not invent parts you cannot see. In all text say "wall input" instead of words like mains '
     'or AC, and never tell the person to plug anything in or switch anything on.')
@@ -620,7 +640,8 @@ class GuideSession:
             raw = {'id': ident, 'title': t['title'], 'part': (red.get('label') or 'the part') if isinstance(red, dict) else 'the part',
                    'why': t['why'], 'meter_setup': {'dial': t['dial'], 'red_socket': 'VΩ', 'black_socket': 'COM'},
                    'red': red, 'black': black, 'expected': dict(t['expected']), 'expected_text': t['expected_text'],
-                   'power_state': 'unplugged', 'confidence': None, 'if_pass': t['if_pass'], 'if_fail': t['if_fail'], 'repair': t['repair']}
+                   'power_state': 'unplugged', 'confidence': None, 'if_pass': t['if_pass'], 'if_fail': t['if_fail'], 'repair': t['repair'],
+                   'part_marker': None}
             c = validate_check(raw, source='PLACED_BY_USER')
             self.proposals[c.id] = {'check': c, 'decision': 'PENDING'}
             self.status = 'CONFIRM'
@@ -769,7 +790,15 @@ class GuideSession:
                 if res['interpretation'] == 'WITHIN_EXPECTED':
                     passed.append(c.part)
                 else:
-                    failed.append({'title': c.title, 'part': c.part, 'meaning': c.if_fail, 'repair': REPAIR_WORDS[c.repair], 'repair_level': c.repair})
+                    failed.append({'title': c.title, 'part': c.part, 'meaning': c.if_fail, 'repair': REPAIR_WORDS[c.repair], 'repair_level': c.repair,
+                                   'id': key, 'n': self.step_number(key)})
+            failed.sort(key=lambda f: f['n'])
+            suspects = []
+            for i, f in enumerate(failed):
+                c = self.proposals[f['id']]['check']; f['letter'] = chr(ord('A') + i)
+                suspects.append({'letter': f['letter'], 'n': f['n'], 'id': f['id'], 'part': c.part,
+                                 'marker': c.part_marker and asdict(c.part_marker),
+                                 'fallback_points': [] if c.part_marker else [asdict(c.red), asdict(c.black)]})
             if failed:
                 parts = ', '.join(f['part'] for f in failed)
                 headline = f'Likely bad: {parts}.'
@@ -787,7 +816,7 @@ class GuideSession:
                 headline = 'All the basic checks passed.'
                 advice = ('The fault is somewhere these simple checks cannot reach, for example the control chip or a part that only fails '
                           'when powered. This needs more than a basic repair: ask a repair shop or someone with test equipment.')
-            return {'headline': headline, 'failed': failed, 'passed': passed, 'skipped': skipped, 'advice': advice, 'closing': CLOSING,
+            return {'headline': headline, 'suspects': suspects, 'pointer': suspect_words(suspects), 'failed': failed, 'passed': passed, 'skipped': skipped, 'advice': advice, 'closing': CLOSING,
                     'records': 'guide-readings.jsonl', 'reading_source': 'TYPED_BY_USER'}
 
     # -- view
@@ -827,7 +856,7 @@ class GuideSession:
         for i, key in enumerate(self.order):
             v = self.verdicts.get(key); h = latest.get(key)
             row = {'n': i + 1, 'id': key, 'title': self._step_points(key)[0], 'value': None, 'unit': None, 'overload': False,
-                   'ok': None, 'source': None, 'words': None, 'status': 'current' if key == cur else 'waiting'}
+                   'ok': None, 'source': None, 'words': None, 'suspect': None, 'status': 'current' if key == cur else 'waiting'}
             if v is not None and v['ok'] is None:
                 row['status'] = 'skipped'; row['words'] = v['words']
             elif v is not None and h is not None:
@@ -835,6 +864,10 @@ class GuideSession:
                 if key != cur:
                     row['status'] = 'done'
             rows.append(row)
+        if self.status == 'SUMMARY':
+            letters = {s['id']: s['letter'] for s in self.summary()['suspects']}
+            for row in rows:
+                row['suspect'] = letters.get(row['id'])
         return rows
 
     def overview(self):

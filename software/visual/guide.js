@@ -140,15 +140,46 @@ function zoomFor(red,black){
   return {k,mx:(red.x+black.x)/2,my:(red.y+black.y)/2};
 }
 function applyZoom(pairs){
-  const frame=$('frame'),btn=$('zoom-toggle'),reading=!!(S&&S.current);
+  const frame=$('frame'),btn=$('zoom-toggle'),sus=S?suspectList(S):[],reading=!!(S&&S.current);
   if(!frame||!frame.style)return;const kids=Array.from(($('markers')||{}).children||[]);
   const red=pairs.find(p=>p[0]==='red'),black=pairs.find(p=>p[0]==='black');
-  const z=reading&&!zoomOff?zoomFor(red&&red[1],black&&black[1]):null;
-  if(btn){btn.hidden=!reading;btn.textContent=zoomOff?'Zoom in on the probe points':'Show the whole board';}
+  let z=null;
+  if(!zoomOff){if(sus.length)z=suspectZoom(sus[Math.min(suspectSel,sus.length-1)]);else if(reading)z=zoomFor(red&&red[1],black&&black[1]);}
+  if(btn){btn.hidden=!(reading||sus.length>0);btn.textContent=zoomOff?(sus.length?'Zoom in on the suspect part':'Zoom in on the probe points'):'Show the whole board';}
   if(!z||z.k<=1.05){frame.style.transform='';frame.style.transformOrigin='';for(const m of kids)m.style.transform='';return;}
   frame.style.transformOrigin=`${z.mx*100}% ${z.my*100}%`;
   frame.style.transform=`translate(${(0.5-z.mx)*100}%,${(0.5-z.my)*100}%) scale(${z.k})`;
   for(const m of kids)m.style.transform=`scale(${1/z.k})`;
+}
+// Summary: the suspect parts, ringed on the photo. A failed check without a part marker rings its two probe points instead.
+let suspectSel=0;
+function suspectList(s){return (s&&s.status==='SUMMARY'&&s.summary&&s.summary.suspects)||[];}
+function suspectZoom(su){
+  if(su.marker)return {k:3,mx:su.marker.x,my:su.marker.y};
+  const [a,b]=su.fallback_points;return zoomFor(a,b);
+}
+function ringAt(p,cls,text){
+  const m=el('div',null,'marker ring '+cls),pos=markerPos(p);m.style.left=pos.left;m.style.top=pos.top;
+  if(text)m.appendChild(el('span',text));return m;
+}
+function drawSuspects(s){
+  const list=suspectList(s),layer=$('markers');layer.replaceChildren();
+  const multi=list.length>1;
+  const pick=i=>()=>{suspectSel=i;zoomOff=false;render(S);};
+  if(zoomOff){
+    for(const g of s.overview||[]){const m=el('div',null,`marker ov ${g.kind} waiting`),pos=markerPos(g);m.style.left=pos.left;m.style.top=pos.top;layer.appendChild(m);}
+    list.forEach((su,i)=>{
+      const pts=su.marker?[su.marker]:su.fallback_points;
+      pts.forEach(p=>{const m=ringAt(p,'all',su.letter);m.onclick=pick(i);layer.appendChild(m);});
+    });
+  }else{
+    const i=Math.min(suspectSel,list.length-1),su=list[i];
+    if(su.marker)layer.appendChild(ringAt(su.marker,'one',(multi?su.letter+' · ':'')+'LIKELY FAULTY PART: '+su.part));
+    else su.fallback_points.forEach((p,k)=>layer.appendChild(ringAt(p,'one',k===0?(multi?su.letter+' · ':'')+'The fault is between these two points':'')));
+  }
+  const chips=$('suspect-chips');
+  if(chips)chips.replaceChildren(...(multi?list.map((su,i)=>{const b=btn(su.letter,pick(i),i===suspectSel&&!zoomOff?'':'ghost');b.title=su.part;b.setAttribute&&b.setAttribute('aria-label','Show suspect '+su.letter+': '+su.part);return b;}):[]));
+  applyZoom([]);
 }
 function activePairs(){
   if(!S)return [];
@@ -178,7 +209,8 @@ function render(s){
   show('reading',s.status==='READING');renderReading(s);
   show('summary',s.status==='SUMMARY');renderSummary(s);
   show('results',!!(s.results&&s.results.length));renderResults(s);
-  if(s.current&&zoomOff&&s.overview&&s.overview.length)drawOverview(s.overview);else drawMarkers(activePairs());
+  if(s.current&&zoomOff&&s.overview&&s.overview.length)drawOverview(s.overview);else if(suspectList(s).length)drawSuspects(s);else drawMarkers(activePairs());
+  if($('suspect-chips')&&!suspectList(s).length)$('suspect-chips').replaceChildren();
   $('placing').textContent=placing?`Tap the photo where the ${placing.toUpperCase()} probe goes.`:'';
 }
 function renderResults(s){
@@ -186,8 +218,9 @@ function renderResults(s){
   if(!rows.length){box.textContent='None yet.';return;}
   box.replaceChildren(...rows.map(r=>{
     const d=el('div',null,'res-row '+r.status+(r.ok===true?' ok':r.ok===false?' bad':''));
-    d.append(el('b',String(r.n),'res-n'),el('span',r.title,'res-title'),el('span',resultText(r),'res-val'));
-    if(r.ok===false&&r.words)d.appendChild(el('div','Not OK: '+r.words,'res-why'));
+    d.append(el('b',String(r.n),'res-n'),el('span',r.title,'res-title'),el('span',resultText(r)+(r.suspect?` · see ${r.suspect} on the photo`:''),'res-val'));
+    if(r.suspect){d.onclick=()=>{suspectSel=suspectList(S).findIndex(x=>x.letter===r.suspect);zoomOff=false;render(S);};d.className+=' pick';}
+    else if(r.ok===false&&r.words)d.appendChild(el('div','Not OK: '+r.words,'res-why'));
     return d;}));
 }
 function renderConfirm(s){
@@ -234,8 +267,8 @@ function advance(){
   const f=$('value');if(f&&f.focus)f.focus({preventScroll:true});
 }
 function renderSummary(s){
-  const m=s.summary;if(!m)return;$('sum-head').textContent=m.headline;
-  $('sum-failed').replaceChildren(...m.failed.map(f=>{const d=el('div',null,'check bad');d.append(el('h3',f.part.charAt(0).toUpperCase()+f.part.slice(1)),el('p',f.meaning),el('p',f.repair,'muted'));return d;}));
+  const m=s.summary;if(!m)return;$('sum-pointer').textContent=m.pointer||'';$('sum-pointer').hidden=!m.pointer;$('sum-head').textContent=m.headline;
+  $('sum-failed').replaceChildren(...m.failed.map(f=>{const d=el('div',null,'check bad');d.append(el('h3',(m.failed.length>1?f.letter+' · ':'')+f.part.charAt(0).toUpperCase()+f.part.slice(1)),el('p',f.meaning),el('p',f.repair,'muted'));return d;}));
   $('sum-advice').textContent=m.advice;$('sum-closing').textContent=m.closing;
   $('sum-passed').textContent=m.passed.length?'Passed: '+m.passed.join('; '):'';$('sum-skipped').textContent=m.skipped.length?'Skipped: '+m.skipped.join('; '):'';
 }

@@ -41,15 +41,18 @@ Manual mode for beginners: take a photo of an opened, **unplugged** board, and t
 ![A guided check: meter dial, lead sockets, probe markers and the expected reading](docs/screenshots/07-photo-guide-reading-1440.png)
 *One check: the dial setting is drawn, the red and black markers sit on the photo, and the expected range is in plain words.*
 
-![Result summary on a phone-width screen](docs/screenshots/08-photo-guide-summary-400.png)
-*The summary at 400 px: which checks failed, the likely bad part, and how hard the repair is.*
+![Result: the suspect part ringed on the photo](docs/screenshots/08-photo-guide-summary-400.png)
+*When a check fails the photo zooms onto the part it suspects, with a pulsing ring and the badge "LIKELY FAULTY PART". Several failures get lettered rings (A, B) and "Show the whole board" shows them all at once. A check with no part marker rings its two probe points instead.*
+
+![Two failed checks, whole board](docs/screenshots/13-photo-guide-two-suspects-1440.png)
+*Two failed checks on the demo board: A and B ringed, each result row says "see A on the photo". The numbered results list is the record a later analysis will read.*
 
 How it works:
 
 1. A fixed safety screen comes first: unplug it and keep it unplugged, remove any battery, do not touch the big capacitor's legs. The first check is always a DC voltage reading across the big capacitor, and nothing else unlocks until it reads under 5 V. It is the only voltage reading in this version.
 2. Take or choose a photo (a phone camera works). The original is kept unchanged and every marker is bound to its SHA-256; a new photo clears all markers.
 3. Suggest checks: only after you press the consent button for that photo is it sent to the AI provider (only the photo, downscaled and without metadata, plus a fixed instruction). Or skip the AI and place the markers yourself. At most five checks: continuity, resistance or diode test.
-4. Our validator, not the model, decides what is shown. It drops any suggestion that needs power or mentions mains, and rejects bad coordinates, unknown units, missing fields and more than five checks.
+4. Each suggestion also carries `part_marker`, the centre of the part it suspects (or `null` when the part cannot be seen); a guide file without that key is rejected. Our validator, not the model, decides what is shown. It drops any suggestion that needs power or mentions mains, and rejects bad coordinates, unknown units, missing fields and more than five checks.
 5. You confirm each marker (Yes / Move it / Skip), read the meter and type the number, or press "Screen shows OL". The session engine records every reading with the source `TYPED_BY_USER`. Later, connected instruments can feed the same steps with the source `INSTRUMENT`.
 
 Run the demo (a drawn, generic USB-C charger board and fixed suggestions; no network): `python guide_app.py --demo` from `software/`, then open http://127.0.0.1:8766. With `OPENAI_API_KEY` set, `python guide_app.py` uses the OpenAI adapter (model from `GUIDED_PROBE_OPENAI_MODEL`, default in `probe_guide.py`). Without a key, or with `--no-ai`, you place the markers by hand.

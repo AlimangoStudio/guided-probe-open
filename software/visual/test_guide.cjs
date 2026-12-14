@@ -59,7 +59,7 @@ assert.equal(vm.runInContext('bannerText({last: null, current: {n: 1}})', contex
 // An action error must survive the next status poll (the poll carries no error).
 const els = new Map(), calls = [];
 const fake = () => ({textContent: '', innerHTML: '', hidden: false, disabled: false, value: '', dataset: {}, style: {}, className: '',
-  replaceChildren() {}, appendChild() {}, append() {}, getBoundingClientRect: () => ({left: 0, top: 0, width: 1, height: 1}),
+  replaceChildren() {}, appendChild(c) { (this.kids = this.kids || []).push(c); }, append() {}, getBoundingClientRect: () => ({left: 0, top: 0, width: 1, height: 1}),
   addEventListener(type, fn) { this['on_' + type] = fn; }, scrollIntoView(o) { calls.push(['scroll', o]); }, focus(o) { calls.push(['focus', o]); }});
 const state = {status: 'PHOTO_READY', error: null, mode_note: '', safety: [], safety_ok: true, demo_photo: false, photo: {sha256: 'a'},
   provider: null, proposing: false, checks: [], dropped: [], capacitor: {red: null, black: null, decision: 'PENDING', none_on_board: false},
@@ -94,6 +94,30 @@ assert.equal(calls.length, 0, 'A poll does not re-scroll');
 vm.runInContext('wire()', ctx2); els.get('value').value = '0.3'; fetches.length = 0;
 els.get('value').on_keydown({key: 'Enter', preventDefault() {}});
 assert.ok(String(fetches[0]).includes('"action":"reading"') && String(fetches[0]).includes('"step_id":"fuse"') && String(fetches[0]).includes('"text":"0.3"'), 'Enter submits the reading');
+// Summary: one ring per suspect, zoomed onto the first; a failed check without a part marker rings its probe points.
+const layer = {children: [], replaceChildren(...k) { this.children = k; }, appendChild(c) { this.children.push(c); }};
+els.set('markers', layer);
+const frame = els.get('frame') || (els.set('frame', fake()), els.get('frame'));
+const su = (letter, n, marker, fb) => ({letter, n, id: 'c' + n, part: 'the part ' + letter, marker, fallback_points: fb});
+const summaryState = list => ({...state, status: 'SUMMARY', current: null, photo: {sha256: 'a'}, results: [], overview: [],
+  summary: {headline: 'h', failed: [], passed: [], skipped: [], advice: 'a', closing: 'c', pointer: list.length ? 'Check 3 failed. The part to look at is ringed on the photo.' : '', suspects: list}});
+ctx2.sum1 = summaryState([su('A', 3, {x: 0.4, y: 0.2, label: 'x'}, []), su('B', 5, null, [{x: 0.6, y: 0.3, label: 'r'}, {x: 0.7, y: 0.3, label: 'b'}])]);
+vm.runInContext('zoomOff = false; suspectSel = 0; render(sum1)', ctx2);
+const rings = () => layer.children.filter(c => /\bring\b/.test(c.className));
+assert.equal(rings().length, 1, 'One ring on the photo: the first suspect');
+assert.equal(rings()[0].kids[0].textContent, 'A · LIKELY FAULTY PART: the part A', 'The badge says what it is and names the part');
+assert.equal(frame.style.transformOrigin, '40% 20%', 'The photo zooms onto the first suspect part');
+assert.match(frame.style.transform, /scale\(3\)/);
+assert.equal(els.get('sum-pointer').textContent, 'Check 3 failed. The part to look at is ringed on the photo.');
+vm.runInContext('suspectSel = 1; render(sum1)', ctx2);
+assert.equal(rings().length, 2, 'No part marker: both probe points are ringed');
+vm.runInContext('zoomOff = true; render(sum1)', ctx2);
+assert.equal(rings().length, 3, 'Whole board: one ring per suspect point (A, then B has two points)');
+assert.equal(frame.style.transform, '', 'The whole board is not zoomed');
+ctx2.sum0 = summaryState([]);
+vm.runInContext('zoomOff = false; render(sum0)', ctx2);
+assert.equal(rings().length, 0, 'All pass: no ring'); assert.equal(els.get('sum-pointer').hidden, true);
+
 vm.runInContext('act({action: "reading"})', ctx2).then(ok => {
   assert.equal(ok, false);
   vm.runInContext('render(state)', ctx2); // a poll arrives with error null

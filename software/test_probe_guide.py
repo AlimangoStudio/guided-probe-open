@@ -1,13 +1,14 @@
 """Photo to probe guide (manual mode): validator, consent, typed readings, OpenAI adapter offline."""
 from pathlib import Path
 from io import BytesIO
+from dataclasses import replace
 import copy, json, os, tempfile, threading, unittest, urllib.request, urllib.error
 from unittest import mock
 
 from PIL import Image
 from workstation import Rejected, ProbePlan, Point, Reading, record_measurement, overlay_svg
 from probe_guide import (GuideSession, FakeProvider, OpenAIProvider, PoweredCheck, validate_check, validate_response,
-                         RESPONSE_SCHEMA, PROMPT, POSITIONS, meter_position, knob_words, look_alike_warning, lcd_example, meter_words, OPENAI_DEFAULT_MODEL, OPENAI_URL, DISCHARGE_ID, provider_image)
+                         RESPONSE_SCHEMA, PROMPT, suspect_words, POSITIONS, meter_position, knob_words, look_alike_warning, lcd_example, meter_words, OPENAI_DEFAULT_MODEL, OPENAI_URL, DISCHARGE_ID, provider_image)
 from demo_board import draw_charger_board
 
 HERE = Path(__file__).resolve().parent
@@ -118,7 +119,7 @@ class NumberedChecksTests(unittest.TestCase):
         self.assertTrue(rows['bridge']['overload']); self.assertIs(rows['bridge']['ok'], False); self.assertTrue(rows['bridge']['words'])
         self.assertEqual((rows['bulk-cap']['status'], rows['bulk-cap']['value'], rows['bulk-cap']['ok']), ('current', None, None))
         self.assertEqual(rows['output']['status'], 'waiting')
-        self.assertEqual(set(rows['fuse']), {'n', 'id', 'title', 'value', 'unit', 'overload', 'ok', 'source', 'words', 'status'})
+        self.assertEqual(set(rows['fuse']), {'n', 'id', 'title', 'value', 'unit', 'overload', 'ok', 'source', 'words', 'status', 'suspect'})
 
     def test_skipped_row_and_failed_capacitor_do_not_advance(self):
         self.g.submit(DISCHARGE_ID, '12', 'V')
@@ -144,6 +145,83 @@ class NumberedChecksTests(unittest.TestCase):
         self.assertEqual((st['2 RED'], st['3 BLACK'], st['4 RED'] if '4 RED' in st else st['1+4 RED'], st['5 RED']), ('ok', 'ok', 'current', 'waiting'))
         self.g.submit('bulk-cap', None, None, overload=True); self.g.submit('switch', '0.2', 'OHM')
         self.assertEqual({m['label']: m['state'] for m in self.g.state()['overview']}['5 RED'], 'bad')
+
+
+class PartMarkerTests(unittest.TestCase):
+    def test_part_marker_is_validated_like_the_other_markers(self):
+        c = good(); self.assertEqual(validate_check(c).part_marker.label, c['part_marker']['label'])
+        c = good(); c['part_marker'] = None; self.assertIsNone(validate_check(c).part_marker)
+        cases = {'x out of range': lambda c: c['part_marker'].__setitem__('x', 1.2), 'y negative': lambda c: c['part_marker'].__setitem__('y', -0.1),
+                 'nan': lambda c: c['part_marker'].__setitem__('x', float('nan')), 'missing label': lambda c: c['part_marker'].pop('label'),
+                 'extra key': lambda c: c['part_marker'].__setitem__('z', 1), 'long label': lambda c: c['part_marker'].__setitem__('label', 'x' * 200),
+                 'multi-line label': lambda c: c['part_marker'].__setitem__('label', 'a\nb'), 'not an object': lambda c: c.__setitem__('part_marker', 'fuse')}
+        for name, mutate in cases.items():
+            c = good(); mutate(c)
+            with self.assertRaises(Rejected, msg=name): validate_check(c)
+        c = good(); c['part_marker']['label'] = 'mains input fuse'
+        with self.assertRaises(PoweredCheck): validate_check(c)
+
+    def test_the_key_is_required_with_no_backward_tolerance(self):
+        c = good(); del c['part_marker']
+        with self.assertRaises(Rejected): validate_check(c)
+
+    def test_schema_and_prompt_ask_for_it(self):
+        item = RESPONSE_SCHEMA['properties']['checks']['items']
+        self.assertIn('part_marker', item['required']); self.assertIn('part_marker', item['properties'])
+        self.assertEqual(item['properties']['part_marker']['anyOf'][0], {'type': 'null'})
+        self.assertIn('part_marker', PROMPT); self.assertIn('or null if you cannot see', PROMPT)
+
+    def test_fixture_markers_sit_on_the_drawn_parts(self):
+        for c in validate_response(json.loads(FIXTURE.read_text(encoding='utf-8')))[0]:
+            self.assertIsNotNone(c.part_marker, c.id)
+
+
+class SuspectTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
+        self.g = GuideSession(self.tmp.name, FakeProvider(FIXTURE), demo_photo=draw_charger_board())
+        self.g.acknowledge_safety(); self.g.import_photo(self.g.demo_photo, 'demo.png'); self.g.give_consent(self.g.photo_sha256); self.g.propose()
+        for key in list(self.g.proposals): self.g.decide(key, 'CONFIRMED')
+        self.g.decide(DISCHARGE_ID, 'CONFIRMED'); self.g.begin(); self.g.submit(DISCHARGE_ID, '0.1', 'V')
+
+    def finish(self, bad):
+        good_values = {'fuse': ('0.2', 'OHM'), 'bridge': ('0.55', 'V'), 'bulk-cap': ('900', 'KOHM'), 'switch': ('2', 'MOHM'), 'output': ('20', 'KOHM')}
+        for key, (text, unit) in good_values.items():
+            if key in bad: self.g.submit(key, None, None, overload=(key == 'bridge')) if key == 'bridge' else self.g.submit(key, '0.1', 'OHM')
+            else: self.g.submit(key, text, unit)
+        return self.g.state()
+
+    def test_one_failed_check_gives_one_lettered_suspect_with_its_marker(self):
+        s = self.finish({'bridge'})
+        su = s['summary']['suspects']; self.assertEqual(len(su), 1)
+        self.assertEqual((su[0]['letter'], su[0]['n'], su[0]['id'], su[0]['part']), ('A', 3, 'bridge', 'the bridge rectifier BD1'))
+        self.assertEqual(su[0]['marker']['label'], 'bridge rectifier BD1'); self.assertEqual(su[0]['fallback_points'], [])
+        self.assertEqual(s['summary']['pointer'], 'Check 3 failed. The part to look at is ringed on the photo.')
+        self.assertEqual({r['id']: r['suspect'] for r in s['results']}['bridge'], 'A')
+        self.assertIsNone({r['id']: r['suspect'] for r in s['results']}['fuse'])
+
+    def test_several_failed_checks_are_ordered_by_check_number(self):
+        s = self.finish({'switch', 'bridge'})
+        su = s['summary']['suspects']; self.assertEqual([(x['letter'], x['n'], x['id']) for x in su], [('A', 3, 'bridge'), ('B', 5, 'switch')])
+        self.assertEqual(s['summary']['pointer'], 'Checks 3 and 5 failed. The parts to look at are ringed on the photo, marked A, B.')
+        self.assertEqual([f['letter'] for f in s['summary']['failed']], ['A', 'B'])
+        self.assertEqual(suspect_words([{'n': 2, 'marker': {}, 'letter': 'A'}, {'n': 3, 'marker': {}, 'letter': 'B'}, {'n': 4, 'marker': {}, 'letter': 'C'}]).split(' failed')[0], 'Checks 2, 3 and 4')
+
+    def test_a_failed_check_without_a_part_marker_falls_back_to_its_probe_points(self):
+        c = self.g.proposals['bridge']['check']; self.g.proposals['bridge']['check'] = replace(c, part_marker=None)
+        su = self.finish({'bridge'})['summary']['suspects'][0]
+        self.assertIsNone(su['marker']); self.assertEqual([p['label'] for p in su['fallback_points']], ['~ leg of BD1', '+ leg of BD1'])
+        self.assertIn('between the two ringed points', self.g.state()['summary']['pointer'])
+
+    def test_all_pass_has_no_suspects(self):
+        s = self.finish(set())
+        self.assertEqual(s['summary']['suspects'], []); self.assertEqual(s['summary']['pointer'], '')
+        self.assertTrue(all(r['suspect'] is None for r in s['results']))
+
+    def test_manual_checks_have_no_part_marker(self):
+        tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup)
+        g = GuideSession(tmp.name, None, demo_photo=draw_charger_board()); g.acknowledge_safety(); g.import_photo(g.demo_photo, 'd.png')
+        c = g.add_manual('continuity', {'x': .2, 'y': .3, 'label': 'a'}, {'x': .3, 'y': .3, 'label': 'b'}); self.assertIsNone(c.part_marker)
 
 
 class ValidatorTests(unittest.TestCase):

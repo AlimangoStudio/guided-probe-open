@@ -31,7 +31,12 @@
       "confidence": 0.9,
       "if_pass": "The fuse is fine. Go on to the next check.",
       "if_fail": "The fuse is blown. A fuse rarely blows on its own: something after it usually shorted first, so finish the other checks before replacing it.",
-      "repair": "through_hole_soldering"
+      "repair": "through_hole_soldering",
+      "part_marker": {
+        "x": 0.2167,
+        "y": 0.3125,
+        "label": "fuse F1"
+      }
     },
     {
       "id": "bridge",
@@ -64,7 +69,12 @@
       "confidence": 0.8,
       "if_pass": "This diode works in this direction. Go on.",
       "if_fail": "Near 0 means a shorted diode and OL means an open one: the bridge rectifier BD1 is likely bad.",
-      "repair": "through_hole_soldering"
+      "repair": "through_hole_soldering",
+      "part_marker": {
+        "x": 0.4167,
+        "y": 0.1875,
+        "label": "bridge rectifier BD1"
+      }
     },
     {
       "id": "bulk-cap",
@@ -97,7 +107,12 @@
       "confidence": 0.85,
       "if_pass": "The big capacitor is not shorted. Go on.",
       "if_fail": "A low number means the big capacitor, or a part connected across it, is shorted.",
-      "repair": "through_hole_soldering"
+      "repair": "through_hole_soldering",
+      "part_marker": {
+        "x": 0.275,
+        "y": 0.6,
+        "label": "big capacitor C1"
+      }
     },
     {
       "id": "switch",
@@ -130,7 +145,12 @@
       "confidence": 0.7,
       "if_pass": "The main switch is not shorted. Go on.",
       "if_fail": "A very low number means the main switch Q1 is shorted. When it fails it often takes the fuse and a small resistor next to it too.",
-      "repair": "small_parts_soldering"
+      "repair": "small_parts_soldering",
+      "part_marker": {
+        "x": 0.6,
+        "y": 0.3063,
+        "label": "switch transistor Q1"
+      }
     },
     {
       "id": "output",
@@ -163,7 +183,12 @@
       "confidence": 0.75,
       "if_pass": "The output is not shorted.",
       "if_fail": "A very low number means the output side is shorted, usually a small output capacitor or the output switch.",
-      "repair": "small_parts_soldering"
+      "repair": "small_parts_soldering",
+      "part_marker": {
+        "x": 0.925,
+        "y": 0.5,
+        "label": "USB-C output area"
+      }
     }
   ],
   "bulk_capacitor": {

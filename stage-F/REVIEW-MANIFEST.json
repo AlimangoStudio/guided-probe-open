@@ -32,11 +32,11 @@
     },
     {
       "path": "stage-F/compile_hmi.py",
-      "sha256": "2587701b4cec97da522a8a97eb373d8b752566d6f884d4bebc20977814cd1d3d"
+      "sha256": "092fbcabc455072d23765b717672459b973a71364204c2626317424b754a43d4"
     },
     {
       "path": "stage-F/CONTROLLED-POWER-SOURCE.md",
-      "sha256": "7b3bbe6185be6879f6a22c268b1fba432897d2f6d40de27c1b554caf184b0dc2"
+      "sha256": "0dc1fb64f119630f06a5be0e697dc317f59ccc4e90c28ce82f0244fe51c43c65"
     },
     {
       "path": "stage-F/electronics/controller/controller.kicad_pcb",
@@ -56,7 +56,7 @@
     },
     {
       "path": "stage-F/electronics/controller/controller_native.net.xml",
-      "sha256": "2138c6800d3a502c7a3490324634a0099390d8454fd51bef432e4d7c33a17047"
+      "sha256": "7cdbc533bcfbe9ca1c7d0446e7e00a3b3ef52fda0e5cb8ede6bec3305727a52e"
     },
     {
       "path": "stage-F/electronics/controller/drc.json",
@@ -332,7 +332,7 @@
     },
     {
       "path": "stage-F/electronics/fault_latch/native.net.xml",
-      "sha256": "fd8ab224bc451962aa6a1c87d5a0783464f9b98e0efee69b35be002144358723"
+      "sha256": "bd2c72ea3e361b408d1d9ae133e8b6af9dee13bdbc11dbd010d027b429e9acd1"
     },
     {
       "path": "stage-F/electronics/fault_latch/signal-routing-attempt.json",
@@ -472,7 +472,7 @@
     },
     {
       "path": "stage-F/electronics/hmi_interface/native.net.xml",
-      "sha256": "79823dd61750a121cd60adeccff60c8e04afdbdf1d0b5be8e4f6c8e898a2b01e"
+      "sha256": "3914d4f6ad143e649d52b08884a952e00e1ccbedc565dabb3cc6b4189c67509b"
     },
     {
       "path": "stage-F/electronics/hmi_interface/routing-attempt.json",
@@ -568,7 +568,7 @@
     },
     {
       "path": "stage-F/electronics/isolation_signal/isolation_signal_native.net.xml",
-      "sha256": "aa9e2f0c64f17e0925c04312cc11293c4a7b9f1a636f0ce6e2f0919938b64378"
+      "sha256": "7e0c64ab0a8f9e7a66386c0abab71af26781f50239bda3f47442f01737b2a49d"
     },
     {
       "path": "stage-F/electronics/isolation_signal/plane-attachments.json",
@@ -768,7 +768,7 @@
     },
     {
       "path": "stage-F/electronics/load_cc/native.net.xml",
-      "sha256": "635def3ed9a192f7c4e1a599c87993cae989b6e01d0ef0ed9874920067d6c223"
+      "sha256": "c8d498a12bdcba1ec9b0b14c965a1cfd44daf51e471c3c3e1917b24a685d0154"
     },
     {
       "path": "stage-F/electronics/load_cc/signal-routing-attempt.json",
@@ -956,7 +956,7 @@
     },
     {
       "path": "stage-F/electronics/load_monitor/native.net.xml",
-      "sha256": "2eaaaceb20245047c98578555c842f8f4df8e5d019e9499b61f21250c010deb1"
+      "sha256": "79a2e0b175d031cf9ab17dcb58fcf189f52d48bed1dacf2915b4274f4e6f648d"
     },
     {
       "path": "stage-F/electronics/load_monitor/signal-routing-attempt.json",
@@ -1144,7 +1144,7 @@
     },
     {
       "path": "stage-F/electronics/meter_adc/meter_adc_native.net.xml",
-      "sha256": "3a5aa93bcb0668041cda8361b2bf834aeecfbc049c42a9ba5765d00b3f394d4b"
+      "sha256": "e369d7c5bc0e9eec475d2a3714b38751626070d84ea73ff2550597d9d8446e53"
     },
     {
       "path": "stage-F/electronics/meter_adc/sym-lib-table",
@@ -1336,7 +1336,7 @@
     },
     {
       "path": "stage-F/electronics/meter_adc_four_layer/meter_adc_native.net.xml",
-      "sha256": "3a5aa93bcb0668041cda8361b2bf834aeecfbc049c42a9ba5765d00b3f394d4b"
+      "sha256": "e369d7c5bc0e9eec475d2a3714b38751626070d84ea73ff2550597d9d8446e53"
     },
     {
       "path": "stage-F/electronics/meter_adc_four_layer/placement-review.json",
@@ -1416,19 +1416,19 @@
     },
     {
       "path": "stage-F/firmware-build/compile.log",
-      "sha256": "bf207909baa7f2b27feb7904601d76d18ae208cc8783601ea850f541256df989"
+      "sha256": "70c8c7997d982b5c49be9662f4a049bab5d6fa9e7a4b20f0fdaafc77864ed67d"
     },
     {
       "path": "stage-F/firmware-build/manifest.json",
-      "sha256": "0054f3539c3793d4fda3349da7f082cd8591c1f65a7a93ff7c1152eb5ed2eab1"
+      "sha256": "703bcd6ad7969c6362606db801e0ae4c965214002bbc3609383bb039b6e657dc"
     },
     {
       "path": "stage-F/firmware-build/toolchain.json",
-      "sha256": "5ec0691d100d7c78c02eccd10d8b4f0103852dd53267b32d0eadc0b7c752c68e"
+      "sha256": "c55413b44bba8ef55eefa07c9505d1c0e37b619dfd72253e5d740c3571198235"
     },
     {
       "path": "stage-F/GENERAL-PURPOSE-TARGETS.md",
-      "sha256": "d25afea58be3443496153bf53ed25f0c2bef8723608fcc6148a6d110350eb4bc"
+      "sha256": "d3645e02dff5ceb1a235ecc8a2efdd30ae83e03872173bd942fb1b90e5841dad"
     },
     {
       "path": "stage-F/hardware-communication.json",
@@ -1524,7 +1524,7 @@
     },
     {
       "path": "stage-F/native-checks/controller_drc.log",
-      "sha256": "7d798ae33f5009602d2095b4324e3e6c40dbdb8dc41edc1ec050378579856195"
+      "sha256": "f6c6f5c759c734667c2f9d215392063875349c111ef9afacff50ae713d362b00"
     },
     {
       "path": "stage-F/native-checks/controller_erc.json",
@@ -1532,7 +1532,7 @@
     },
     {
       "path": "stage-F/native-checks/controller_erc.log",
-      "sha256": "7be18ca508682f9d322383b338e42471efddac30894589ad018f73214cdc4f9f"
+      "sha256": "2fbac8470f030f1b8e77f173da2caba475a638d4a88ac1f071cfe7051c9286a8"
     },
     {
       "path": "stage-F/native-checks/fault_latch/drc.json",
@@ -1540,7 +1540,7 @@
     },
     {
       "path": "stage-F/native-checks/fault_latch/drc.log",
-      "sha256": "db7a9192d6c912fe8f0464110a2139ace6b8e0661260e7693c0c292ec1eaf922"
+      "sha256": "09bba191d9388247087dd0a2509ccb75025fc1219e1905b2715eb9b75a8e09f0"
     },
     {
       "path": "stage-F/native-checks/fault_latch/erc.json",
@@ -1548,7 +1548,7 @@
     },
     {
       "path": "stage-F/native-checks/fault_latch/erc.log",
-      "sha256": "1350a44dcf99038ed557beeda066cd1c891ef2034633ab3400644a697f0bd015"
+      "sha256": "c9fe33be16c3fc7a4eea6ef4331a82884c78f7ec4aaa5a53be0ec7eb3cb302d6"
     },
     {
       "path": "stage-F/native-checks/fault_latch/last-check-console.txt",
@@ -1564,7 +1564,7 @@
     },
     {
       "path": "stage-F/native-checks/hmi_interface/drc.log",
-      "sha256": "8c2144bfc5ae3711b4d08827e67d36fec227227152aa17ad3b57d37f0f589d04"
+      "sha256": "be74310b262a9d7dbd4b2e7edb7571fed94c75e17239715b703633e08dfeb65d"
     },
     {
       "path": "stage-F/native-checks/hmi_interface/erc.json",
@@ -1572,7 +1572,7 @@
     },
     {
       "path": "stage-F/native-checks/hmi_interface/erc.log",
-      "sha256": "b15ea5205f5fdae3227fc2b2040ab465f11400d3bad556331510a11411dbc4fb"
+      "sha256": "7b4ad2c06301c4f31b0db9cac8feb918e4800e0da29d1c0e13269029f68ee074"
     },
     {
       "path": "stage-F/native-checks/hmi_interface/summary.json",
@@ -1584,7 +1584,7 @@
     },
     {
       "path": "stage-F/native-checks/isolation_signal/drc.log",
-      "sha256": "9784a6ee59f035c686f3b5e2e42e3bd4523388280b75ce1fc61c7355688bc0fe"
+      "sha256": "3d8c2f7f574b0956e80010ab545381a8f4ad37729b049a37f565a0a5ca2663b3"
     },
     {
       "path": "stage-F/native-checks/isolation_signal/erc.json",
@@ -1592,7 +1592,7 @@
     },
     {
       "path": "stage-F/native-checks/isolation_signal/erc.log",
-      "sha256": "2c8e2ae38c04f9d3c7efbefed486b55e7e53b10997c1cd4837c593f15d57626b"
+      "sha256": "deb4ee4a8226e9a553b25fdcd0f46c74962219915d436d4c42b92d85273b6a91"
     },
     {
       "path": "stage-F/native-checks/isolation_signal/summary.json",
@@ -1608,7 +1608,7 @@
     },
     {
       "path": "stage-F/native-checks/load_cc/drc.log",
-      "sha256": "ce95903cd26b913734cdef09ff59be36a899c090f3d45492ed387e66b460821c"
+      "sha256": "4eaf6b08504ae0fd7145769f45cafe5f1d0483aa952a8c11d3c4dff90f314c24"
     },
     {
       "path": "stage-F/native-checks/load_cc/erc.json",
@@ -1616,7 +1616,7 @@
     },
     {
       "path": "stage-F/native-checks/load_cc/erc.log",
-      "sha256": "3f55e15abb4f8bff37fe6a87a516526a79813bd77824b7347c0c78285b9fc2aa"
+      "sha256": "08b074e3808c850a79ed1a84ef0b6a832837654f29b3dc19cf668040e52232ca"
     },
     {
       "path": "stage-F/native-checks/load_cc/routing-console.txt",
@@ -1636,7 +1636,7 @@
     },
     {
       "path": "stage-F/native-checks/load_monitor/drc.log",
-      "sha256": "c2decde63ecc00403d0eb37622b9f194653ecf76916456ee3b07e8fcfb40ca7c"
+      "sha256": "b57d6ceb9636eedeccf8c283303d35cadf9a75ab090fef514f6beff88b9befc0"
     },
     {
       "path": "stage-F/native-checks/load_monitor/erc.json",
@@ -1644,7 +1644,7 @@
     },
     {
       "path": "stage-F/native-checks/load_monitor/erc.log",
-      "sha256": "4021e972e42459177b89608c79c553686f62045d34ca5c893fd3920ad6b627cb"
+      "sha256": "cc695c949db5e967906971797528911a048bd3694673a3d9d4244ac437029485"
     },
     {
       "path": "stage-F/native-checks/load_monitor/routing-console.txt",
@@ -1660,7 +1660,7 @@
     },
     {
       "path": "stage-F/native-checks/meter_adc/drc.log",
-      "sha256": "b5283eb0f451c5e0960eafa6b6fd93977c21331836879e8318926fcabe90d465"
+      "sha256": "ecefb285d1e457ac28d5b6233a385bee261644865e0774d03d87d1f330c15b35"
     },
     {
       "path": "stage-F/native-checks/meter_adc/erc.json",
@@ -1668,7 +1668,7 @@
     },
     {
       "path": "stage-F/native-checks/meter_adc/erc.log",
-      "sha256": "b8610e0aac1cae71d03732a14ff138d53ec640fd3774906ad1f05b3fb002c898"
+      "sha256": "4c629b91f163de45ec4934ab103e55bd6ddf8b86b2771d5bdee2d6915a574c11"
     },
     {
       "path": "stage-F/native-checks/meter_adc/summary.json",
@@ -1680,7 +1680,7 @@
     },
     {
       "path": "stage-F/native-checks/meter_adc_four_layer/drc.log",
-      "sha256": "d14948a0e5b176749b9e15acd03c09b0298da26038d052b9fb2ad64c16459025"
+      "sha256": "9de4646a75a515c1b1a3ac6b8796b0cb60708c3a3d2b7f5ff44a222ce5d09d01"
     },
     {
       "path": "stage-F/native-checks/meter_adc_four_layer/erc.json",
@@ -1688,7 +1688,7 @@
     },
     {
       "path": "stage-F/native-checks/meter_adc_four_layer/erc.log",
-      "sha256": "9ea43209b9632cc6bb5d483336f65a3f9f03d7d26f4fbf93ac58d3f0aefb05bb"
+      "sha256": "255641c2bf48af101c6cc6aecae3c5a97d0d8f6d0fb275da3aa69e7c5424b808"
     },
     {
       "path": "stage-F/native-checks/meter_adc_four_layer/last-check-console.txt",
@@ -1712,15 +1712,15 @@
     },
     {
       "path": "stage-F/power-alternatives.csv",
-      "sha256": "9546faf83838785ff05f87ccdbc230acf43ab58c1903bf171a0b822c86f7deb5"
+      "sha256": "6b04e5fb0c8a9369c5e9f77a5beeb4ddd71b1719981cc8bb1fefa835b7bfea21"
     },
     {
       "path": "stage-F/power-architecture.json",
-      "sha256": "0dcbf1ffd457915451a42f738fa274ddad21898253aa04e60752bc82106b1299"
+      "sha256": "b2483419ec17282db07cc41ee9863223f5c38f264d155fda114475a62d251e65"
     },
     {
       "path": "stage-F/power-telemetry-test-results.txt",
-      "sha256": "4a950472e3359e8503e4b277269ecb325ee6dcf91f97a7ddd603467ad636a8eb"
+      "sha256": "52ece88cd14d0b890a4f4a6aede80c88b9ced1391757aabeaa39d78315e89c4c"
     },
     {
       "path": "stage-F/POWER-TELEMETRY.md",
@@ -1728,7 +1728,7 @@
     },
     {
       "path": "stage-F/power_architecture.py",
-      "sha256": "870642193dd7cf31316cc9630615d50d43cc5d5911572fb49ba211933c49c410"
+      "sha256": "90941d8660dce65d22b02e63220ab2f86d8ef9cedab763f315d258255c726542"
     },
     {
       "path": "stage-F/pr1-review.json",
@@ -1868,7 +1868,7 @@
     },
     {
       "path": "stage-F/publication-checks/software.log",
-      "sha256": "41eb25e133e8b118ea3b31c6887282d9575b6f72caaa598934d1552db33188e7"
+      "sha256": "45ba85fedffa2be8f620caeac7c6c14e995d26562767fb1231cc80d54dde1a70"
     },
     {
       "path": "stage-F/publication-checks/summary.json",
@@ -1876,7 +1876,7 @@
     },
     {
       "path": "stage-F/README.md",
-      "sha256": "0f833ca1cbb6d14f57ac1b545cb8a03f6641d385a170b13c67d17f4f64353b7a"
+      "sha256": "43ec0719b2bd342fab82f99a2449f1fec7bb62b82f522cd77af0869dcd505e30"
     },
     {
       "path": "stage-F/rebuild_load_power_layout.py",
@@ -1936,7 +1936,7 @@
     },
     {
       "path": "stage-F/save_checkpoint.py",
-      "sha256": "009ba2bb08557ff612ce2b2834d1003ae0a5c42cf11fe649c0694f5671402e41"
+      "sha256": "96e8d227c1e7228d9d129d33d264f7a4f3b6f7e8598b1cb95199ccbc8a9b7d0f"
     },
     {
       "path": "stage-F/sync_adc_evidence.py",
@@ -1996,7 +1996,7 @@
     },
     {
       "path": "stage-F/validate_publication.py",
-      "sha256": "8e9bfaa7bd084fcf4436b3a2bf61e5a1e6a05ea4b0b364f143df883d27c16987"
+      "sha256": "bed051b4a7820ed3498d68f15a36ea92c4b1aea082d65fde5415b5f21bc64f51"
     },
     {
       "path": "stage-F/verify_review.py",
@@ -2132,7 +2132,7 @@
     },
     {
       "path": "software/test_stage_f.py",
-      "sha256": "16a93ef1517c73c57164253038d05c80976f7b167f57ffbec0dd655930877e51"
+      "sha256": "9cb7a34ca614035452db4aa9c6b8016bb525a71b9f57677cba055cdf615ecde3"
     },
     {
       "path": "software/test_supply_panel_f.py",
@@ -2232,7 +2232,7 @@
     },
     {
       "path": "car-module/evidence/pr4-before-fix.log",
-      "sha256": "9d089286555aaf651143af79f93d637b6c055c5af5228eca8ecbb832ffabe2ec"
+      "sha256": "1012db59ca56f8e20a7d5f2b6984148ef216d76870f4439455bc643c6c6a3ffd"
     },
     {
       "path": "car-module/evidence/pr4-car-tests.log",
@@ -2252,7 +2252,7 @@
     },
     {
       "path": "car-module/README.md",
-      "sha256": "d84f55c0b452f006edd84e9f0ac4afeae3261639177d52c4680ba91c20054c2f"
+      "sha256": "171fdfa30bd103b2da25bbdae754c8816ab69244634af15bb4806b23023647c0"
     },
     {
       "path": "car-module/STAGE-0.md",

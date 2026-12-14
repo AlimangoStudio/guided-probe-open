@@ -39,7 +39,7 @@ Works (from the repository's own records and the runs described here):
 - Photo import keeps the original bytes and binds probe markers to the image hash. Markers must be placed and verified by a person.
 - Offline OBD-II style data decoding (`car-module/`), with no connection to any vehicle.
 - Tests: **168 software tests ran in this release tree, 167 passed and 1 is skipped** (it needs a private case record that is not published). Run with Python 3.14.6.
-- The seven stage-F development boards (controller, HMI, four-layer ADC, signal isolator, hardware latch, load, load monitor) have KiCad sources and recorded KiCad ERC/DRC results (`stage-F/native-checks/`). The stage-F notes report zero violations and zero unconnected items for them. Earlier stage boards are historical checkpoints and some still had open connections. I did not re-run KiCad when preparing this release, so treat those results as the project's records.
+- The seven stage-F development boards (controller, HMI, four-layer ADC, signal isolator, hardware latch, load, load monitor) have KiCad sources and recorded KiCad ERC/DRC results (`stage-F/native-checks/`). The stage-F notes report zero violations and zero unconnected items for them. Earlier stage boards are historical checkpoints and some still had open connections. KiCad was not re-run when this release was prepared, so treat those results as the project's records.
 - The HMI firmware sketch has a recorded compile result (`stage-F/firmware-build/manifest.json`). The build outputs are not included.
 
 Does not work or does not exist:

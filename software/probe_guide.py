@@ -1,0 +1,715 @@
+"""Photo to probe guide, MANUAL mode (experimental).
+
+The person photographs an unplugged board. A vision provider (or the person,
+by hand) proposes up to five beginner checks with an ordinary multimeter. Each
+check carries a red and a black marker on the photo. The person confirms every
+marker, reads the meter and types the result; the session engine records it
+with source TYPED_BY_USER and decides WITHIN/OUTSIDE the expected range.
+Later, connected instruments can feed the same steps with source INSTRUMENT.
+
+AI output is only a suggestion. Our validator, not the model, decides what may
+be shown: unplugged checks only (continuity, resistance, diode test). The one
+voltage reading in this version is the fixed "big capacitor is empty" check,
+written here and never taken from a provider.
+"""
+from __future__ import annotations
+
+from collections import OrderedDict
+from dataclasses import dataclass, asdict, replace
+from io import BytesIO
+from pathlib import Path
+import base64, json, math, os, re, threading, urllib.request, urllib.error
+
+from workstation import Rejected, ProbePlan, Point
+from learning import validate_why
+
+MAX_CHECKS = 5
+TEXT_LIMIT = 400
+
+# Check kinds a beginner can do on an UNPLUGGED board, and what they map to.
+KINDS = {
+    'continuity': {'mode': 'CONT', 'units': {'OHM': 1.0}},
+    'resistance': {'mode': 'RES', 'units': {'OHM': 1.0, 'KOHM': 1e3, 'MOHM': 1e6}},
+    'diode': {'mode': 'DIOD', 'units': {'V': 1.0, 'MV': 1e-3}},
+}
+REPAIR_LEVELS = ('through_hole_soldering', 'small_parts_soldering', 'not_worth_repairing')
+UNIT_WORDS = {'OHM': 'Ω', 'KOHM': 'kΩ', 'MOHM': 'MΩ', 'V': 'V', 'MV': 'mV'}
+
+# Fixed beginner wording. The provider never writes these.
+METER_GUIDE = {
+    'continuity': {
+        'dial': 'Turn the round dial to the beep mark: a small arrow touching a bar with curved sound lines next to it, like ▶|•))). '
+                'On many meters it shares a spot with the Ω sign; press SELECT or FUNC until the sound lines show on the screen.',
+        'check_meter': 'Test the meter first: touch the two metal tips together. It should beep and show a number close to 0.'},
+    'resistance': {
+        'dial': 'Turn the round dial to the Ω sign (it looks like an upside-down horseshoe). If there are several Ω positions, pick the highest number, for example 20M or 2M.',
+        'check_meter': 'Test the meter first: touch the two metal tips together. It should show a number close to 0.'},
+    'diode': {
+        'dial': 'Turn the round dial to the diode mark: a triangle arrow pointing at a bar, like ▶|.',
+        'check_meter': 'Test the meter first: touch the two metal tips together. It should show a number close to 0.'},
+    'dc_volts': {
+        'dial': 'Turn the round dial to V with a straight line and dashes next to it (DC volts, V⎓). If there are several numbers, pick the highest one, for example 600 or 1000.',
+        'check_meter': 'Do not test the tips together on this setting; just measure.'},
+}
+SOCKETS = {
+    'red': 'Push the RED lead into the hole marked V Ω (it may also say mA). Never use the hole marked 10A or A.',
+    'black': 'Push the BLACK lead into the hole marked COM.',
+}
+SCREEN_OL = 'If the screen shows OL, or a single 1 on the left, it means "over the limit": the meter sees no connection, or more than it can measure. Choose "Screen shows OL" in that case.'
+
+SAFETY_SCREEN = [
+    'Unplug the charger from the wall now, and keep it unplugged for this whole session. Never plug in a charger that is open.',
+    'Take out any battery if the device has one.',
+    'The big cylinder capacitor can hold a dangerous charge for minutes after unplugging. Do not touch its legs or the metal under it with your fingers.',
+    'Wait at least 5 minutes. Then the first check measures the capacitor voltage, and you go on only when the meter shows less than 5 V.',
+    'Hold the probes by their plastic handles only, and keep your fingers behind the finger guards.',
+]
+
+DISCHARGE_ID = 'discharge'
+DISCHARGE = {
+    'title': 'Make sure the big capacitor is empty',
+    'part': 'the big capacitor',
+    'why': 'Measuring the voltage on the big capacitor first shows whether it still holds a charge that could shock you.',
+    'pass': 'Good: the capacitor is empty enough. You can go on to the checks.',
+    'fail': 'STOP. The capacitor still holds a charge. Do not touch the board. Leave it unplugged for 10 more minutes, then measure again.',
+}
+
+FORBIDDEN_TEXT = re.compile(
+    r'\b(plug(?:ged)?\s+(?:it\s+|the\s+\w+\s+)?(?:back\s+)?in(?:to)?|power(?:ed)?\s+(?:it\s+)?(?:on|up)|switch(?:ed)?\s+(?:it\s+)?on|'
+    r'turn(?:ed)?\s+(?:it\s+)?on|mains|live\s+(?:wire|circuit|voltage)|energi[sz]ed|while\s+(?:it\s+is\s+)?(?:powered|running|charging)|'
+    r'ac\s+volt|volts?\s+ac|measure\s+(?:the\s+)?(?:dc\s+|ac\s+)?volt)', re.I)
+ID_RE = re.compile(r'^[a-z0-9][a-z0-9-]{0,39}$')
+
+
+class PoweredCheck(Rejected):
+    """A suggestion that needs power or mains. Always dropped."""
+
+
+@dataclass(frozen=True)
+class Marker:
+    x: float
+    y: float
+    label: str
+
+
+@dataclass(frozen=True)
+class Check:
+    id: str
+    title: str
+    part: str
+    why: str
+    kind: str
+    meter_setup: dict
+    red: Marker
+    black: Marker
+    expected_min: float
+    expected_max: float
+    expected_unit: str
+    ol_is_pass: bool
+    expected_text: str
+    power_state: str
+    confidence: float | None
+    if_pass: str
+    if_fail: str
+    repair: str
+    source: str = 'AI_SUGGESTION'
+
+    def base_range(self):
+        factor = KINDS[self.kind]['units'][self.expected_unit]
+        return self.expected_min * factor, self.expected_max * factor
+
+    def public(self):
+        data = asdict(self)
+        data['meter_guide'] = meter_words(self.kind)
+        data['expected_words'] = expected_words(self)
+        return data
+
+
+def meter_words(kind):
+    return {'dial': METER_GUIDE[kind]['dial'], 'check_meter': METER_GUIDE[kind]['check_meter'],
+            'red_socket': SOCKETS['red'], 'black_socket': SOCKETS['black'], 'screen': SCREEN_OL}
+
+
+def _num(v):
+    return f'{v:g}'
+
+
+def expected_words(c):
+    u = UNIT_WORDS[c.expected_unit]
+    if c.ol_is_pass:
+        return f'At least {_num(c.expected_min)} {u}, or OL. Under that means a short.'
+    return f'Between {_num(c.expected_min)} and {_num(c.expected_max)} {u}.'
+
+
+def _text(raw, key, limit=TEXT_LIMIT, *, allow_empty=False):
+    value = raw.get(key)
+    if not isinstance(value, str) or (not value.strip() and not allow_empty) or len(value) > limit or '\n' in value or '\r' in value:
+        raise Rejected(f'Field {key} must be a short single-line text')
+    return value.strip()
+
+
+def _marker(raw, key):
+    m = raw.get(key)
+    if not isinstance(m, dict) or set(m) != {'x', 'y', 'label'}:
+        raise Rejected(f'Marker {key} must have exactly x, y and label')
+    for axis in ('x', 'y'):
+        v = m[axis]
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or not 0 <= v <= 1:
+            raise Rejected(f'Marker {key} coordinate out of range')
+    return Marker(float(m['x']), float(m['y']), _text(m, 'label', 80))
+
+
+CHECK_FIELDS = {'id', 'title', 'part', 'why', 'meter_setup', 'red', 'black', 'expected', 'expected_text',
+                'power_state', 'confidence', 'if_pass', 'if_fail', 'repair'}
+
+
+def validate_check(raw, *, source='AI_SUGGESTION'):
+    """Return a Check, or raise Rejected (PoweredCheck for anything needing power)."""
+    if not isinstance(raw, dict):
+        raise Rejected('Check must be an object')
+    missing = CHECK_FIELDS - set(raw)
+    if missing:
+        raise Rejected('Missing fields: ' + ', '.join(sorted(missing)))
+    if set(raw) - CHECK_FIELDS:
+        raise Rejected('Unexpected fields: ' + ', '.join(sorted(set(raw) - CHECK_FIELDS)))
+    if raw['power_state'] != 'unplugged':
+        raise PoweredCheck('Only unplugged checks are allowed in this version')
+    texts = {k: _text(raw, k) for k in ('title', 'part', 'if_pass', 'if_fail')}
+    texts['expected_text'] = _text(raw, 'expected_text', allow_empty=True)
+    for m in ('red', 'black'):
+        if isinstance(raw[m], dict) and isinstance(raw[m].get('label'), str):
+            texts[m] = raw[m]['label']
+    if any(FORBIDDEN_TEXT.search(t) for t in texts.values()) or FORBIDDEN_TEXT.search(str(raw.get('why', ''))):
+        raise PoweredCheck('Suggestion mentions power, mains or a powered measurement')
+    if not isinstance(raw['id'], str) or not ID_RE.match(raw['id']) or raw['id'] == DISCHARGE_ID:
+        raise Rejected('Invalid check id')
+    validate_why(raw['why'])
+    setup = raw['meter_setup']
+    if not isinstance(setup, dict) or set(setup) != {'dial', 'red_socket', 'black_socket'}:
+        raise Rejected('meter_setup must have dial, red_socket and black_socket')
+    if setup['dial'] not in KINDS:
+        raise PoweredCheck('Only continuity, resistance or diode test are allowed')
+    if setup['red_socket'] != 'VΩ' or setup['black_socket'] != 'COM':
+        raise Rejected('Leads must go in VΩ (red) and COM (black)')
+    kind = setup['dial']
+    red, black = _marker(raw, 'red'), _marker(raw, 'black')
+    if math.hypot(red.x - black.x, red.y - black.y) < 0.005:
+        raise Rejected('Red and black markers are on the same spot')
+    exp = raw['expected']
+    if not isinstance(exp, dict) or set(exp) != {'min', 'max', 'unit', 'ol_is_pass'}:
+        raise Rejected('expected must have min, max, unit and ol_is_pass')
+    if exp['unit'] not in KINDS[kind]['units']:
+        raise Rejected('Unknown or wrong unit for this check')
+    lo, hi = exp['min'], exp['max']
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in (lo, hi)) or lo < 0 or lo > hi:
+        raise Rejected('Expected range must be finite, not negative and in order')
+    if not isinstance(exp['ol_is_pass'], bool):
+        raise Rejected('ol_is_pass must be true or false')
+    conf = raw['confidence']
+    if conf is not None and (isinstance(conf, bool) or not isinstance(conf, (int, float)) or not math.isfinite(conf) or not 0 <= conf <= 1):
+        raise Rejected('Confidence must be between 0 and 1')
+    if raw['repair'] not in REPAIR_LEVELS:
+        raise Rejected('Unknown repair level')
+    return Check(raw['id'], texts['title'], texts['part'], raw['why'].strip(), kind, dict(setup), red, black,
+                 float(lo), float(hi), exp['unit'], exp['ol_is_pass'], texts['expected_text'], 'unplugged',
+                 None if conf is None else float(conf), texts['if_pass'], texts['if_fail'], raw['repair'], source)
+
+
+def validate_response(raw, *, source='AI_SUGGESTION'):
+    """Validate a whole provider answer. Returns (checks, dropped, capacitor_markers)."""
+    if not isinstance(raw, dict) or set(raw) != {'checks', 'bulk_capacitor'}:
+        raise Rejected('Answer must have exactly checks and bulk_capacitor')
+    rows = raw['checks']
+    if not isinstance(rows, list):
+        raise Rejected('checks must be a list')
+    if len(rows) > MAX_CHECKS:
+        raise Rejected(f'More than {MAX_CHECKS} checks')
+    checks, dropped, seen = [], [], set()
+    for row in rows:
+        ident = row.get('id') if isinstance(row, dict) else None
+        try:
+            c = validate_check(row, source=source)
+            if c.id in seen:
+                raise Rejected('Duplicate check id')
+            seen.add(c.id); checks.append(c)
+        except PoweredCheck as exc:
+            dropped.append({'id': ident, 'reason': 'POWERED_OR_MAINS', 'detail': str(exc)})
+        except Rejected as exc:
+            dropped.append({'id': ident, 'reason': 'INVALID', 'detail': str(exc)})
+    cap = raw['bulk_capacitor']
+    capacitor = None
+    if cap is not None:
+        if not isinstance(cap, dict) or set(cap) != {'red', 'black'}:
+            raise Rejected('bulk_capacitor must have red and black')
+        capacitor = {'red': _marker(cap, 'red'), 'black': _marker(cap, 'black')}
+    return checks, dropped, capacitor
+
+
+# ---- Providers -------------------------------------------------------------
+
+def _marker_schema():
+    return {'type': 'object', 'additionalProperties': False, 'required': ['x', 'y', 'label'],
+            'properties': {'x': {'type': 'number', 'minimum': 0, 'maximum': 1},
+                           'y': {'type': 'number', 'minimum': 0, 'maximum': 1},
+                           'label': {'type': 'string'}}}
+
+
+RESPONSE_SCHEMA = {
+    'type': 'object', 'additionalProperties': False, 'required': ['checks', 'bulk_capacitor'],
+    'properties': {
+        'checks': {'type': 'array', 'maxItems': MAX_CHECKS, 'items': {
+            'type': 'object', 'additionalProperties': False, 'required': sorted(CHECK_FIELDS),
+            'properties': {
+                'id': {'type': 'string'}, 'title': {'type': 'string'}, 'part': {'type': 'string'},
+                'why': {'type': 'string'},
+                'meter_setup': {'type': 'object', 'additionalProperties': False, 'required': ['dial', 'red_socket', 'black_socket'],
+                                'properties': {'dial': {'type': 'string', 'enum': sorted(KINDS)},
+                                               'red_socket': {'type': 'string', 'enum': ['VΩ']},
+                                               'black_socket': {'type': 'string', 'enum': ['COM']}}},
+                'red': _marker_schema(), 'black': _marker_schema(),
+                'expected': {'type': 'object', 'additionalProperties': False, 'required': ['min', 'max', 'unit', 'ol_is_pass'],
+                             'properties': {'min': {'type': 'number'}, 'max': {'type': 'number'},
+                                            'unit': {'type': 'string', 'enum': ['OHM', 'KOHM', 'MOHM', 'V', 'MV']},
+                                            'ol_is_pass': {'type': 'boolean'}}},
+                'expected_text': {'type': 'string'},
+                'power_state': {'type': 'string', 'enum': ['unplugged']},
+                'confidence': {'type': 'number', 'minimum': 0, 'maximum': 1},
+                'if_pass': {'type': 'string'}, 'if_fail': {'type': 'string'},
+                'repair': {'type': 'string', 'enum': list(REPAIR_LEVELS)}}}},
+        'bulk_capacitor': {'anyOf': [{'type': 'null'}, {
+            'type': 'object', 'additionalProperties': False, 'required': ['red', 'black'],
+            'properties': {'red': _marker_schema(), 'black': _marker_schema()}}]}}}
+
+PROMPT = (
+    'You help a complete beginner check a broken electronics board with an ordinary hand-held multimeter. '
+    'The photo shows the board. The device is UNPLUGGED, any battery is removed, and it stays unplugged. '
+    'Propose at most 5 checks, fewer if the photo does not show enough. Allowed checks: continuity, resistance '
+    'or diode test only, all on the unplugged board. Never suggest plugging in, powering, switching on, mains, '
+    'AC or DC voltage measurements, or touching anything while powered. Prefer checks that point to a common bad part: '
+    'fuse open, rectifier diode shorted or open, big capacitor shorted, main switch transistor shorted, output shorted. '
+    'For each check give: a short lowercase id with dashes; a title; the part in plain words (for example "the fuse"); '
+    'why as exactly ONE plain sentence of 10 to 25 words that ends with a period and names what the measurement shows; '
+    'meter_setup with dial continuity, resistance or diode, red_socket "VΩ" and black_socket "COM"; red and black probe '
+    'positions as x and y between 0 and 1 of the photo as shown (0,0 top left), each on a visible metal pad, leg or '
+    'test point, with a short label of that spot; expected min and max in the unit (OHM, KOHM, MOHM for resistance '
+    'and continuity, V or MV for diode), and ol_is_pass true when "OL" on the meter is the good answer (for '
+    '"not shorted" checks); expected_text in plain words; power_state "unplugged"; confidence 0 to 1 that the markers '
+    'sit on the right spots; if_pass and if_fail in plain words for a beginner, saying what to do next; repair: '
+    'through_hole_soldering, small_parts_soldering or not_worth_repairing for replacing that part. '
+    'If you see a big cylinder capacitor, give its two legs in bulk_capacitor (red on the + leg, black on the - leg); '
+    'otherwise null. Do not invent parts you cannot see.')
+
+# OpenAI Responses API, as documented (checked 2026-12-14):
+#   https://developers.openai.com/api/docs/guides/structured-outputs  (POST /v1/responses, text.format json_schema strict)
+#   https://developers.openai.com/api/docs/guides/images-vision         (input_text + input_image data URL, detail)
+#   https://developers.openai.com/api/docs/models                       (default model id below is the one these guides use)
+#   https://developers.openai.com/api/reference/resources/responses/methods/create
+OPENAI_URL = 'https://api.openai.com/v1/responses'
+OPENAI_DEFAULT_MODEL = 'gpt-6.3-astra'
+
+
+def provider_image(png_or_jpeg, *, longest=1600):
+    """The oriented view, downscaled and re-encoded as JPEG without metadata (no EXIF/GPS is sent)."""
+    from PIL import Image
+    with Image.open(BytesIO(png_or_jpeg)) as im:
+        im = im.convert('RGB')
+        im.thumbnail((longest, longest))
+        out = BytesIO(); im.save(out, format='JPEG', quality=85)
+    return out.getvalue()
+
+
+class FakeProvider:
+    """Returns a fixed answer from a fixture file. For tests and the demo."""
+    name = 'FAKE_FIXTURE'
+
+    def __init__(self, fixture):
+        self.fixture = Path(fixture); self.calls = 0
+
+    def propose_checks(self, image_bytes, context):
+        self.calls += 1
+        if not image_bytes:
+            raise Rejected('No image')
+        return json.loads(self.fixture.read_text(encoding='utf-8'))
+
+
+class OpenAIProvider:
+    """Sends ONLY the image and the fixed PROMPT. The key is read from OPENAI_API_KEY and never logged."""
+    name = 'OPENAI'
+
+    def __init__(self, *, api_key=None, model=None, opener=None, timeout=120):
+        self._key = api_key if api_key is not None else os.environ.get('OPENAI_API_KEY', '')
+        self.model = model or os.environ.get('GUIDED_PROBE_OPENAI_MODEL') or OPENAI_DEFAULT_MODEL
+        self._open = opener or urllib.request.urlopen
+        self.timeout = timeout; self.calls = 0
+
+    def __repr__(self):
+        return f'OpenAIProvider(model={self.model!r}, key={"set" if self._key else "missing"})'
+
+    @property
+    def available(self):
+        return bool(self._key)
+
+    def build_request(self, image_jpeg):
+        body = {
+            'model': self.model,
+            'input': [{'role': 'user', 'content': [
+                {'type': 'input_text', 'text': PROMPT},
+                {'type': 'input_image', 'image_url': 'data:image/jpeg;base64,' + base64.b64encode(image_jpeg).decode('ascii'), 'detail': 'auto'}]}],
+            'text': {'format': {'type': 'json_schema', 'name': 'probe_checks', 'strict': True, 'schema': RESPONSE_SCHEMA}},
+        }
+        headers = {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + self._key}
+        return OPENAI_URL, headers, body
+
+    @staticmethod
+    def parse_response(obj):
+        if not isinstance(obj, dict):
+            raise Rejected('Unexpected AI answer')
+        if obj.get('status') == 'incomplete':
+            raise Rejected('AI answer was cut off: ' + str((obj.get('incomplete_details') or {}).get('reason', 'unknown')))
+        for item in obj.get('output') or []:
+            if not isinstance(item, dict) or item.get('type') != 'message':
+                continue
+            for part in item.get('content') or []:
+                if part.get('type') == 'refusal':
+                    raise Rejected('The AI declined to answer for this photo')
+                if part.get('type') == 'output_text':
+                    try:
+                        return json.loads(part['text'])
+                    except (ValueError, KeyError, TypeError) as exc:
+                        raise Rejected('AI answer was not valid JSON') from exc
+        raise Rejected('AI answer had no text')
+
+    def propose_checks(self, image_bytes, context):
+        if not self._key:
+            raise Rejected('OPENAI_API_KEY is not set; place the markers by hand instead')
+        url, headers, body = self.build_request(provider_image(image_bytes))
+        request = urllib.request.Request(url, data=json.dumps(body).encode('utf-8'), headers=headers, method='POST')
+        self.calls += 1
+        try:
+            with self._open(request, timeout=self.timeout) as response:
+                obj = json.loads(response.read().decode('utf-8'))
+        except urllib.error.HTTPError as exc:
+            exc.close()
+            raise Rejected(f'AI provider refused the request (HTTP {exc.code})') from None
+        except (urllib.error.URLError, OSError, ValueError) as exc:
+            raise Rejected('AI provider could not be reached') from None
+        return self.parse_response(obj)
+
+
+# ---- Manual (no AI) templates -------------------------------------------------
+
+MANUAL_TEMPLATES = {
+    'continuity': dict(title='Check that a connection is not broken', why='Measuring continuity across this part shows whether current has an unbroken path through it.',
+                       dial='continuity', expected={'min': 0, 'max': 5, 'unit': 'OHM', 'ol_is_pass': False},
+                       expected_text='The meter beeps and shows a small number.', if_pass='The connection is fine. Go on to the next check.',
+                       if_fail='The path is broken. If this is a fuse, it has blown, and something else may have shorted and blown it.',
+                       repair='through_hole_soldering'),
+    'not_shorted': dict(title='Check that two points are not shorted', why='Measuring resistance between these two points shows whether a part has failed as a short circuit.',
+                        dial='resistance', expected={'min': 100, 'max': 100000000, 'unit': 'OHM', 'ol_is_pass': True},
+                        expected_text='A large number or OL.', if_pass='No short here. Go on to the next check.',
+                        if_fail='There is a short between these points. The part between them has likely failed.',
+                        repair='small_parts_soldering'),
+    'diode': dict(title='Diode test', why='A diode test on this part shows whether it still passes current in one direction only.',
+                  dial='diode', expected={'min': 0.3, 'max': 0.9, 'unit': 'V', 'ol_is_pass': False},
+                  expected_text='About 0.5 to 0.7 on the screen.', if_pass='The diode looks fine in this direction.',
+                  if_fail='Near 0 means the diode is shorted; OL means it is open. Either way it is likely bad.',
+                  repair='through_hole_soldering'),
+}
+
+REPAIR_WORDS = {
+    'through_hole_soldering': 'Replacing it means desoldering a part whose legs go through the board. A beginner can learn this with a soldering iron, desoldering wick and practice on scrap boards. Use a part with exactly the same rating.',
+    'small_parts_soldering': 'This is usually a tiny surface part. Replacing it needs fine soldering skills and often a hot-air tool. This needs more than a basic repair.',
+    'not_worth_repairing': 'For a low-cost device this repair usually costs more than a new one. Take it to an e-waste collection point.',
+}
+CLOSING = 'Do not plug the charger in with the case open to test it. After any repair of a mains charger, have it checked by someone qualified before you use it.'
+
+
+# ---- Guided session -----------------------------------------------------------
+
+class GuideSession:
+    """Safety -> photo -> consent -> proposals -> confirm markers -> typed readings -> summary."""
+
+    def __init__(self, out_dir, provider=None, *, demo_photo=None, context=None):
+        self.out = Path(out_dir); self.out.mkdir(parents=True, exist_ok=True)
+        self.provider = provider; self.demo_photo = demo_photo; self.context = dict(context or {})
+        self.lock = threading.RLock()
+        self.safety_ok = False
+        self._reset_photo(); self.photo_path = None; self.view = None; self.manifest = None
+        self.status = 'SAFETY'; self.error = None
+
+    # -- photo binding
+    def _reset_photo(self):
+        self.consent_for = None; self.proposals = OrderedDict(); self.dropped = []; self.session = None
+        self.capacitor = {'red': None, 'black': None, 'decision': 'PENDING', 'source': None}
+        self.no_capacitor = False; self.verdicts = {}; self.discharge_wait = False; self.proposing = False
+
+    def acknowledge_safety(self):
+        with self.lock:
+            self.safety_ok = True
+            if self.status == 'SAFETY':
+                self.status = 'PHOTO'
+
+    def import_photo(self, data, filename='original'):
+        from photos import store_original, decode_original
+        with self.lock:
+            if not self.safety_ok:
+                raise Rejected('Read the safety screen first')
+            path, manifest = store_original(data, self.out / 'photos', filename)
+            self._reset_photo()  # markers belong to the previous photo's hash: drop them all
+            self.photo_path = path; self.manifest = manifest; self.view = decode_original(path.read_bytes())
+            self.status = 'PHOTO_READY'
+            return manifest
+
+    @property
+    def photo_sha256(self):
+        return self.manifest['original_sha256'] if self.manifest else None
+
+    def give_consent(self, photo_sha256):
+        with self.lock:
+            if not self.manifest or photo_sha256 != self.photo_sha256:
+                raise Rejected('Consent must name the current photo')
+            self.consent_for = photo_sha256
+
+    def propose(self):
+        with self.lock:
+            if self.provider is None:
+                raise Rejected('No AI provider is set up; place the markers by hand')
+            if not self.manifest:
+                raise Rejected('Take or choose a photo first')
+            if self.consent_for != self.photo_sha256:
+                raise Rejected('Agree to send the photo to the AI provider first')
+            if self.session is not None:
+                raise Rejected('Checks already started')
+            digest, image = self.photo_sha256, self.view.png
+            self.proposing = True; self.error = None
+        try:
+            raw = self.provider.propose_checks(image, dict(self.context))  # outside the lock: may be slow
+            checks, dropped, capacitor = validate_response(raw, source=getattr(self.provider, 'name', 'AI_SUGGESTION'))
+        except Rejected as exc:
+            with self.lock:
+                self.proposing = False
+                if digest == self.photo_sha256: self.error = str(exc)
+            raise
+        with self.lock:
+            self.proposing = False
+            if digest != self.photo_sha256:
+                raise Rejected('The photo changed while the AI was answering; suggestions discarded')
+            for c in checks:
+                self.proposals[c.id] = {'check': c, 'decision': 'PENDING'}
+            self.dropped = dropped
+            if capacitor and self.capacitor['decision'] == 'PENDING':
+                self.capacitor.update(red=capacitor['red'], black=capacitor['black'], source=getattr(self.provider, 'name', 'AI_SUGGESTION'))
+            self.status = 'CONFIRM'
+            return checks
+
+    def add_manual(self, template, red, black):
+        with self.lock:
+            self._require_editing()
+            if template not in MANUAL_TEMPLATES:
+                raise Rejected('Unknown check type')
+            if sum(1 for p in self.proposals.values() if p['decision'] != 'SKIPPED') >= MAX_CHECKS:
+                raise Rejected(f'At most {MAX_CHECKS} checks')
+            t = MANUAL_TEMPLATES[template]
+            n = 1
+            while f'my-{template}-{n}'.replace('_', '-') in self.proposals: n += 1
+            ident = f'my-{template}-{n}'.replace('_', '-')
+            raw = {'id': ident, 'title': t['title'], 'part': (red.get('label') or 'the part') if isinstance(red, dict) else 'the part',
+                   'why': t['why'], 'meter_setup': {'dial': t['dial'], 'red_socket': 'VΩ', 'black_socket': 'COM'},
+                   'red': red, 'black': black, 'expected': dict(t['expected']), 'expected_text': t['expected_text'],
+                   'power_state': 'unplugged', 'confidence': None, 'if_pass': t['if_pass'], 'if_fail': t['if_fail'], 'repair': t['repair']}
+            c = validate_check(raw, source='PLACED_BY_USER')
+            self.proposals[c.id] = {'check': c, 'decision': 'PENDING'}
+            self.status = 'CONFIRM'
+            return c
+
+    def _require_editing(self):
+        if not self.manifest:
+            raise Rejected('Take or choose a photo first')
+        if self.session is not None:
+            raise Rejected('Checks already started; take a new photo to change them')
+
+    def move(self, check_id, which, x, y):
+        with self.lock:
+            self._require_editing()
+            if which not in ('red', 'black'):
+                raise Rejected('Choose the red or black marker')
+            if check_id == DISCHARGE_ID:
+                old = self.capacitor[which]
+                label = old.label if old else ('+ leg of the big capacitor' if which == 'red' else '- leg of the big capacitor')
+                self.capacitor[which] = _marker({'m': {'x': x, 'y': y, 'label': label}}, 'm')
+                self.capacitor['decision'] = 'PENDING'
+                self.capacitor['source'] = self.capacitor['source'] or 'PLACED_BY_USER'
+                return
+            p = self.proposals.get(check_id)
+            if p is None:
+                raise Rejected('Unknown check')
+            old = getattr(p['check'], which)
+            m = _marker({'m': {'x': x, 'y': y, 'label': old.label}}, 'm')
+            p['check'] = replace(p['check'], **{which: m}); p['decision'] = 'PENDING'
+
+    def decide(self, check_id, decision):
+        with self.lock:
+            self._require_editing()
+            if decision not in ('CONFIRMED', 'SKIPPED'):
+                raise Rejected('Answer yes or skip')
+            if check_id == DISCHARGE_ID:
+                if decision == 'CONFIRMED' and not (self.capacitor['red'] and self.capacitor['black']):
+                    raise Rejected('Place both capacitor markers first')
+                if decision == 'SKIPPED':
+                    raise Rejected('The capacitor check cannot be skipped; say the board has no big capacitor instead')
+                self.capacitor['decision'] = decision
+                return
+            if check_id not in self.proposals:
+                raise Rejected('Unknown check')
+            self.proposals[check_id]['decision'] = decision
+
+    def set_no_capacitor(self, value):
+        with self.lock:
+            self._require_editing()
+            self.no_capacitor = bool(value)
+
+    # -- reading
+    def _point(self, m, source, confidence):
+        how = 'placed by the user' if source == 'PLACED_BY_USER' else f'suggested by {source} (confidence {confidence}) and confirmed by the user'
+        return Point(m.x, m.y, f'{m.label}; {how} on photo {self.photo_sha256[:12]}', True)
+
+    def begin(self):
+        from session_engine import Session, Step, HandHeldMeter
+        with self.lock:
+            self._require_editing()
+            pending = [k for k, p in self.proposals.items() if p['decision'] == 'PENDING']
+            if pending:
+                raise Rejected('Answer Yes, Move or Skip for every check first')
+            confirmed = [p['check'] for p in self.proposals.values() if p['decision'] == 'CONFIRMED']
+            if not confirmed:
+                raise Rejected('Confirm at least one check')
+            if not self.no_capacitor and self.capacitor['decision'] != 'CONFIRMED':
+                raise Rejected('Confirm the big capacitor markers first (or say the board has none)')
+            sha, w, h = self.photo_sha256, self.view.width, self.view.height
+            steps = []
+            if not self.no_capacitor:
+                cap = self.capacitor
+                plan = ProbePlan('PHOTO/' + DISCHARGE_ID, sha, self._point(cap['red'], cap['source'], None),
+                                 self._point(cap['black'], cap['source'], None), 'VOLT:DC', -5.0, 5.0, 'V')
+                steps.append(Step(DISCHARGE_ID, plan, DISCHARGE['why'], DISCHARGE['title'], 'UNPOWERED',
+                                  instruction='Measure DC volts across the big capacitor legs.'))
+            for c in confirmed:
+                lo, hi = c.base_range(); mode = KINDS[c.kind]['mode']
+                unit = 'V' if mode == 'DIOD' else 'OHM'
+                plan = ProbePlan('PHOTO/' + c.id, sha, self._point(c.red, c.source, c.confidence),
+                                 self._point(c.black, c.source, c.confidence), mode, lo, hi, unit)
+                steps.append(Step(c.id, plan, c.why, c.title, 'UNPOWERED', instruction=c.expected_text or expected_words(c),
+                                  details=f'Source: {c.source}.', requires=(DISCHARGE_ID,) if not self.no_capacitor else (),
+                                  overload_within=c.ol_is_pass))
+            session = Session(steps, self.photo_path, w, h, HandHeldMeter(), self.out / 'guide-readings.jsonl')
+            session.begin_typed()
+            self.session = session; self.status = 'READING'; self.verdicts = {}
+
+    def submit(self, step_id, text=None, unit=None, overload=False):
+        with self.lock:
+            if self.session is None or self.status != 'READING':
+                raise Rejected('No check is waiting for a reading')
+            if overload:
+                value = None
+            else:
+                if not isinstance(text, str) or not re.fullmatch(r'\s*-?\d+(?:[.,]\d+)?\s*', text or ''):
+                    raise Rejected('Type the number shown on the meter, for example 0.62')
+                kind = 'dc_volts' if step_id == DISCHARGE_ID else self.proposals[step_id]['check'].kind
+                units = {'OHM': 1.0, 'KOHM': 1e3, 'MOHM': 1e6} if kind in ('continuity', 'resistance') else {'V': 1.0, 'MV': 1e-3}
+                if unit not in units:
+                    raise Rejected('Choose the unit shown on the meter')
+                value = float(text.strip().replace(',', '.')) * units[unit]
+            entry = self.session.submit_typed_reading(step_id, value, overload=overload)
+            ok = entry['interpretation'] == 'WITHIN_EXPECTED'
+            if step_id == DISCHARGE_ID:
+                self.verdicts[step_id] = {'ok': ok, 'words': DISCHARGE['pass'] if ok else DISCHARGE['fail']}
+                if not ok:
+                    self.discharge_wait = True
+                    self.session.retype(DISCHARGE_ID)  # nothing else unlocks until it reads under 5 V
+                else:
+                    self.discharge_wait = False
+            else:
+                c = self.proposals[step_id]['check']
+                self.verdicts[step_id] = {'ok': ok, 'words': c.if_pass if ok else c.if_fail}
+            if self.session.status == 'COMPLETE':
+                self.status = 'SUMMARY'
+            return entry
+
+    def retype(self, step_id):
+        with self.lock:
+            if self.session is None:
+                raise Rejected('No checks started')
+            self.session.retype(step_id); self.verdicts.pop(step_id, None); self.status = 'READING'
+
+    def skip(self, step_id):
+        with self.lock:
+            if self.session is None or step_id == DISCHARGE_ID:
+                raise Rejected('The capacitor check cannot be skipped')
+            self.session.skip_typed(step_id); self.verdicts[step_id] = {'ok': None, 'words': 'Skipped.'}
+            if self.session.status == 'COMPLETE':
+                self.status = 'SUMMARY'
+
+    def summary(self):
+        with self.lock:
+            if self.session is None:
+                return None
+            failed, passed, skipped = [], [], []
+            for key, p in self.proposals.items():
+                if p['decision'] != 'CONFIRMED': continue
+                c = p['check']; res = self.session.sequence.results.get(key)
+                if key in self.session.sequence.skipped or res is None:
+                    skipped.append(c.part); continue
+                if res['interpretation'] == 'WITHIN_EXPECTED':
+                    passed.append(c.part)
+                else:
+                    failed.append({'title': c.title, 'part': c.part, 'meaning': c.if_fail, 'repair': REPAIR_WORDS[c.repair], 'repair_level': c.repair})
+            if failed:
+                parts = ', '.join(f['part'] for f in failed)
+                headline = f'Likely bad: {parts}.'
+                if len(failed) > 1:
+                    advice = 'More than one check failed. Often one part shorted and took others with it (a blown fuse usually means another part failed first). Replace every failed part, not just the fuse, or the new fuse blows too.'
+                else:
+                    advice = 'Replace that part with one of exactly the same rating, then run the checks again before anything else.'
+                if any(f['repair_level'] != 'through_hole_soldering' for f in failed):
+                    advice += ' Honest note: part of this repair needs more than basic skills or is not worth doing.'
+            else:
+                headline = 'All the basic checks passed.'
+                advice = ('The fault is somewhere these simple checks cannot reach, for example the control chip or a part that only fails '
+                          'when powered. This needs more than a basic repair: ask a repair shop or someone with test equipment.')
+            return {'headline': headline, 'failed': failed, 'passed': passed, 'skipped': skipped, 'advice': advice, 'closing': CLOSING,
+                    'records': 'guide-readings.jsonl', 'reading_source': 'TYPED_BY_USER'}
+
+    # -- view
+    def current_step(self):
+        if self.session is None or self.status != 'READING':
+            return None
+        key = self.session.current
+        if key == DISCHARGE_ID:
+            words = meter_words('dc_volts')
+            return {'id': key, 'kind': 'dc_volts', 'title': DISCHARGE['title'], 'part': DISCHARGE['part'], 'why': DISCHARGE['why'],
+                    'red': asdict(self.capacitor['red']), 'black': asdict(self.capacitor['black']), 'meter_guide': words,
+                    'expected_words': 'Less than 5 V (a minus sign in front is fine). If it shows more, stop and wait.',
+                    'units': ['V', 'MV'], 'can_skip': False}
+        c = self.proposals[key]['check']
+        return c.public() | {'units': list(KINDS[c.kind]['units']) if c.kind != 'continuity' else ['OHM'], 'can_skip': True}
+
+    def state(self):
+        with self.lock:
+            checks = []
+            for key, p in self.proposals.items():
+                checks.append(p['check'].public() | {'decision': p['decision'], 'verdict': self.verdicts.get(key)})
+            cap = self.capacitor
+            history = list(self.session.history) if self.session else []
+            return {'status': self.status, 'error': self.error, 'safety': SAFETY_SCREEN, 'safety_ok': self.safety_ok,
+                    'mode': 'MANUAL', 'mode_note': 'Manual mode: you read the meter and type the result. Later the same steps can be read automatically from connected instruments.',
+                    'photo': self.manifest and {'sha256': self.photo_sha256, 'width': self.view.width, 'height': self.view.height},
+                    'provider': None if self.provider is None else {'name': self.provider.name, 'available': getattr(self.provider, 'available', True)},
+                    'consent': self.consent_for is not None and self.consent_for == self.photo_sha256, 'proposing': self.proposing,
+                    'demo_photo': self.demo_photo is not None,
+                    'checks': checks, 'dropped': self.dropped, 'max_checks': MAX_CHECKS,
+                    'capacitor': {'red': cap['red'] and asdict(cap['red']), 'black': cap['black'] and asdict(cap['black']),
+                                  'decision': cap['decision'], 'source': cap['source'], 'none_on_board': self.no_capacitor,
+                                  'verdict': self.verdicts.get(DISCHARGE_ID)},
+                    'discharge_wait': self.discharge_wait, 'current': self.current_step(), 'history': history,
+                    'summary': self.summary() if self.status == 'SUMMARY' else None,
+                    'manual_templates': {k: {'title': v['title'], 'dial': v['dial']} for k, v in MANUAL_TEMPLATES.items()}}

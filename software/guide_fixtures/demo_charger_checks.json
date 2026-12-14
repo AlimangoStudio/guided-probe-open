@@ -1,0 +1,181 @@
+{
+  "checks": [
+    {
+      "id": "fuse",
+      "title": "Is the fuse still good?",
+      "part": "the fuse F1",
+      "why": "Measuring continuity across the fuse shows whether it still connects the wall input to the rest of the charger.",
+      "meter_setup": {
+        "dial": "continuity",
+        "red_socket": "VΩ",
+        "black_socket": "COM"
+      },
+      "red": {
+        "x": 0.1583,
+        "y": 0.3125,
+        "label": "left end of fuse F1"
+      },
+      "black": {
+        "x": 0.275,
+        "y": 0.3125,
+        "label": "right end of fuse F1"
+      },
+      "expected": {
+        "min": 0,
+        "max": 5,
+        "unit": "OHM",
+        "ol_is_pass": false
+      },
+      "expected_text": "The meter beeps and shows a small number, under 5.",
+      "power_state": "unplugged",
+      "confidence": 0.9,
+      "if_pass": "The fuse is fine. Go on to the next check.",
+      "if_fail": "The fuse is blown. A fuse rarely blows on its own: something after it usually shorted first, so finish the other checks before replacing it.",
+      "repair": "through_hole_soldering"
+    },
+    {
+      "id": "bridge",
+      "title": "Is the bridge rectifier diode good?",
+      "part": "the bridge rectifier BD1",
+      "why": "A diode test from an AC leg to the plus leg of the bridge shows whether that rectifier diode is open or shorted.",
+      "meter_setup": {
+        "dial": "diode",
+        "red_socket": "VΩ",
+        "black_socket": "COM"
+      },
+      "red": {
+        "x": 0.3767,
+        "y": 0.245,
+        "label": "~ leg of BD1"
+      },
+      "black": {
+        "x": 0.4567,
+        "y": 0.245,
+        "label": "+ leg of BD1"
+      },
+      "expected": {
+        "min": 0.3,
+        "max": 0.9,
+        "unit": "V",
+        "ol_is_pass": false
+      },
+      "expected_text": "About 0.5 to 0.7 on the screen.",
+      "power_state": "unplugged",
+      "confidence": 0.8,
+      "if_pass": "This diode works in this direction. Go on.",
+      "if_fail": "Near 0 means a shorted diode and OL means an open one: the bridge rectifier BD1 is likely bad.",
+      "repair": "through_hole_soldering"
+    },
+    {
+      "id": "bulk-cap",
+      "title": "Is the big capacitor shorted?",
+      "part": "the big capacitor C1",
+      "why": "Measuring resistance across the big capacitor shows whether it has failed as a short circuit.",
+      "meter_setup": {
+        "dial": "resistance",
+        "red_socket": "VΩ",
+        "black_socket": "COM"
+      },
+      "red": {
+        "x": 0.2,
+        "y": 0.69,
+        "label": "+ leg of C1"
+      },
+      "black": {
+        "x": 0.35,
+        "y": 0.69,
+        "label": "- leg of C1"
+      },
+      "expected": {
+        "min": 10,
+        "max": 100000,
+        "unit": "KOHM",
+        "ol_is_pass": true
+      },
+      "expected_text": "The number may climb slowly while the meter charges the capacitor; that is normal. A big number or OL is good.",
+      "power_state": "unplugged",
+      "confidence": 0.85,
+      "if_pass": "The big capacitor is not shorted. Go on.",
+      "if_fail": "A low number means the big capacitor, or a part connected across it, is shorted.",
+      "repair": "through_hole_soldering"
+    },
+    {
+      "id": "switch",
+      "title": "Is the main switch shorted?",
+      "part": "the main switch transistor Q1",
+      "why": "Measuring resistance from drain to source of the main switch shows whether this transistor has failed as a short circuit.",
+      "meter_setup": {
+        "dial": "resistance",
+        "red_socket": "VΩ",
+        "black_socket": "COM"
+      },
+      "red": {
+        "x": 0.5733,
+        "y": 0.3775,
+        "label": "D leg of Q1"
+      },
+      "black": {
+        "x": 0.6267,
+        "y": 0.3775,
+        "label": "S leg of Q1"
+      },
+      "expected": {
+        "min": 1,
+        "max": 100000,
+        "unit": "KOHM",
+        "ol_is_pass": true
+      },
+      "expected_text": "A big number or OL is good.",
+      "power_state": "unplugged",
+      "confidence": 0.7,
+      "if_pass": "The main switch is not shorted. Go on.",
+      "if_fail": "A very low number means the main switch Q1 is shorted. When it fails it often takes the fuse and a small resistor next to it too.",
+      "repair": "small_parts_soldering"
+    },
+    {
+      "id": "output",
+      "title": "Is the USB-C output shorted?",
+      "part": "a part on the USB-C output side",
+      "why": "Measuring resistance between VBUS and ground at the USB-C side shows whether the output has a short circuit.",
+      "meter_setup": {
+        "dial": "resistance",
+        "red_socket": "VΩ",
+        "black_socket": "COM"
+      },
+      "red": {
+        "x": 0.88,
+        "y": 0.4125,
+        "label": "VBUS pad"
+      },
+      "black": {
+        "x": 0.88,
+        "y": 0.5875,
+        "label": "GND pad"
+      },
+      "expected": {
+        "min": 100,
+        "max": 100000000,
+        "unit": "OHM",
+        "ol_is_pass": true
+      },
+      "expected_text": "A number above 100 or OL is good.",
+      "power_state": "unplugged",
+      "confidence": 0.75,
+      "if_pass": "The output is not shorted.",
+      "if_fail": "A very low number means the output side is shorted, usually a small output capacitor or the output switch.",
+      "repair": "small_parts_soldering"
+    }
+  ],
+  "bulk_capacitor": {
+    "red": {
+      "x": 0.2,
+      "y": 0.69,
+      "label": "+ leg of C1"
+    },
+    "black": {
+      "x": 0.35,
+      "y": 0.69,
+      "label": "- leg of C1"
+    }
+  }
+}

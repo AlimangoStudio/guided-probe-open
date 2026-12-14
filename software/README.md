@@ -7,7 +7,7 @@ python -m unittest -v
 python workstation.py --demo --output demo-measurements.jsonl
 ```
 
-Implemented: instrument interface; simulator; voltage-only OpenOSC command adapter with an injected transport; verified-point preflight; fresh-reading stability/dwell checks; JSONL records; hash-bound original PNG overlays. No real instrument is automatically discovered or opened. No energizing instrument control is enabled. Commercial VISA/USB/BLE adapters, AI inference/retrieval, a GUI, board parsing and automatic photo point identification remain unimplemented.
+Implemented: instrument interface; simulator; voltage-only OpenOSC command adapter with an injected transport; verified-point preflight; fresh-reading stability/dwell checks; JSONL records; hash-bound original PNG overlays. No real instrument is automatically discovered or opened. No energizing instrument control is enabled. Commercial VISA/USB/BLE adapters, AI retrieval, board parsing and automatic meter reading remain unimplemented.
 
 The OpenOSC adapter has not been tested against an instrument. Its reads carry CONTACT_UNKNOWN and cannot be automatically accepted as stable contact-valid measurements. This is deliberate: a constant open-lead reading is not proof of correct probe contact. `isolation_qualified` and other commissioning properties must come from trusted instrument configuration, never directly from AI output.
 
@@ -22,3 +22,11 @@ No third-party repository implementation is copied into this foundation. Before 
 qualification.py compares candidate metric evidence with engineering_baseline.json using exact units and finite numeric values. It distinguishes rated capacity from the system's permitted operating ceiling. Its result is only documentary screening; it never enables outputs, certifies hardware, approves a deviation or authorizes spending. Price is recorded but cannot cause an engineering rejection. Tests cover expensive conforming and cheap underpowered candidates, missing evidence, unknown generator requirements and scope sample rates per active channel.
 
 CLI: `python qualification.py M04 candidate.json`. Candidate metrics use `{value,unit,verification,source}` records. Only VERIFIED evidence with a source is screened; the caller must establish its provenance independently. No claim is made that accepting a JSON label verifies evidence. The full reference-standard qualification plan remains mandatory.
+
+## Photo to probe guide (experimental, manual mode)
+
+`probe_guide.py` (validator, providers, guided session), `guide_app.py` (local page), `visual/guide.html` and `visual/guide.js`, `demo_board.py` (drawn generic charger board), `guide_fixtures/` (demo answers and an example in the documented OpenAI response shape; the example is not a recorded live call). Tests: `test_probe_guide.py`, `node visual/test_guide.cjs`.
+
+Typed readings use `Session.begin_typed` / `submit_typed_reading`: the same steps, `validate_step`, hash-bound overlays, `Sequence` progression and `record_measurement` record shape, with `source: TYPED_BY_USER` and contact `USER_REPORTED`. Instrument admission (`admit`, `ControlAuthority`) is not used on this path because the PC commands no instrument; only unpowered continuity, resistance, diode and the fixed capacitor-voltage check are allowed. Instrument records now carry `source: INSTRUMENT`. A typed reading can never be recorded as an instrument reading.
+
+The guide runs as its own local page (`guide_app.py`, default port 8766) and leaves `visual_app.py` and `visual/index.html` unchanged, so the source hashes in `stage-F/pr3-browser-review.json` stay valid.

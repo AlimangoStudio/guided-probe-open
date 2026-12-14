@@ -1,0 +1,287 @@
+"""Photo to probe guide (manual mode): validator, consent, typed readings, OpenAI adapter offline."""
+from pathlib import Path
+from io import BytesIO
+import copy, json, os, tempfile, threading, unittest, urllib.request, urllib.error
+from unittest import mock
+
+from PIL import Image
+from workstation import Rejected, ProbePlan, Point, Reading, record_measurement, overlay_svg
+from probe_guide import (GuideSession, FakeProvider, OpenAIProvider, PoweredCheck, validate_check, validate_response,
+                         RESPONSE_SCHEMA, PROMPT, OPENAI_DEFAULT_MODEL, OPENAI_URL, DISCHARGE_ID, provider_image)
+from demo_board import draw_charger_board
+
+HERE = Path(__file__).resolve().parent
+FIXTURE = HERE / 'guide_fixtures/demo_charger_checks.json'
+OPENAI_EXAMPLE = HERE / 'guide_fixtures/openai_response_example.json'
+
+
+def good():
+    return copy.deepcopy(json.loads(FIXTURE.read_text(encoding='utf-8'))['checks'][0])
+
+
+def other_photo():
+    out = BytesIO(); Image.new('RGB', (320, 200), (90, 30, 30)).save(out, format='PNG'); return out.getvalue()
+
+
+class ValidatorTests(unittest.TestCase):
+    def test_fixture_is_valid(self):
+        checks, dropped, cap = validate_response(json.loads(FIXTURE.read_text(encoding='utf-8')))
+        self.assertEqual(len(checks), 5); self.assertEqual(dropped, []); self.assertIsNotNone(cap)
+
+    def test_rejects_each_bad_case(self):
+        cases = {
+            'x out of range': lambda c: c['red'].__setitem__('x', 1.2),
+            'y negative': lambda c: c['black'].__setitem__('y', -0.1),
+            'nan coordinate': lambda c: c['red'].__setitem__('x', float('nan')),
+            'unknown unit': lambda c: c['expected'].__setitem__('unit', 'AMP'),
+            'unit wrong for kind': lambda c: c['expected'].__setitem__('unit', 'V'),
+            'missing field': lambda c: c.pop('why'),
+            'missing expected key': lambda c: c['expected'].pop('ol_is_pass'),
+            'extra field': lambda c: c.__setitem__('note', 'x'),
+            'confidence above 1': lambda c: c.__setitem__('confidence', 1.5),
+            'two sentences': lambda c: c.__setitem__('why', 'Measure this. It shows something useful.'),
+            'wrong socket': lambda c: c['meter_setup'].__setitem__('red_socket', '10A'),
+            'reversed range': lambda c: c['expected'].update(min=10, max=1),
+            'same spot': lambda c: c.__setitem__('black', dict(c['red'])),
+        }
+        for name, mutate in cases.items():
+            with self.subTest(name):
+                c = good(); mutate(c)
+                with self.assertRaises(Rejected): validate_check(c)
+
+    def test_powered_or_mains_suggestions_are_powered_checks(self):
+        for name, mutate in {
+            'power_state': lambda c: c.__setitem__('power_state', 'powered'),
+            'plug in text': lambda c: c.__setitem__('if_pass', 'Now plug it in and check again.'),
+            'mains text': lambda c: c.__setitem__('title', 'Check the mains input'),
+            'voltage dial': lambda c: c['meter_setup'].__setitem__('dial', 'dc_volts'),
+        }.items():
+            with self.subTest(name):
+                c = good(); mutate(c)
+                with self.assertRaises(PoweredCheck): validate_check(c)
+
+    def test_more_than_five_checks_rejected(self):
+        rows = []
+        for i in range(6):
+            c = good(); c['id'] = f'c{i}'; rows.append(c)
+        with self.assertRaises(Rejected): validate_response({'checks': rows, 'bulk_capacitor': None})
+        checks, _, _ = validate_response({'checks': rows[:5], 'bulk_capacitor': None})
+        self.assertEqual(len(checks), 5)
+
+    def test_powered_suggestion_is_dropped_others_kept(self):
+        bad = good(); bad['id'] = 'live'; bad['power_state'] = 'powered'
+        checks, dropped, _ = validate_response({'checks': [good(), bad], 'bulk_capacitor': None})
+        self.assertEqual([c.id for c in checks], ['fuse'])
+        self.assertEqual(dropped[0]['id'], 'live'); self.assertEqual(dropped[0]['reason'], 'POWERED_OR_MAINS')
+
+
+class TypedRecordTests(unittest.TestCase):
+    def plan(self):
+        return ProbePlan('PHOTO/x', 'a' * 64, Point(.1, .1, 'e', True), Point(.2, .2, 'e', True), 'RES', 100, 1e8, 'OHM')
+
+    def test_ol_follows_the_check_rule_and_carries_no_number(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'r.jsonl'; p = self.plan()
+            r = Reading(1, p.target, 'RES', None, 'OHM', 1.0, status='OVERLOAD', contact='USER_REPORTED')
+            self.assertEqual(record_measurement(path, p, [r], None, source='TYPED_BY_USER', overload_within=True)['interpretation'], 'WITHIN_EXPECTED')
+            self.assertEqual(record_measurement(path, p, [r], None, source='TYPED_BY_USER')['interpretation'], 'OUTSIDE_EXPECTED')
+            with self.assertRaises(Rejected): record_measurement(path, p, [r], 5.0, source='TYPED_BY_USER')
+            ok = Reading(2, p.target, 'RES', 3.0, 'OHM', 1.0, contact='USER_REPORTED')
+            entry = record_measurement(path, p, [ok], 3.0, source='TYPED_BY_USER')
+            self.assertEqual((entry['source'], entry['interpretation'], entry['verification']), ('TYPED_BY_USER', 'OUTSIDE_EXPECTED', 'UNVERIFIED_PHYSICAL'))
+            with self.assertRaises(Rejected): record_measurement(path, p, [ok], 3.0, source='GUESS')
+            # a typed reading cannot pose as an instrument reading
+            with self.assertRaises(Rejected): record_measurement(path, p, [ok], 3.0)
+
+
+class GuideFlowTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.provider = FakeProvider(FIXTURE)
+        self.g = GuideSession(self.tmp.name, self.provider, demo_photo=draw_charger_board())
+
+    def tearDown(self): self.tmp.cleanup()
+
+    def ready(self):
+        self.g.acknowledge_safety(); self.g.import_photo(self.g.demo_photo, 'demo.png')
+
+    def test_photo_needs_the_safety_screen_first(self):
+        with self.assertRaises(Rejected): self.g.import_photo(self.g.demo_photo)
+
+    def test_consent_is_required_before_any_provider_call(self):
+        self.ready()
+        with self.assertRaises(Rejected): self.g.propose()
+        self.assertEqual(self.provider.calls, 0)
+        with self.assertRaises(Rejected): self.g.give_consent('0' * 64)
+        self.g.give_consent(self.g.photo_sha256)
+        self.g.import_photo(other_photo(), 'other.png')  # consent belongs to the old photo
+        with self.assertRaises(Rejected): self.g.propose()
+        self.assertEqual(self.provider.calls, 0)
+        self.g.give_consent(self.g.photo_sha256); self.g.propose()
+        self.assertEqual(self.provider.calls, 1)
+
+    def confirm_all(self):
+        self.g.give_consent(self.g.photo_sha256); self.g.propose()
+        with self.assertRaises(Rejected): self.g.begin()  # nothing confirmed yet
+        for key in list(self.g.proposals): self.g.decide(key, 'CONFIRMED')
+        with self.assertRaises(Rejected): self.g.begin()  # capacitor markers not confirmed
+        self.g.decide(DISCHARGE_ID, 'CONFIRMED'); self.g.begin()
+
+    def test_fake_provider_end_to_end_from_photo_to_summary(self):
+        self.ready(); self.confirm_all()
+        s = self.g.state(); self.assertEqual(s['current']['id'], DISCHARGE_ID)
+        with self.assertRaises(Rejected): self.g.submit('fuse', '0.2', 'OHM')  # capacitor first
+        with self.assertRaises(Rejected): self.g.skip(DISCHARGE_ID)
+        self.g.submit(DISCHARGE_ID, '12', 'V')
+        self.assertTrue(self.g.discharge_wait); self.assertEqual(self.g.state()['current']['id'], DISCHARGE_ID)
+        self.g.submit(DISCHARGE_ID, '-0.4', 'V'); self.assertFalse(self.g.discharge_wait)
+        with self.assertRaises(Rejected): self.g.submit('fuse', 'about two', 'OHM')
+        self.assertEqual(self.g.submit('fuse', '0.3', 'OHM')['interpretation'], 'WITHIN_EXPECTED')
+        self.assertEqual(self.g.submit('bridge', None, None, overload=True)['interpretation'], 'OUTSIDE_EXPECTED')
+        self.assertEqual(self.g.submit('bulk-cap', None, None, overload=True)['interpretation'], 'WITHIN_EXPECTED')
+        self.assertEqual(self.g.submit('switch', '0.2', 'OHM')['interpretation'], 'OUTSIDE_EXPECTED')
+        self.assertEqual(self.g.submit('output', '5', 'KOHM')['interpretation'], 'WITHIN_EXPECTED')
+        self.assertEqual(self.g.status, 'SUMMARY')
+        m = self.g.state()['summary']
+        self.assertEqual([f['part'] for f in m['failed']], ['the bridge rectifier BD1', 'the main switch transistor Q1'])
+        self.assertIn('more than basic skills', m['advice'])
+        rows = [json.loads(x) for x in (Path(self.tmp.name) / 'guide-readings.jsonl').read_text(encoding='utf-8').splitlines()]
+        self.assertEqual(len(rows), 7)
+        self.assertTrue(all(r['source'] == 'TYPED_BY_USER' and r['readings'][0]['contact'] == 'USER_REPORTED' for r in rows))
+        self.assertTrue(all(r['plan']['photo_sha256'] == self.g.photo_sha256 for r in rows))
+
+    def test_all_pass_is_an_honest_stop(self):
+        self.ready(); self.confirm_all()
+        self.g.submit(DISCHARGE_ID, '0.1', 'V')
+        for key, text, unit in (('fuse', '0.2', 'OHM'), ('bridge', '0.55', 'V'), ('bulk-cap', '900', 'KOHM'), ('switch', '2', 'MOHM'), ('output', '20', 'KOHM')):
+            self.g.submit(key, text, unit)
+        self.assertIn('needs more than a basic repair', self.g.state()['summary']['advice'])
+
+    def test_markers_are_bound_to_the_photo_and_dropped_on_new_import(self):
+        self.ready(); self.confirm_all()
+        old = self.g.session.steps['fuse'].plan; old_photo = self.g.photo_path
+        self.assertEqual(old.photo_sha256, self.g.photo_sha256)
+        self.g.import_photo(other_photo(), 'new.png')
+        s = self.g.state()
+        self.assertEqual((s['checks'], s['current'], s['consent'], s['status']), ([], None, False, 'PHOTO_READY'))
+        self.assertIsNone(self.g.session); self.assertIsNone(s['capacitor']['red'])
+        with self.assertRaises(Rejected): overlay_svg(self.g.photo_path, old, self.g.view.width, self.g.view.height)
+        self.assertIn('<circle', overlay_svg(old_photo, old, 1200, 800))
+
+    def test_moved_marker_needs_a_new_yes(self):
+        self.ready(); self.g.give_consent(self.g.photo_sha256); self.g.propose()
+        self.g.decide('fuse', 'CONFIRMED'); self.g.move('fuse', 'red', .5, .5)
+        self.assertEqual(self.g.proposals['fuse']['decision'], 'PENDING')
+        self.assertEqual(self.g.proposals['fuse']['check'].red.x, .5)
+        with self.assertRaises(Rejected): self.g.move('fuse', 'red', 1.5, .5)
+
+    def test_no_ai_path_places_markers_by_hand(self):
+        g = GuideSession(self.tmp.name, None); g.acknowledge_safety(); g.import_photo(draw_charger_board(), 'b.png')
+        with self.assertRaises(Rejected): g.propose()
+        g.add_manual('continuity', {'x': .16, 'y': .31, 'label': 'left end of the fuse'}, {'x': .27, 'y': .31, 'label': 'right end of the fuse'})
+        g.set_no_capacitor(True); g.decide('my-continuity-1', 'CONFIRMED'); g.begin()
+        self.assertEqual(g.submit('my-continuity-1', None, None, overload=True)['interpretation'], 'OUTSIDE_EXPECTED')
+        self.assertEqual(g.status, 'SUMMARY')
+
+
+class FakeHTTPResponse:
+    def __init__(self, data): self.data = data
+    def read(self): return self.data
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+
+
+class OpenAIAdapterTests(unittest.TestCase):
+    def test_builds_the_documented_request(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            p = OpenAIProvider(api_key='sk-test-not-real')
+        self.assertEqual(p.model, OPENAI_DEFAULT_MODEL)
+        url, headers, body = p.build_request(b'\xff\xd8fakejpeg')
+        self.assertEqual(url, OPENAI_URL); self.assertEqual(url, 'https://api.openai.com/v1/responses')
+        self.assertEqual(headers['Authorization'], 'Bearer sk-test-not-real')
+        self.assertEqual(set(body), {'model', 'input', 'text'})
+        content = body['input'][0]['content']; self.assertEqual(body['input'][0]['role'], 'user')
+        self.assertEqual([c['type'] for c in content], ['input_text', 'input_image'])
+        self.assertEqual(content[0]['text'], PROMPT); self.assertTrue(content[1]['image_url'].startswith('data:image/jpeg;base64,'))
+        fmt = body['text']['format']
+        self.assertEqual((fmt['type'], fmt['name'], fmt['strict']), ('json_schema', 'probe_checks', True))
+        self.assertIs(fmt['schema'], RESPONSE_SCHEMA); self.assertEqual(RESPONSE_SCHEMA['properties']['checks']['maxItems'], 5)
+        self.assertNotIn('sk-test', repr(p))
+
+    def test_model_comes_from_environment(self):
+        with mock.patch.dict(os.environ, {'GUIDED_PROBE_OPENAI_MODEL': 'other-model'}, clear=True):
+            self.assertEqual(OpenAIProvider(api_key='k').model, 'other-model')
+
+    def test_parses_example_response_offline_and_drops_powered(self):
+        sent = []
+        def opener(request, timeout):
+            sent.append(request); return FakeHTTPResponse(OPENAI_EXAMPLE.read_bytes())
+        p = OpenAIProvider(api_key='sk-test-not-real', opener=opener)
+        raw = p.propose_checks(draw_charger_board(), {'device_hint': 'never sent'})
+        self.assertEqual(len(sent), 1)
+        body = json.loads(sent[0].data)
+        self.assertNotIn('never sent', json.dumps(body))
+        checks, dropped, cap = validate_response(raw)
+        self.assertEqual([c.id for c in checks], ['fuse']); self.assertEqual(dropped[0]['reason'], 'POWERED_OR_MAINS')
+
+    def test_no_key_means_no_call(self):
+        calls = []
+        p = OpenAIProvider(api_key='', opener=lambda *a, **k: calls.append(a))
+        with self.assertRaises(Rejected): p.propose_checks(draw_charger_board(), {})
+        self.assertEqual(calls, [])
+
+    def test_refusal_incomplete_and_http_error(self):
+        with self.assertRaises(Rejected):
+            OpenAIProvider.parse_response({'status': 'completed', 'output': [{'type': 'message', 'content': [{'type': 'refusal', 'refusal': 'no'}]}]})
+        with self.assertRaises(Rejected):
+            OpenAIProvider.parse_response({'status': 'incomplete', 'incomplete_details': {'reason': 'max_output_tokens'}, 'output': []})
+        def opener(request, timeout):
+            raise urllib.error.HTTPError(request.full_url, 401, 'Unauthorized', {}, BytesIO(b'{"error":"bad key sk-test-not-real"}'))
+        with self.assertRaises(Rejected) as caught:
+            OpenAIProvider(api_key='sk-test-not-real', opener=opener).propose_checks(draw_charger_board(), {})
+        self.assertNotIn('sk-test', str(caught.exception))
+
+    def test_sent_image_has_no_metadata(self):
+        out = BytesIO(); img = Image.new('RGB', (3000, 2000), (1, 2, 3)); exif = img.getexif(); exif[0x010F] = 'CameraMaker'
+        img.save(out, format='JPEG', exif=exif)
+        sent = provider_image(out.getvalue())
+        with Image.open(BytesIO(sent)) as im:
+            self.assertEqual(dict(im.getexif()), {}); self.assertLessEqual(max(im.size), 1600)
+
+
+class GuideHTTPTests(unittest.TestCase):
+    def setUp(self):
+        from guide_app import make_server, demo_guide
+        self.tmp = tempfile.TemporaryDirectory(); self.guide = demo_guide(self.tmp.name)
+        self.server = make_server(self.guide, 0); self.t = threading.Thread(target=self.server.serve_forever, daemon=True); self.t.start()
+        self.base = f'http://127.0.0.1:{self.server.server_port}'
+        with urllib.request.urlopen(self.base) as r: html = r.read().decode()
+        self.token = html.split('name="session-token" content="')[1].split('"')[0]
+
+    def tearDown(self):
+        self.server.shutdown(); self.server.server_close(); self.t.join(); self.tmp.cleanup()
+
+    def post(self, body, token=None):
+        req = urllib.request.Request(self.base + '/action', data=json.dumps(body).encode(), method='POST',
+                                     headers={'Content-Type': 'application/json', 'X-Session-Token': token or self.token, 'Origin': self.base})
+        try:
+            with urllib.request.urlopen(req) as r: return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            data = e.read(); e.close()
+            return e.code, (json.loads(data) if data[:1] == b'{' else data)
+
+    def test_token_required_and_consent_enforced_on_the_server(self):
+        self.assertEqual(self.post({'action': 'safety_ack'}, token='wrong')[0], 403)
+        self.assertEqual(self.post({'action': 'safety_ack'})[0], 200)
+        self.assertEqual(self.post({'action': 'use_demo_photo'})[0], 200)
+        with urllib.request.urlopen(self.base + '/photo.png?' + self.guide.photo_sha256) as r:  # page adds a cache-busting query
+            self.assertEqual((r.status, r.headers['Content-Type']), (200, 'image/png'))
+        code, state = self.post({'action': 'propose'})
+        self.assertEqual(code, 409); self.assertIn('Agree', state['error']); self.assertEqual(self.guide.provider.calls, 0)
+        code, state = self.post({'action': 'consent', 'photo_sha256': self.guide.photo_sha256})
+        code, state = self.post({'action': 'propose'})
+        self.assertEqual(code, 200); self.assertEqual(len(state['checks']), 5); self.assertEqual(state['mode'], 'MANUAL')
+        with urllib.request.urlopen(self.base + '/guide.js') as r: self.assertIn('javascript', r.headers['Content-Type'])
+
+
+if __name__ == '__main__':
+    unittest.main()

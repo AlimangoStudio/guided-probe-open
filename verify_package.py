@@ -18,14 +18,18 @@ for row in json.loads((root/"references/MartinD-MIT/SOURCE.json").read_text(enco
     f=root/"references/MartinD-MIT"/row["path"]
     assert hashlib.sha256(f.read_bytes()).hexdigest()==row["sha256"]
     if f.suffix in (".sch",".brd"): assert ET.parse(f).getroot().tag=="eagle"
+# The private case record and the PDF build of the engineering report are not part of the
+# public release (see README, "What is intentionally not included"); check them only if present.
 case=root/"diagnostics/cases/mechanic-gan-110w"
-for folder in ("photos","schematics","annotations","measurements","diagnosis"):
-    assert (case/folder).is_dir()
-data=json.loads((case/"case.json").read_text())
-assert not data["probe_points"] and data["defective_component"] is None
-doc=fitz.open(root/"ENGINEERING-REPORT.pdf")
-assert len(doc)>=8
-assert all(p.get_text().strip() for p in doc)
+if case.is_dir():
+    for folder in ("photos","schematics","annotations","measurements","diagnosis"):
+        assert (case/folder).is_dir()
+    data=json.loads((case/"case.json").read_text())
+    assert not data["probe_points"] and data["defective_component"] is None
+if (root/"ENGINEERING-REPORT.pdf").is_file():
+    doc=fitz.open(root/"ENGINEERING-REPORT.pdf")
+    assert len(doc)>=8
+    assert all(p.get_text().strip() for p in doc)
 reference=fitz.open(root/"REFERENCE-STANDARD.pdf")
 assert len(reference)>=3 and all(p.get_text().strip() for p in reference)
 summary=json.loads((root/"sourcing-summary.json").read_text())

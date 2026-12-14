@@ -59,7 +59,7 @@ assert.equal(vm.runInContext('bannerText({last: null, current: {n: 1}})', contex
 // An action error must survive the next status poll (the poll carries no error).
 const els = new Map(), calls = [];
 const fake = () => ({textContent: '', innerHTML: '', hidden: false, disabled: false, value: '', dataset: {}, style: {}, className: '',
-  replaceChildren() {}, appendChild(c) { (this.kids = this.kids || []).push(c); }, append() {}, getBoundingClientRect: () => ({left: 0, top: 0, width: 1, height: 1}),
+  replaceChildren() {}, appendChild(c) { (this.kids = this.kids || []).push(c); }, append(...c) { (this.kids = this.kids || []).push(...c); }, getBoundingClientRect: () => ({left: 0, top: 0, width: 1, height: 1}),
   addEventListener(type, fn) { this['on_' + type] = fn; (this.listeners = this.listeners || {})[type] = [...((this.listeners || {})[type] || []), fn]; }, scrollIntoView(o) { calls.push(['scroll', o]); }, focus(o) { calls.push(['focus', o]); }});
 const state = {status: 'PHOTO_READY', error: null, mode_note: '', safety: [], safety_ok: true, demo_photo: false, photo: {sha256: 'a'},
   provider: null, proposing: false, checks: [], dropped: [], capacitor: {red: null, black: null, decision: 'PENDING', none_on_board: false},
@@ -177,6 +177,31 @@ assert.equal(fr.className, 'zoomable'); assert.match(els.get('zoom-hint').textCo
 assert.equal(els.get('zoom-hint').hidden, true, 'The hint goes away after the first toggle');
 vm.runInContext('zoomOff = true; render(s2)', ctx2); assert.equal(fr.className, 'zoomable out', 'Zoom-in cursor when the whole board shows');
 vm.runInContext('zoomOff = false', ctx2);
+// Attempts: earlier attempts become compact columns, differing rows are amber, same-as-last gets a tick, Start over restarts.
+const hist = {children: [], replaceChildren(...k) { this.children = k; }, textContent: ''}; els.set('history', hist);
+const rrow = (n, id, ok, shown, extra) => ({n, id, title: 'T' + n, value: 1, unit: 'OHM', overload: false, ok, source: 'TYPED_BY_USER', words: 'w', status: ok === null ? 'waiting' : 'done', suspect: null,
+  shown, typed: '1', display_unit: 'OHM', beep: null, lone_one: null, unit_source: 'POSITION', differs: false, verdict_differs: false, same_as_last: null, ...extra});
+const a1 = [rrow(1, 'discharge', true, '0.02 V'), rrow(2, 'fuse', true, 'beep'), rrow(3, 'bridge', true, '550 mV')];
+const a2 = [rrow(1, 'discharge', true, '0.02 V', {same_as_last: true}), rrow(2, 'fuse', true, 'beep', {same_as_last: true}),
+  rrow(3, 'bridge', false, 'OL', {differs: true, verdict_differs: true, same_as_last: false})];
+ctx2.at = {...reading(step(1, 'discharge'), null), attempt: 2, results: a2, attempts: [{attempt: 1, results: a1, finished: true}, {attempt: 2, results: a2, finished: false}]};
+vm.runInContext('render(at)', ctx2);
+assert.equal(hist.children.length, 4, 'A header row for the earlier attempt plus one row per check');
+const cells = r => (r.kids || []).map(k => k.textContent);
+assert.ok(cells(hist.children[0]).includes('1st'), 'The earlier attempt column is labelled 1st');
+assert.ok(cells(hist.children[1]).includes('0.02 V'), 'Its reading shows in the compact column');
+assert.ok(cells(hist.children[2]).some(c => /✓ same/.test(c)), 'Same as last time gets a tick');
+assert.match(hist.children[3].className, /differs/); assert.ok(cells(hist.children[3]).some(c => /Not sure yet: readings differ/.test(c)), 'A verdict that changed says "not sure yet"');
+assert.equal(els.get('start-over').hidden, false); assert.equal(els.get('results-attempt').textContent, 'attempt 2');
+fetches.length = 0; els.get('start-over').onclick(); assert.ok(String(fetches[0]).includes('"action":"restart"'));
+els.get('again').onclick(); assert.ok(String(fetches.at(-1)).includes('"action":"restart"'));
+// A restart at check 1 (same step id) still counts as a new step: the field is cleared and the page scrolls to the top
+ctx2.at2 = {...reading(step(1, 'discharge'), null), attempt: 3, results: a2, attempts: []}; els.get('value').value = 'x'; calls.length = 0;
+vm.runInContext('render(at2)', ctx2); assert.equal(els.get('value').value, ''); assert.ok(calls.some(c => c[0] === 'scroll'));
+ctx2.sumA = {...summaryState([]), attempt: 2, summary: {...summaryState([]).summary, attempt_line: 'Attempt 2: 5 of 6 readings match attempt 1.', unsure: [{n: 3, id: 'bridge', part: 'p'}], pointer: 'Not sure yet: check 3 gave different answers. Measure it once more.'}};
+vm.runInContext('render(sumA)', ctx2);
+assert.equal(els.get('sum-attempt').textContent, 'Attempt 2: 5 of 6 readings match attempt 1.'); assert.match(els.get('sum-pointer').className, /amber/);
+assert.equal(layer.children.filter(c => /\bring\b/.test(c.className)).length, 0, 'Not sure yet: no suspect ring');
 vm.runInContext('act({action: "reading"})', ctx2).then(ok => {
   assert.equal(ok, false);
   vm.runInContext('render(state)', ctx2); // a poll arrives with error null

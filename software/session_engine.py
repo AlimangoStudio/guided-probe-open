@@ -270,7 +270,7 @@ class Session:
         self.typed_seq+=1
         reading=Reading(self.typed_seq,p.target,p.mode,None if overload else float(value),p.unit,self.clock(),
                         status='OVERLOAD' if overload else 'OK',contact='USER_REPORTED',simulated=p.simulated)
-        execution={'operating_mode':'MANUAL_TYPED','control_revision':self.control.revision,'plan_revision':self.sequence.revision,'origin':'USER','setting':None}
+        execution={'operating_mode':'MANUAL_TYPED','control_revision':self.control.revision,'plan_revision':self.sequence.revision,'origin':'USER','setting':None,'attempt':getattr(self,'attempt',1)}
         entry=record_measurement(self.records,p,[reading],None if overload else float(value),step_metadata=metadata(step),
                                  execution=execution,source='TYPED_BY_USER',overload_within=step.overload_within)
         self.value=entry['value']

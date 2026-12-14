@@ -8,7 +8,7 @@ from unittest import mock
 from PIL import Image
 from workstation import Rejected, ProbePlan, Point, Reading, record_measurement, overlay_svg
 from probe_guide import (GuideSession, FakeProvider, OpenAIProvider, PoweredCheck, validate_check, validate_response,
-                         RESPONSE_SCHEMA, PROMPT, suspect_words, POSITIONS, meter_position, knob_words, look_alike_warning, lcd_example, meter_words, POSITION_UNIT, display_unit_rule, unit_fixed, OPENAI_DEFAULT_MODEL, OPENAI_URL, DISCHARGE_ID, provider_image)
+                         RESPONSE_SCHEMA, PROMPT, suspect_words, POSITIONS, meter_position, knob_words, look_alike_warning, lcd_example, meter_words, POSITION_UNIT, display_unit_rule, unit_fixed, readings_differ, DISPLAY_STEP, OPENAI_DEFAULT_MODEL, OPENAI_URL, DISCHARGE_ID, provider_image)
 from demo_board import draw_charger_board
 
 HERE = Path(__file__).resolve().parent
@@ -119,7 +119,7 @@ class NumberedChecksTests(unittest.TestCase):
         self.assertTrue(rows['bridge']['overload']); self.assertIs(rows['bridge']['ok'], False); self.assertTrue(rows['bridge']['words'])
         self.assertEqual((rows['bulk-cap']['status'], rows['bulk-cap']['value'], rows['bulk-cap']['ok']), ('current', None, None))
         self.assertEqual(rows['output']['status'], 'waiting')
-        self.assertEqual(set(rows['fuse']), {'n', 'id', 'title', 'value', 'unit', 'overload', 'ok', 'source', 'words', 'status', 'suspect', 'shown', 'typed', 'display_unit', 'beep', 'lone_one', 'unit_source'})
+        self.assertEqual(set(rows['fuse']), {'n', 'id', 'title', 'value', 'unit', 'overload', 'ok', 'source', 'words', 'status', 'suspect', 'shown', 'typed', 'display_unit', 'beep', 'lone_one', 'unit_source', 'differs', 'verdict_differs', 'same_as_last'})
 
     def test_skipped_row_and_failed_capacitor_do_not_advance(self):
         self.g.submit(DISCHARGE_ID, '12', 'V')
@@ -323,6 +323,98 @@ class UnitAndAmbiguityTests(unittest.TestCase):
         g.decide(DISCHARGE_ID, 'CONFIRMED'); g.begin(); g.submit(DISCHARGE_ID, '0.1'); g.submit('fuse', '0.3', beep='yes')
         g.submit('bridge', '550'); r = {x['id']: x for x in g.state()['results']}['bridge']
         self.assertEqual((r['display_unit'], r['unit_source'], r['ok'], r['shown']), ('MV', 'RULE', True, '550 mV'))
+
+
+GOOD = {'fuse': ('0.3', 'yes'), 'bridge': ('0.55', None), 'bulk-cap': ('900', None), 'switch': ('2000', None), 'output': ('20', None)}
+
+
+class AttemptTests(unittest.TestCase):
+    """Do the checks again: same photo, guide and markers; the capacitor check again; attempts are kept and compared."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
+        self.g = GuideSession(self.tmp.name, FakeProvider(FIXTURE), demo_photo=draw_charger_board())
+        self.g.acknowledge_safety(); self.g.import_photo(self.g.demo_photo, 'demo.png'); self.g.give_consent(self.g.photo_sha256); self.g.propose()
+        for key in list(self.g.proposals): self.g.decide(key, 'CONFIRMED')
+        self.g.decide(DISCHARGE_ID, 'CONFIRMED'); self.g.begin()
+
+    def run_attempt(self, override=None):
+        self.g.submit(DISCHARGE_ID, '0.02')
+        for key, (text, beep) in GOOD.items():
+            o = (override or {}).get(key)
+            if o == 'OL': self.g.submit(key, None, None, overload=True, beep=beep)
+            else: self.g.submit(key, o or text, beep=beep)
+
+    def rows(self): return {r['id']: r for r in self.g.state()['results']}
+
+    def test_readings_differ_rule(self):
+        step = DISPLAY_STEP['ohm200k']
+        n = lambda v: {'overload': False, 'value': v}; ol = {'overload': True, 'value': None}
+        self.assertTrue(readings_differ(ol, n(5000.0), step)); self.assertFalse(readings_differ(ol, ol, step))
+        self.assertTrue(readings_differ(n(5000.0), n(20000.0), step))
+        self.assertFalse(readings_differ(n(5000.0), n(5800.0), step), 'under 25%')
+        self.assertFalse(readings_differ(n(100.0), n(300.0), step), 'over 25% but within 5 display steps')
+
+    def test_new_attempt_keeps_markers_and_numbers_and_needs_the_capacitor_again(self):
+        before = {k: (p['check'].red, p['check'].black, p['decision']) for k, p in self.g.proposals.items()}
+        cap = dict(self.g.capacitor); self.run_attempt()
+        self.g.restart()
+        self.assertEqual({k: (p['check'].red, p['check'].black, p['decision']) for k, p in self.g.proposals.items()}, before)
+        self.assertEqual(self.g.capacitor, cap)
+        s = self.g.state(); self.assertEqual(s['status'], 'READING'); self.assertEqual((s['current']['id'], s['current']['n']), (DISCHARGE_ID, 1))
+        self.assertEqual([r['n'] for r in s['results']], [1, 2, 3, 4, 5, 6]); self.assertTrue(all(r['ok'] is None for r in s['results']))
+        with self.assertRaises(Rejected): self.g.submit('fuse', '0.3', beep='yes')  # the capacitor check is done again, never skipped or copied
+        with self.assertRaises(Rejected): self.g.skip(DISCHARGE_ID)
+        self.assertEqual(s['attempt'], 2)
+
+    def test_attempts_are_in_state_current_last(self):
+        self.g.submit(DISCHARGE_ID, '0.02'); self.g.restart()  # leaves attempt 1 unfinished
+        self.run_attempt(); self.g.restart()
+        a = self.g.state()['attempts']
+        self.assertEqual([(x['attempt'], x['finished']) for x in a], [(1, False), (2, True), (3, False)])
+        self.assertEqual(a[1]['results'][1]['shown'], 'beep'); self.assertEqual(len(a[2]['results']), 6)
+        self.assertEqual(set(a[1]['results'][0]), set(self.g.state()['results'][0]))  # same shape as state.results
+
+    def test_attempt_number_is_on_every_record_on_disk(self):
+        self.run_attempt(); self.g.restart(); self.g.submit(DISCHARGE_ID, '0.02')
+        rows = [json.loads(x) for x in (Path(self.tmp.name) / 'guide-readings.jsonl').read_text(encoding='utf-8').splitlines()]
+        self.assertEqual([r['execution']['attempt'] for r in rows], [1] * 6 + [2])
+        side = [json.loads(x) for x in (Path(self.tmp.name) / 'guide-answers.jsonl').read_text(encoding='utf-8').splitlines()]
+        self.assertEqual([r['attempt'] for r in side], [1] * 6 + [2])
+
+    def test_agreement_shows_same_as_last_time(self):
+        self.run_attempt(); self.assertTrue(all(r['same_as_last'] is None for r in self.g.state()['results']))  # nothing to compare yet
+        self.g.restart(); self.run_attempt()
+        rows = self.g.state()['results']
+        self.assertTrue(all(r['same_as_last'] is True and not r['differs'] for r in rows))
+        self.assertEqual(self.g.state()['summary']['attempt_line'], 'Attempt 2: 6 of 6 readings match attempt 1.')
+        self.assertEqual(self.g.state()['summary']['differing'], [])
+
+    def test_a_reading_that_changes_size_is_flagged_but_still_a_suspect_when_the_verdict_agrees(self):
+        self.run_attempt({'bridge': 'OL'}); self.g.restart(); self.run_attempt({'bridge': '5'})  # fail both times, but OL vs 5 mV... still fail
+        r = self.rows()['bridge']
+        self.assertTrue(r['differs']); self.assertFalse(r['verdict_differs']); self.assertIs(r['ok'], False)
+        su = self.g.state()['summary']['suspects']; self.assertEqual([x['id'] for x in su], ['bridge'])
+
+    def test_disagreeing_verdicts_flag_the_row_and_remove_the_suspect_ring(self):
+        self.run_attempt(); self.g.restart(); self.run_attempt({'bridge': 'OL'})  # passed, then failed
+        r = self.rows()['bridge']; self.assertTrue(r['differs'] and r['verdict_differs']); self.assertIs(r['same_as_last'], False)
+        m = self.g.state()['summary']
+        self.assertEqual(m['suspects'], []); self.assertEqual([u['id'] for u in m['unsure']], ['bridge'])
+        self.assertEqual([d['n'] for d in m['differing']], [3])
+        self.assertIn('Not sure yet', m['headline']); self.assertIn('Not sure yet: check 3', m['pointer'])
+        self.assertEqual(m['attempt_line'], 'Attempt 2: 5 of 6 readings match attempt 1.')
+        self.assertIsNone(self.rows()['bridge']['suspect'])
+        self.assertTrue(next(f for f in m['failed'] if f['id'] == 'bridge')['unsure'])
+
+    def test_a_check_that_fails_every_time_is_a_confident_suspect(self):
+        self.run_attempt({'bridge': 'OL'}); self.g.restart(); self.run_attempt({'bridge': 'OL'})
+        m = self.g.state()['summary']; self.assertEqual([s['id'] for s in m['suspects']], ['bridge']); self.assertEqual(m['unsure'], [])
+        self.assertIs(self.rows()['bridge']['same_as_last'], True)
+
+    def test_restart_needs_a_started_session(self):
+        tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup)
+        g = GuideSession(tmp.name, FakeProvider(FIXTURE), demo_photo=draw_charger_board())
+        with self.assertRaises(Rejected): g.restart()
 
 
 class ValidatorTests(unittest.TestCase):

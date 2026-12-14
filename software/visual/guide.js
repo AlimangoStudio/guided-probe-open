@@ -222,15 +222,29 @@ function render(s){
   if($('suspect-chips')&&!suspectList(s).length)$('suspect-chips').replaceChildren();
   $('placing').textContent=placing?`Tap the photo where the ${placing.toUpperCase()} probe goes.`:'';
 }
+const ordinal=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:Math.min(n%10,4)%4]||'th');
 function renderResults(s){
   const rows=s.results||[],box=$('history');
+  $('start-over').hidden=s.status!=='READING';$('results-attempt').textContent=s.attempt>1?`attempt ${s.attempt}`:'';
   if(!rows.length){box.textContent='None yet.';return;}
-  box.replaceChildren(...rows.map(r=>{
-    const d=el('div',null,'res-row '+r.status+(r.ok===true?' ok':r.ok===false?' bad':''));
-    d.append(el('b',String(r.n),'res-n'),el('span',r.title,'res-title'),el('span',resultText(r)+(r.suspect?` · see ${r.suspect} on the photo`:''),'res-val'));
+  const earlier=(s.attempts||[]).slice(0,-1).slice(-3);  // the last three earlier attempts, oldest first
+  const out=[];
+  if(earlier.length){const h=el('div',null,'res-row res-head');h.append(el('b','','res-n'),el('span','','res-title'),
+    ...earlier.map((a,i)=>el('span',ordinal(a.attempt),'res-prev'+(i<earlier.length-1?' old':''))),el('span','now','res-val'));out.push(h);}
+  for(const r of rows){
+    const d=el('div',null,'res-row '+r.status+(r.ok===true?' ok':r.ok===false?' bad':'')+(r.differs?' differs':''));
+    const prev=earlier.map((a,i)=>{const p=a.results.find(x=>x.id===r.id),done=p&&p.ok!==null&&p.ok!==undefined;
+      return el('span',done?(p.shown||(p.overload?'OL':fmtValue(p.value,p.unit))):'–','res-prev'+(done?(p.ok?' ok':' bad'):'')+(i<earlier.length-1?' old':''));});
+    d.append(el('b',String(r.n),'res-n'),el('span',r.title,'res-title'),...prev,
+      el('span',resultText(r)+(r.suspect?` · see ${r.suspect} on the photo`:'')+(r.same_as_last===true?' ✓ same':''),'res-val'));
+    if(r.same_as_last===true&&d.lastChild&&d.lastChild.setAttribute)d.lastChild.setAttribute('title','Same as last time');
     if(r.suspect){d.onclick=()=>{suspectSel=suspectList(S).findIndex(x=>x.letter===r.suspect);zoomOff=false;render(S);};d.className+=' pick';}
-    else if(r.ok===false&&r.words)d.appendChild(el('div','Not OK: '+r.words,'res-why'));
-    return d;}));
+    if(r.verdict_differs&&r.ok===false)d.appendChild(el('div','Not sure yet: readings differ. Measure this one once more.','res-why amber'));
+    else if(r.differs)d.appendChild(el('div','Readings differ: measure this one once more.','res-why amber'));
+    else if(!r.suspect&&r.ok===false&&r.words)d.appendChild(el('div','Not OK: '+r.words,'res-why'));
+    out.push(d);
+  }
+  box.replaceChildren(...out);
 }
 function renderConfirm(s){
   const cap=s.capacitor,box=$('cap-card');box.replaceChildren();
@@ -257,14 +271,14 @@ function startMove(id){editing=id;placing='red';if(id==='manual')manualDraft={re
 function renderReading(s){
   const c=s.current;if(!c)return;
   $('step-title').textContent=`Check ${c.n} of ${c.total}: ${c.title}`;$('step-why').textContent=c.why;
-  const key=c.id+'|'+c.meter_position+'|'+c.n;
+  const key=c.id+'|'+c.meter_position+'|'+c.n+'|'+s.attempt;
   if($('dial').dataset.key!==key){$('dial').innerHTML=dialSvg(c.meter_position,c.lcd);$('dial-tile').innerHTML=tileHtml(c.tile,c.n);$('dial').dataset.key=key;}
   $('dial-line').textContent=c.meter_guide.dial;$('dial-warn').textContent=c.meter_guide.warning;$('dial-other').textContent=c.meter_guide.other_meter;
   $('setup-list').replaceChildren(...[c.meter_guide.red_socket,c.meter_guide.black_socket,c.meter_guide.check_meter,c.meter_guide.unit_hint].map(t=>el('li',t)));
   $('probe-where').textContent=`How to do this check:\n1. Turn the knob to the yellow position shown on the meter above.\n2. Plug the leads in as drawn: red in the middle hole, black in the right hole.\n3. Touch the RED probe tip to the ${c.red.label}.\n4. Touch the BLACK probe tip to the ${c.black.label}.\n5. Hold both still for two seconds, read the meter screen, and type the number below.`;
   $('expect').textContent='The meter should show: '+c.expected_words;$('ol-help').textContent=c.meter_guide.screen;
-  const unit=$('unit');
-  if(unit.dataset.for!==c.id){unit.replaceChildren(...c.units.map(u=>{const o=el('option',UNIT_LABEL[u]);o.value=u;return o;}));unit.dataset.for=c.id;unit.value=c.unit_fixed.unit||c.units[0];unitTouched=false;$('value').value='';advance();}
+  const unit=$('unit'),stepKey=c.id+'#'+s.attempt;
+  if(unit.dataset.for!==stepKey){unit.replaceChildren(...c.units.map(u=>{const o=el('option',UNIT_LABEL[u]);o.value=u;return o;}));unit.dataset.for=stepKey;unit.value=c.unit_fixed.unit||c.units[0];unitTouched=false;$('value').value='';advance();}
   const uf=c.unit_fixed;$('unit-fixed').textContent=uf.label?`${uf.label} ${uf.because}`:uf.because;
   renderQuestion(s,c);
   $('skip').hidden=!c.can_skip;
@@ -299,14 +313,17 @@ function advance(){
   const f=$('value');if(f&&f.focus)f.focus({preventScroll:true});
 }
 function renderSummary(s){
-  const m=s.summary;if(!m)return;$('sum-pointer').textContent=m.pointer||'';$('sum-pointer').hidden=!m.pointer;$('sum-head').textContent=m.headline;
-  $('sum-failed').replaceChildren(...m.failed.map(f=>{const d=el('div',null,'check bad');d.append(el('h3',(m.failed.length>1?f.letter+' · ':'')+f.part.charAt(0).toUpperCase()+f.part.slice(1)),el('p',f.meaning),el('p',f.repair,'muted'));return d;}));
+  const m=s.summary;if(!m)return;$('sum-pointer').textContent=m.pointer||'';$('sum-pointer').hidden=!m.pointer;$('sum-pointer').className='pointer-line'+(m.pointer&&!m.suspects.length?' amber':'');
+  $('sum-attempt').textContent=m.attempt_line||'';$('sum-attempt').hidden=!m.attempt_line;$('sum-head').textContent=m.headline;
+  $('sum-failed').replaceChildren(...m.failed.map(f=>{const d=el('div',null,'check bad');d.append(el('h3',(f.unsure?'Not sure yet · ':m.failed.length>1&&f.letter?f.letter+' · ':'')+f.part.charAt(0).toUpperCase()+f.part.slice(1)),...(f.unsure?[el('p','The readings changed between attempts: measure this one once more.','amber-text')]:[el('p',f.meaning),el('p',f.repair,'muted')]));return d;}));
   $('sum-advice').textContent=m.advice;$('sum-closing').textContent=m.closing;
   $('sum-passed').textContent=m.passed.length?'Passed: '+m.passed.join('; '):'';$('sum-skipped').textContent=m.skipped.length?'Skipped: '+m.skipped.join('; '):'';
 }
 
 // ---- wiring ----
 function wire(){
+  $('start-over').onclick=()=>{zoomOff=false;suspectSel=0;act({action:'restart'}).catch(report);};
+  $('again').onclick=()=>{zoomOff=false;suspectSel=0;act({action:'restart'}).catch(report);};
   $('safety-ok').onclick=()=>act({action:'safety_ack'});
   $('take-photo').onchange=e=>sendPhoto(e.target.files[0]).catch(report);
   $('choose-photo').onchange=e=>sendPhoto(e.target.files[0]).catch(report);

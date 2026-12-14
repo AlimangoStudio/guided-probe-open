@@ -251,10 +251,26 @@ def meter_words(kind, *, expected_min=0.0, ol_is_pass=False):
             'screen': SCREEN_OL, 'unit_hint': unit_words(kind, pos)}
 
 
-def suspect_words(suspects):
+# Smallest step the screen can show at each position, in volts or ohms (full scale / 2000 counts).
+DISPLAY_STEP = {'vdc600': 1.0, 'vdc200': 0.1, 'vdc20': 0.01, 'vdc2': 0.001, 'vdc200m': 1e-4, 'ohm200': 0.1, 'ohm2k': 1.0,
+                'ohm20k': 10.0, 'ohm200k': 100.0, 'ohm2m': 1000.0, 'diode': 0.001}
+
+
+def readings_differ(a, b, step):
+    """Two readings of the same check: over-limit vs number differ; numbers differ if more than 25% AND more than 5 display steps apart."""
+    if a['overload'] or b['overload']:
+        return a['overload'] != b['overload']
+    x, y = a['value'], b['value']
+    if x is None or y is None:
+        return False
+    diff = abs(x - y)
+    return diff > 0.25 * max(abs(x), abs(y)) and diff > 5 * step
+
+
+def suspect_words(suspects, unsure=()):
     """The one line above the result: what is ringed on the photo."""
     if not suspects:
-        return ''
+        return f"Not sure yet: check {unsure[0]['n']} gave different answers. Measure it once more." if unsure else ''
     nums = [s['n'] for s in suspects]
     if len(suspects) == 1:
         s = suspects[0]
@@ -588,7 +604,7 @@ class GuideSession:
         self.consent_for = None; self.proposals = OrderedDict(); self.dropped = []; self.session = None
         self.capacitor = {'red': None, 'black': None, 'decision': 'PENDING', 'source': None}
         self.no_capacitor = False; self.verdicts = {}; self.discharge_wait = False; self.proposing = False
-        self.order = []; self.last = None; self.pending = None; self.answers = {}
+        self.order = []; self.last = None; self.pending = None; self.answers = {}; self.attempt_no = 1; self.attempts = []
 
     def acknowledge_safety(self):
         with self.lock:
@@ -735,6 +751,14 @@ class GuideSession:
                 raise Rejected('Confirm at least one check')
             if not self.no_capacitor and self.capacitor['decision'] != 'CONFIRMED':
                 raise Rejected('Confirm the big capacitor markers first (or say the board has none)')
+            self.attempt_no = 1; self.attempts = []
+            self._start_attempt()
+
+    def _start_attempt(self):
+        """Build a fresh session over the confirmed checks (same photo, guide and markers). The capacitor check always comes first."""
+        from session_engine import Session, Step, HandHeldMeter
+        with self.lock:
+            confirmed = [p['check'] for p in self.proposals.values() if p['decision'] == 'CONFIRMED']
             sha, w, h = self.photo_sha256, self.view.width, self.view.height
             steps = []
             if not self.no_capacitor:
@@ -752,9 +776,24 @@ class GuideSession:
                                   details=f'Source: {c.source}.', requires=(DISCHARGE_ID,) if not self.no_capacitor else (),
                                   overload_within=c.ol_is_pass))
             session = Session(steps, self.photo_path, w, h, HandHeldMeter(), self.out / 'guide-readings.jsonl')
+            session.attempt = self.attempt_no
             session.begin_typed()
             self.session = session; self.status = 'READING'; self.verdicts = {}
-            self.order = [st.id for st in steps]; self.last = None; self.pending = None; self.answers = {}  # step numbers: position in this list + 1, fixed for the session
+            self.order = [st.id for st in steps]; self.last = None; self.pending = None; self.answers = {}; self.discharge_wait = False  # step numbers: position in this list + 1, fixed for the session
+
+    def restart(self):
+        """Do the checks again: keep the photo, guide and markers, start the next attempt at check 1."""
+        with self.lock:
+            if self.session is None or self.status not in ('READING', 'SUMMARY'):
+                raise Rejected('There is nothing to do again yet')
+            self.attempts.append({'attempt': self.attempt_no, 'results': self.results(), 'finished': self.status == 'SUMMARY'})
+            self.attempt_no += 1
+            self._start_attempt()
+
+    def attempts_view(self):
+        if self.session is None:
+            return []
+        return [dict(a) for a in self.attempts] + [{'attempt': self.attempt_no, 'results': self.results(), 'finished': self.status == 'SUMMARY'}]
 
     # A typed reading is settled in steps. Nothing reaches the session (so nothing advances) until every question is
     # answered: a lone "1" (over the limit, or the number 1?) and, for a continuity check, "did it beep?".
@@ -833,7 +872,7 @@ class GuideSession:
         self.answers[step_id] = {'typed': 'OL' if overload else text, 'display_unit': None if (overload or kind == 'continuity') else unit,
                                  'unit_source': unit_source, 'lone_one': p['one'], 'beep': None if kind != 'continuity' else p['beep'] == 'yes'}
         with open(self.out / 'guide-answers.jsonl', 'a', encoding='utf-8') as fh:
-            fh.write(json.dumps({'step': step_id, 'kind': kind, 'position': self._position(step_id)} | self.answers[step_id]) + '\n')
+            fh.write(json.dumps({'attempt': self.attempt_no, 'step': step_id, 'kind': kind, 'position': self._position(step_id)} | self.answers[step_id]) + '\n')
         if step_id == DISCHARGE_ID:
             self.verdicts[step_id] = {'ok': ok, 'words': DISCHARGE['pass'] if ok else DISCHARGE['fail']}
             if not ok:
@@ -881,21 +920,33 @@ class GuideSession:
                     failed.append({'title': c.title, 'part': c.part, 'meaning': c.if_fail, 'repair': REPAIR_WORDS[c.repair], 'repair_level': c.repair,
                                    'id': key, 'n': self.step_number(key)})
             failed.sort(key=lambda f: f['n'])
-            suspects = []
-            for i, f in enumerate(failed):
-                c = self.proposals[f['id']]['check']; f['letter'] = chr(ord('A') + i)
+            rows = {r['id']: r for r in self.results(letters=False)}
+            suspects, unsure = [], []
+            for f in failed:
+                f['unsure'] = rows[f['id']]['verdict_differs']  # the attempts disagree on this check: do not point at its part
+                if f['unsure']:
+                    f['letter'] = None; unsure.append({'n': f['n'], 'id': f['id'], 'part': f['part']}); continue
+                c = self.proposals[f['id']]['check']; f['letter'] = chr(ord('A') + len(suspects))
                 suspects.append({'letter': f['letter'], 'n': f['n'], 'id': f['id'], 'part': c.part,
                                  'marker': c.part_marker and asdict(c.part_marker),
                                  'fallback_points': [] if c.part_marker else [asdict(c.red), asdict(c.black)]})
-            if failed:
-                parts = ', '.join(f['part'] for f in failed)
+            differing = [{'n': r['n'], 'id': r['id']} for r in rows.values() if r['differs']]
+            matched = [r for r in rows.values() if r['same_as_last'] is not None]
+            attempt_line = (f"Attempt {self.attempt_no}: {sum(1 for r in matched if r['same_as_last'])} of {len(matched)} readings match attempt {self.attempt_no - 1}."
+                            if self.attempt_no > 1 and matched else '')
+            failed_sure = [f for f in failed if not f['unsure']]
+            if failed_sure:
+                parts = ', '.join(f['part'] for f in failed_sure)
                 headline = f'Likely bad: {parts}.'
-                if len(failed) > 1:
+                if len(failed_sure) > 1:
                     advice = 'More than one check failed. Often one part shorted and took others with it (a blown fuse usually means another part failed first). Replace every failed part, not just the fuse, or the new fuse blows too.'
                 else:
                     advice = 'Replace that part with one of exactly the same rating, then run the checks again before anything else.'
-                if any(f['repair_level'] != 'through_hole_soldering' for f in failed):
+                if any(f['repair_level'] != 'through_hole_soldering' for f in failed_sure):
                     advice += ' Honest note: part of this repair needs more than basic skills or is not worth doing.'
+            elif failed:
+                headline = 'Not sure yet: the readings changed between attempts.'
+                advice = 'Measure the amber checks once more. A reading that changes means the probe was not touching properly or slipped.'
             elif skipped:
                 headline = f'No check failed, but {len(skipped)} of them were not done.'
                 advice = ('A skipped check tells us nothing, so the fault may be exactly there. Do the skipped checks if you can. '
@@ -904,7 +955,7 @@ class GuideSession:
                 headline = 'All the basic checks passed.'
                 advice = ('The fault is somewhere these simple checks cannot reach, for example the control chip or a part that only fails '
                           'when powered. This needs more than a basic repair: ask a repair shop or someone with test equipment.')
-            return {'headline': headline, 'suspects': suspects, 'pointer': suspect_words(suspects), 'failed': failed, 'passed': passed, 'skipped': skipped, 'advice': advice, 'closing': CLOSING,
+            return {'headline': headline, 'suspects': suspects, 'unsure': unsure, 'differing': differing, 'attempt_line': attempt_line, 'pointer': suspect_words(suspects, unsure), 'failed': failed, 'passed': passed, 'skipped': skipped, 'advice': advice, 'closing': CLOSING,
                     'records': 'guide-readings.jsonl', 'reading_source': 'TYPED_BY_USER'}
 
     # -- view
@@ -934,7 +985,7 @@ class GuideSession:
         c = self.proposals[key]['check']
         return c.title, c.red, c.black
 
-    def results(self):
+    def results(self, letters=True):
         """The ordered record, one row per check from the start: this is what a later analysis reads."""
         if self.session is None:
             return []
@@ -944,7 +995,8 @@ class GuideSession:
         for i, key in enumerate(self.order):
             v = self.verdicts.get(key); h = latest.get(key)
             row = {'n': i + 1, 'id': key, 'title': self._step_points(key)[0], 'value': None, 'unit': None, 'overload': False,
-                   'ok': None, 'source': None, 'words': None, 'suspect': None, 'shown': None, 'typed': None, 'display_unit': None, 'beep': None, 'lone_one': None, 'unit_source': None, 'status': 'current' if key == cur else 'waiting'}
+                   'ok': None, 'source': None, 'words': None, 'suspect': None, 'shown': None, 'typed': None, 'display_unit': None, 'beep': None, 'lone_one': None, 'unit_source': None,
+                   'differs': False, 'verdict_differs': False, 'same_as_last': None, 'status': 'current' if key == cur else 'waiting'}
             if v is not None and v['ok'] is None:
                 row['status'] = 'skipped'; row['words'] = v['words']
             elif v is not None and h is not None:
@@ -958,11 +1010,28 @@ class GuideSession:
                 if key != cur:
                     row['status'] = 'done'
             rows.append(row)
-        if self.status == 'SUMMARY':
-            letters = {s['id']: s['letter'] for s in self.summary()['suspects']}
+        self._compare_attempts(rows)
+        if self.status == 'SUMMARY' and letters:
+            lettered = {s['id']: s['letter'] for s in self.summary()['suspects']}
             for row in rows:
-                row['suspect'] = letters.get(row['id'])
+                row['suspect'] = lettered.get(row['id'])
         return rows
+
+    def _compare_attempts(self, rows):
+        """Flag each finished row against the same check in earlier attempts: verdict, reading, and 'same as last time'."""
+        for row in rows:
+            if row['ok'] is None:
+                continue
+            earlier = [r for a in self.attempts for r in a['results'] if r['id'] == row['id'] and r['ok'] is not None]
+            if not earlier:
+                continue
+            cont = self._kind(row['id']) == 'continuity'
+            step = DISPLAY_STEP.get(self._position(row['id']), 0.0)
+            vd = any(r['ok'] != row['ok'] for r in earlier)
+            rd = vd or any(not cont and readings_differ(r, row, step) for r in earlier)
+            row['verdict_differs'] = vd; row['differs'] = rd
+            last = earlier[-1]
+            row['same_as_last'] = last['ok'] == row['ok'] and (cont or not readings_differ(last, row, step))
 
     def overview(self):
         """Every check's two points for the whole-board view. Points of the same colour that sit on the same spot
@@ -1008,6 +1077,6 @@ class GuideSession:
                                   'decision': cap['decision'], 'source': cap['source'], 'none_on_board': self.no_capacitor,
                                   'verdict': self.verdicts.get(DISCHARGE_ID)},
                     'discharge_wait': self.discharge_wait, 'current': self.current_step(), 'history': history,
-                    'results': self.results(), 'overview': self.overview(), 'last': self.last, 'question': self._question(),
+                    'attempt': self.attempt_no, 'attempts': self.attempts_view(), 'results': self.results(), 'overview': self.overview(), 'last': self.last, 'question': self._question(),
                     'summary': self.summary() if self.status == 'SUMMARY' else None,
                     'manual_templates': {k: {'title': v['title'], 'dial': v['dial']} for k, v in MANUAL_TEMPLATES.items()}}

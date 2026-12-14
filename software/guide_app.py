@@ -110,6 +110,7 @@ def make_server(guide, port=8766):
         elif a == 'reading': guide.submit(cmd['step_id'], cmd.get('text'), cmd.get('unit'), cmd.get('overload') is True)
         elif a == 'answer': guide.answer(cmd['step_id'], cmd['question'], cmd['choice'])
         elif a == 'cancel_question': guide.cancel_question()
+        elif a == 'restart': guide.restart()
         elif a == 'retype': guide.retype(cmd['step_id'])
         elif a == 'skip': guide.skip(cmd['step_id'])
         else: raise ValueError('Unknown action')

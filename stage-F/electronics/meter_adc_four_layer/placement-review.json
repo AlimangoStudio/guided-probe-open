@@ -1,0 +1,141 @@
+{
+  "status": "ROUTED_DEVELOPMENT_NATIVE_ERC_DRC_CLEAN",
+  "datasheet": "https://www.ti.com/lit/ds/symlink/ads1262.pdf",
+  "sections": [
+    "11.1",
+    "12.1"
+  ],
+  "source_baseline_sha256": "b9f928dd3269e2bcee7075b37d5b61ee17ba02a8dc8a9e34ea0c2bd192f52399",
+  "input_sha256": "949e3c8b7a95ff62cb1af8152db3e21bcf1874ffe4b36ccb22cf32cde66885d4",
+  "copper_layers": 4,
+  "dedicated_ground_layer": "In1.Cu",
+  "ground_net": "/METER_0",
+  "schematic_changed": false,
+  "moved_capacitors": {
+    "C4": [
+      58.6,
+      37.35,
+      270
+    ],
+    "C5": [
+      54,
+      37.025,
+      180
+    ],
+    "C6": [
+      70,
+      39.625,
+      0
+    ],
+    "C3": [
+      70,
+      42,
+      0
+    ]
+  },
+  "bypass_distances": [
+    {
+      "adc_pin": "6",
+      "capacitor": "C4",
+      "terminal_distance_mm": 2.3834061760430147,
+      "draft_target_mm": 2.5,
+      "draft_target_met": true
+    },
+    {
+      "adc_pin": "19",
+      "capacitor": "C6",
+      "terminal_distance_mm": 1.9500000000000028,
+      "draft_target_mm": 2.5,
+      "draft_target_met": true
+    },
+    {
+      "adc_pin": "17",
+      "capacitor": "C3",
+      "terminal_distance_mm": 2.226684755415552,
+      "draft_target_mm": 2.5,
+      "draft_target_met": true
+    }
+  ],
+  "ground_connections_complete": true,
+  "precision_analog_review_complete": false,
+  "fabrication_released": false,
+  "energized_operation_authorized": false,
+  "local_bypass_routes": [
+    {
+      "adc_pin": "6",
+      "capacitor": "C4",
+      "terminal": "1",
+      "path_mm": [
+        [
+          60.9,
+          37.025
+        ],
+        [
+          59.7,
+          37.025
+        ],
+        [
+          58.6,
+          36.4
+        ]
+      ]
+    },
+    {
+      "adc_pin": "7",
+      "capacitor": "C4",
+      "terminal": "2",
+      "path_mm": [
+        [
+          60.9,
+          37.675
+        ],
+        [
+          59.7,
+          37.675
+        ],
+        [
+          58.6,
+          38.3
+        ]
+      ]
+    },
+    {
+      "adc_pin": "19",
+      "capacitor": "C6",
+      "terminal": "1",
+      "path_mm": [
+        [
+          67.1,
+          39.625
+        ],
+        [
+          68.6,
+          39.625
+        ],
+        [
+          69.05,
+          39.625
+        ]
+      ]
+    },
+    {
+      "adc_pin": "17",
+      "capacitor": "C3",
+      "terminal": "1",
+      "path_mm": [
+        [
+          67.1,
+          40.925
+        ],
+        [
+          68.6,
+          40.925
+        ],
+        [
+          69.05,
+          42.0
+        ]
+      ]
+    }
+  ]
+}

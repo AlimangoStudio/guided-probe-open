@@ -1,0 +1,330 @@
+[
+  {
+    "ref": "J1",
+    "value": "QUALIFIED_KELVIN_INPUTS_ONLY",
+    "pins": {
+      "1": "SENSE_A_P",
+      "2": "SENSE_A_N",
+      "3": "SENSE_B_P",
+      "4": "SENSE_B_N",
+      "5": "LOAD_V_SENSE",
+      "6": "POWER_0"
+    }
+  },
+  {
+    "ref": "J2",
+    "value": "MONITORED_ISOLATED_ANALOG_RAILS",
+    "pins": {
+      "1": "POWER_P15",
+      "2": "POWER_N15",
+      "3": "POWER_0",
+      "4": "POWER_REF2V5",
+      "5": "OC_FAULT_N"
+    }
+  },
+  {
+    "ref": "U3",
+    "value": "OPA197IDBVR",
+    "pins": {
+      "1": "I_TOTAL",
+      "2": "POWER_N15",
+      "3": "I_AVG",
+      "4": "I_FB",
+      "5": "POWER_P15"
+    }
+  },
+  {
+    "ref": "U4",
+    "value": "OPA197IDBVR",
+    "pins": {
+      "1": "V_QUARTER",
+      "2": "POWER_N15",
+      "3": "V_DIV",
+      "4": "V_QUARTER",
+      "5": "POWER_P15"
+    }
+  },
+  {
+    "ref": "U5",
+    "value": "AD633ARZ",
+    "pins": {
+      "1": "I_TOTAL",
+      "2": "POWER_0",
+      "3": "POWER_N15",
+      "4": "POWER_0",
+      "5": "POWER_PRODUCT",
+      "6": "POWER_P15",
+      "7": "V_QUARTER",
+      "8": "POWER_0"
+    }
+  },
+  {
+    "ref": "U6",
+    "value": "OPA197IDBVR",
+    "pins": {
+      "1": "P_TRIP",
+      "2": "POWER_N15",
+      "3": "POWER_REF2V5",
+      "4": "P_FB",
+      "5": "POWER_P15"
+    }
+  },
+  {
+    "ref": "U7",
+    "value": "TLV1702AIDGKR comparator",
+    "pins": {
+      "1": "OC_FAULT_N",
+      "2": "POWER_PRODUCT",
+      "3": "P_TRIP",
+      "4": "POWER_0",
+      "5": "POWER_REF2V5",
+      "6": "I_COMPARE",
+      "7": "OC_FAULT_N",
+      "8": "POWER_P15"
+    }
+  },
+  {
+    "ref": "U1",
+    "value": "INA826AID",
+    "pins": {
+      "1": "SENSE_A_N",
+      "2": "RG_A_1",
+      "3": "RG_A_2",
+      "4": "SENSE_A_P",
+      "5": "POWER_N15",
+      "6": "POWER_0",
+      "7": "I_A",
+      "8": "POWER_P15"
+    }
+  },
+  {
+    "ref": "U2",
+    "value": "INA826AID",
+    "pins": {
+      "1": "SENSE_B_N",
+      "2": "RG_B_1",
+      "3": "RG_B_2",
+      "4": "SENSE_B_P",
+      "5": "POWER_N15",
+      "6": "POWER_0",
+      "7": "I_B",
+      "8": "POWER_P15"
+    }
+  },
+  {
+    "ref": "R1",
+    "value": "2k94 0.1%",
+    "pins": {
+      "1": "RG_A_1",
+      "2": "RG_A_2"
+    }
+  },
+  {
+    "ref": "R2",
+    "value": "2k94 0.1%",
+    "pins": {
+      "1": "RG_B_1",
+      "2": "RG_B_2"
+    }
+  },
+  {
+    "ref": "R3",
+    "value": "40k2 0.1%",
+    "pins": {
+      "1": "I_A",
+      "2": "I_AVG"
+    }
+  },
+  {
+    "ref": "R4",
+    "value": "40k2 0.1%",
+    "pins": {
+      "1": "I_B",
+      "2": "I_AVG"
+    }
+  },
+  {
+    "ref": "R5",
+    "value": "10k 0.1%",
+    "pins": {
+      "1": "I_TOTAL",
+      "2": "I_FB"
+    }
+  },
+  {
+    "ref": "R6",
+    "value": "10k 0.1%",
+    "pins": {
+      "1": "I_FB",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "R7",
+    "value": "100k 0.1%",
+    "pins": {
+      "1": "LOAD_V_SENSE",
+      "2": "V_DROP1"
+    }
+  },
+  {
+    "ref": "R8",
+    "value": "100k 0.1%",
+    "pins": {
+      "1": "V_DROP1",
+      "2": "V_DROP2"
+    }
+  },
+  {
+    "ref": "R9",
+    "value": "100k 0.1%",
+    "pins": {
+      "1": "V_DROP2",
+      "2": "V_DIV"
+    }
+  },
+  {
+    "ref": "R10",
+    "value": "100k 0.1%",
+    "pins": {
+      "1": "V_DIV",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "R11",
+    "value": "5k6 0.1%",
+    "pins": {
+      "1": "P_TRIP",
+      "2": "P_FB"
+    }
+  },
+  {
+    "ref": "R12",
+    "value": "10k 0.1%",
+    "pins": {
+      "1": "P_FB",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "R13",
+    "value": "22k 0.1%",
+    "pins": {
+      "1": "I_TOTAL",
+      "2": "I_COMPARE"
+    }
+  },
+  {
+    "ref": "R14",
+    "value": "10k 0.1%",
+    "pins": {
+      "1": "I_COMPARE",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "C1",
+    "value": "100n 50V",
+    "pins": {
+      "1": "POWER_P15",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "C2",
+    "value": "100n 50V",
+    "pins": {
+      "1": "POWER_0",
+      "2": "POWER_N15"
+    }
+  },
+  {
+    "ref": "C3",
+    "value": "100n 50V",
+    "pins": {
+      "1": "POWER_P15",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "C4",
+    "value": "100n 50V",
+    "pins": {
+      "1": "POWER_0",
+      "2": "POWER_N15"
+    }
+  },
+  {
+    "ref": "C5",
+    "value": "100n 50V",
+    "pins": {
+      "1": "POWER_P15",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "C6",
+    "value": "100n 50V",
+    "pins": {
+      "1": "POWER_0",
+      "2": "POWER_N15"
+    }
+  },
+  {
+    "ref": "C7",
+    "value": "100n 50V",
+    "pins": {
+      "1": "POWER_P15",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "C8",
+    "value": "100n 50V",
+    "pins": {
+      "1": "POWER_0",
+      "2": "POWER_N15"
+    }
+  },
+  {
+    "ref": "C9",
+    "value": "100n 50V",
+    "pins": {
+      "1": "POWER_P15",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "C10",
+    "value": "100n 50V",
+    "pins": {
+      "1": "POWER_0",
+      "2": "POWER_N15"
+    }
+  },
+  {
+    "ref": "C11",
+    "value": "100n 50V",
+    "pins": {
+      "1": "POWER_P15",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "C12",
+    "value": "100n 50V",
+    "pins": {
+      "1": "POWER_0",
+      "2": "POWER_N15"
+    }
+  },
+  {
+    "ref": "C13",
+    "value": "100n 50V",
+    "pins": {
+      "1": "POWER_P15",
+      "2": "POWER_0"
+    }
+  }
+]

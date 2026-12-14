@@ -1,0 +1,15 @@
+{
+  "status": "VERIFIED_SOURCE_AND_SIMULATED_UI_ONLY",
+  "reviewed_head_sha": "3d96cb24dd911fc2179c79480d84cc8d631244ec",
+  "tested_runtime_sha": "d1cc21f003a254f10e0b521565c50153131b7dfb",
+  "verified_at_utc": "2026-12-08T07:43:34.896304+00:00",
+  "software_tests": 106,
+  "unchanged_engineering_tests_retained": 32,
+  "javascript_checks": "PASS",
+  "ui_verification": "pr1-ui-review.json; identical HTML bytes",
+  "cooling_model": "Non-energizing reference; not wired to drivers, telemetry or hardware protection",
+  "blocking_findings": [],
+  "hardware_qualified": false,
+  "fabrication_released": false,
+  "energized_operation_authorized": false
+}

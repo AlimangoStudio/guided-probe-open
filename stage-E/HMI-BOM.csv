@@ -1,0 +1,12 @@
+Part,Quantity,Role,online marketplace_search_term,Rough_PHP_line_low,Rough_PHP_line_high,Alternative,Status
+MCP23017-E/SP,1,Socketed control-side encoder I/O,MCP23017 DIP28 Philippines,180,450,MCP23017 module with verified pinout and harness adaptation,UNVERIFIED stock authenticity price and physical fit
+300mil DIP28 socket,1,Replaceable I/O expander,DIP 28 pin narrow IC socket,15,50,Qualified turned pin socket,UNVERIFIED fit and contact quality
+Pushbutton incremental encoder,2,Field selection and adjustment,EC11 rotary encoder push button,80,300,Qualified Bourns PEC11R variant with mounting redesign,UNVERIFIED exact MPN detents bounce voltage and dimensions
+SSD1306 128x64 I2C module,1,OLED accepted-state display,SSD1306 OLED 12864 3.3V I2C,120,400,Verified SSD1306 module with adapted labelled harness,UNVERIFIED controller identity pin order 3.3V operation and dimensions
+2.2k pullup resistors,2,I2C pullups subject to total parallel network,2.2k resistor 0805,2,15,Qualified through-hole resistors with board redesign,UNVERIFIED supplier; calculate total module pullups before stuffing
+10k resistors,7,Reset and encoder input pullups,10k resistor 0805,5,30,Qualified through-hole equivalents with board redesign,UNVERIFIED supplier and footprint
+10nF capacitors,6,Input edge filtering,10nF 0805 capacitor,5,30,Qualified 10nF leaded capacitors with board redesign,UNVERIFIED supplier tolerance and measured encoder behavior
+100nF capacitors,2,Reset and supply decoupling,100nF 0805 ceramic capacitor,2,20,Qualified X7R leaded parts with board redesign,UNVERIFIED supplier and voltage coefficient
+4.7uF capacitor,1,Local supply bulk decoupling,4.7uF 10V 0805 ceramic capacitor,2,20,Qualified equivalent with footprint review,UNVERIFIED capacitance under bias
+Keyed headers and harnesses,4,Control OLED and two encoder links,2.54mm keyed connector 4pin 5pin,40,150,Verified locking harness system,UNVERIFIED actual connector pin mapping and dimensions
+Custom HMI carrier PCB,1,23-component control-side development board,PCB fabrication service custom PCB,,,Qualified MCP23017 breakout and point-to-point prototype,UNVERIFIED quote; routing incomplete; not authorized for fabrication

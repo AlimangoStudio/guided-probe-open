@@ -1,0 +1,23 @@
+
+Used library         Version Path
+Wire                 2.0.0   <build-cache>\data\packages\esp32\hardware\esp32\2.0.17\libraries\Wire
+Adafruit SSD1306     2.5.18  <build-cache>\user\libraries\Adafruit_SSD1306
+Adafruit GFX Library 2.0.0   <build-cache>\user\libraries\Adafruit_GFX_Library
+Adafruit BusIO       1.17.4  <build-cache>\user\libraries\Adafruit_BusIO
+SPI                  2.0.0   <build-cache>\data\packages\esp32\hardware\esp32\2.0.17\libraries\SPI
+ArduinoJson          7.4.2   <build-cache>\user\libraries\ArduinoJson
+
+Used platform Version Path
+esp32:esp32   2.0.17  <build-cache>\data\packages\esp32\hardware\esp32\2.0.17
+In file included from <repo>/firmware\hmi_console\hmi_console.ino:4:
+<build-cache>\data\packages\esp32\hardware\esp32\2.0.17\cores\esp32/Arduino.h:51:17: error: expected unqualified-id before numeric constant
+ #define DISPLAY 0x1
+                 ^~~
+<repo>/firmware\hmi_console\hmi_console.ino:11:25: note: in expansion of macro 'DISPLAY'
+ const uint8_t MCP=0x20, DISPLAY=0x3c;
+                         ^~~~~~~
+<repo>/firmware\hmi_console\hmi_console.ino:19:37: error: could not convert '{0, 1, 2}' from '<brace-enclosed initializer list>' to 'Encoder'
+ Encoder encoders[2]={{0,1,2},{3,4,5}};
+                                     ^
+<repo>/firmware\hmi_console\hmi_console.ino:19:37: error: could not convert '{3, 4, 5}' from '<brace-enclosed initializer list>' to 'Encoder'
+Error during build: exit status 1

@@ -1,0 +1,377 @@
+[
+  {
+    "ref": "J1",
+    "value": "691137710002 guarded load input",
+    "pins": {
+      "1": "LOAD_DRAIN",
+      "2": "POWER_0"
+    },
+    "mpn": "Wurth 691137710002; 5.00 mm pitch; 1.30 mm finished holes"
+  },
+  {
+    "ref": "J2",
+    "value": "ISOLATED_POWER_CONTROL",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "POWER_0",
+      "3": "POWER_3V3",
+      "4": "LOAD_ALLOW",
+      "5": "SET_DAC",
+      "6": "POWER_REF2V5"
+    },
+    "mpn": "Keyed connector final selection pending"
+  },
+  {
+    "ref": "U3",
+    "value": "TLV1702AIDGKR comparator",
+    "pins": {
+      "1": "OC_FAULT_N",
+      "2": "SENSE_A_P",
+      "3": "OC_THRESHOLD",
+      "4": "POWER_0",
+      "5": "OC_THRESHOLD",
+      "6": "SENSE_B_P",
+      "7": "OC_FAULT_N",
+      "8": "POWER_3V3"
+    },
+    "mpn": "TLV1702AIDGKR; DGK VSSOP-8 pinout checked; exact land pattern review pending"
+  },
+  {
+    "ref": "Q3",
+    "value": "MMBT3904 release",
+    "pins": {
+      "1": "RELEASE_BASE",
+      "2": "POWER_0",
+      "3": "KILL_GATE"
+    },
+    "mpn": "MMBT3904LT1G candidate"
+  },
+  {
+    "ref": "Q4",
+    "value": "2N7002 SET clamp",
+    "pins": {
+      "1": "KILL_GATE",
+      "2": "POWER_0",
+      "3": "SET_ACTIVE"
+    },
+    "mpn": "2N7002 candidate"
+  },
+  {
+    "ref": "R1",
+    "value": "1k command",
+    "pins": {
+      "1": "SET_DAC",
+      "2": "SET_ACTIVE"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "R2",
+    "value": "100k SET default",
+    "pins": {
+      "1": "SET_ACTIVE",
+      "2": "POWER_0"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "R3",
+    "value": "10k allow",
+    "pins": {
+      "1": "LOAD_ALLOW",
+      "2": "RELEASE_BASE"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "R4",
+    "value": "100k release default",
+    "pins": {
+      "1": "RELEASE_BASE",
+      "2": "POWER_0"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "R5",
+    "value": "10k kill pullup",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "KILL_GATE"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "R6",
+    "value": "95k3 0.1%",
+    "pins": {
+      "1": "POWER_REF2V5",
+      "2": "OC_THRESHOLD"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "R7",
+    "value": "10k 0.1%",
+    "pins": {
+      "1": "OC_THRESHOLD",
+      "2": "POWER_0"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "Q1",
+    "value": "IXTH30N60L2",
+    "pins": {
+      "1": "GATE_A",
+      "2": "LOAD_DRAIN",
+      "3": "SHUNT_A"
+    },
+    "mpn": "IXTH30N60L2 linear MOSFET; SOA validation pending"
+  },
+  {
+    "ref": "U1",
+    "value": "OPA197IDBVR",
+    "pins": {
+      "1": "AMP_A",
+      "2": "POWER_0",
+      "3": "SET_ACTIVE",
+      "4": "INV_A",
+      "5": "POWER_P12"
+    },
+    "mpn": "OPA197IDBVR"
+  },
+  {
+    "ref": "R11",
+    "value": "13FPR100E 0R1 3W Kelvin",
+    "pins": {
+      "1": "SHUNT_A",
+      "2": "POWER_0",
+      "3": "SENSE_A_P",
+      "4": "SENSE_A_N"
+    },
+    "mpn": "Ohmite 13FPR100E; custom lead-form fit unqualified"
+  },
+  {
+    "ref": "R21",
+    "value": "100R gate",
+    "pins": {
+      "1": "AMP_A",
+      "2": "GATE_A"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "R31",
+    "value": "100k gate source",
+    "pins": {
+      "1": "GATE_A",
+      "2": "SHUNT_A"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "R41",
+    "value": "1k feedback",
+    "pins": {
+      "1": "SENSE_A_P",
+      "2": "INV_A"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "C1",
+    "value": "1n compensation TBD",
+    "pins": {
+      "1": "AMP_A",
+      "2": "INV_A"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "C3",
+    "value": "100n 25V",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "POWER_0"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "Q5",
+    "value": "2N7002 gate clamp",
+    "pins": {
+      "1": "KILL_GATE",
+      "2": "SHUNT_A",
+      "3": "GATE_A"
+    },
+    "mpn": "2N7002 candidate"
+  },
+  {
+    "ref": "D1",
+    "value": "1N4148WS disable bias",
+    "pins": {
+      "1": "BIAS_A",
+      "2": "KILL_GATE"
+    },
+    "mpn": "1N4148WS candidate; pin1=K pin2=A"
+  },
+  {
+    "ref": "R51",
+    "value": "100k disable bias",
+    "pins": {
+      "1": "BIAS_A",
+      "2": "INV_A"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "Q2",
+    "value": "IXTH30N60L2",
+    "pins": {
+      "1": "GATE_B",
+      "2": "LOAD_DRAIN",
+      "3": "SHUNT_B"
+    },
+    "mpn": "IXTH30N60L2 linear MOSFET; SOA validation pending"
+  },
+  {
+    "ref": "U2",
+    "value": "OPA197IDBVR",
+    "pins": {
+      "1": "AMP_B",
+      "2": "POWER_0",
+      "3": "SET_ACTIVE",
+      "4": "INV_B",
+      "5": "POWER_P12"
+    },
+    "mpn": "OPA197IDBVR"
+  },
+  {
+    "ref": "R12",
+    "value": "13FPR100E 0R1 3W Kelvin",
+    "pins": {
+      "1": "SHUNT_B",
+      "2": "POWER_0",
+      "3": "SENSE_B_P",
+      "4": "SENSE_B_N"
+    },
+    "mpn": "Ohmite 13FPR100E; custom lead-form fit unqualified"
+  },
+  {
+    "ref": "R22",
+    "value": "100R gate",
+    "pins": {
+      "1": "AMP_B",
+      "2": "GATE_B"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "R32",
+    "value": "100k gate source",
+    "pins": {
+      "1": "GATE_B",
+      "2": "SHUNT_B"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "R42",
+    "value": "1k feedback",
+    "pins": {
+      "1": "SENSE_B_P",
+      "2": "INV_B"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "C2",
+    "value": "1n compensation TBD",
+    "pins": {
+      "1": "AMP_B",
+      "2": "INV_B"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "C4",
+    "value": "100n 25V",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "POWER_0"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "Q6",
+    "value": "2N7002 gate clamp",
+    "pins": {
+      "1": "KILL_GATE",
+      "2": "SHUNT_B",
+      "3": "GATE_B"
+    },
+    "mpn": "2N7002 candidate"
+  },
+  {
+    "ref": "D2",
+    "value": "1N4148WS disable bias",
+    "pins": {
+      "1": "BIAS_B",
+      "2": "KILL_GATE"
+    },
+    "mpn": "1N4148WS candidate; pin1=K pin2=A"
+  },
+  {
+    "ref": "R52",
+    "value": "100k disable bias",
+    "pins": {
+      "1": "BIAS_B",
+      "2": "INV_B"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "C5",
+    "value": "100n 16V",
+    "pins": {
+      "1": "POWER_3V3",
+      "2": "POWER_0"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "C6",
+    "value": "10u 25V",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "POWER_0"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "J3",
+    "value": "HARDWARE_LATCH_REQUIRED",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "POWER_0",
+      "3": "OC_FAULT_N",
+      "4": "LOAD_ALLOW",
+      "5": "RELEASE_BASE"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "J4",
+    "value": "INDEPENDENT_MONITOR_KELVIN_HARNESS",
+    "pins": {
+      "1": "SENSE_A_P",
+      "2": "SENSE_A_N",
+      "3": "SENSE_B_P",
+      "4": "SENSE_B_N",
+      "5": "LOAD_DRAIN",
+      "6": "POWER_0"
+    },
+    "mpn": ""
+  }
+]

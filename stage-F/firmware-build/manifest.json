@@ -1,0 +1,61 @@
+{
+  "status": "COMPILED",
+  "builds": [
+    {
+      "encoder_count": 2,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "local_build_path": "<build-cache>\\hmi-build-f-2\\hmi_console.ino.bin",
+          "sha256": "7e683c6568450a75cebaa92555015de5e2c065ac3853651d52b3cc8d9fbaf244",
+          "included_in_archive": false
+        },
+        {
+          "local_build_path": "<build-cache>\\hmi-build-f-2\\hmi_console.ino.bootloader.bin",
+          "sha256": "3d97b71a61331ebaddef2a74e090c35299650f395f1387f85130010e84e46563",
+          "included_in_archive": false
+        },
+        {
+          "local_build_path": "<build-cache>\\hmi-build-f-2\\hmi_console.ino.elf",
+          "sha256": "7cba400b677f79534aedbca34686e56a678024a0dcc2d2f3ff96cce57f46babb",
+          "included_in_archive": false
+        },
+        {
+          "local_build_path": "<build-cache>\\hmi-build-f-2\\hmi_console.ino.partitions.bin",
+          "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+          "included_in_archive": false
+        }
+      ]
+    },
+    {
+      "encoder_count": 4,
+      "exit_code": 0,
+      "artifacts": [
+        {
+          "local_build_path": "<build-cache>\\hmi-build-f-4\\hmi_console.ino.bin",
+          "sha256": "d53ae6940433ac3784141d6ce8162f40c555f96c483aa42330bb9c2a3560b3e5",
+          "included_in_archive": false
+        },
+        {
+          "local_build_path": "<build-cache>\\hmi-build-f-4\\hmi_console.ino.bootloader.bin",
+          "sha256": "3d97b71a61331ebaddef2a74e090c35299650f395f1387f85130010e84e46563",
+          "included_in_archive": false
+        },
+        {
+          "local_build_path": "<build-cache>\\hmi-build-f-4\\hmi_console.ino.elf",
+          "sha256": "0a51fae542aad3bcf80eb0a3638c10184348908ca184ef16b6c53ca24ce91921",
+          "included_in_archive": false
+        },
+        {
+          "local_build_path": "<build-cache>\\hmi-build-f-4\\hmi_console.ino.partitions.bin",
+          "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+          "included_in_archive": false
+        }
+      ]
+    }
+  ],
+  "source_sha256": "274fcfd7794813fa307fdb6762b7f0f74b02b0604b9377024e53fb1810c423dd",
+  "firmware_flashing_authorized": false,
+  "physical_communication_tested": false,
+  "energy_functions_implemented": false
+}

@@ -1,0 +1,71 @@
+(footprint "Q6_SOT23"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "Q6"
+		(at 0 -2.5 0)
+		(layer "F.SilkS")
+		(uuid "75e0e31d-8d44-42be-9647-499e957c7f65")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "2N7002 gate clamp"
+		(at 0 2.5 0)
+		(layer "F.Fab")
+		(uuid "ac4afa21-5505-4d6d-8f79-e9d5522de228")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7547fb77-c25f-4d6e-a776-b799c0718ac6")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a4c8c378-36b8-44da-853e-bf051c25cf09")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "1" smd rect
+		(at -1.15 -0.95)
+		(size 1 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "daf6727e-5db5-44b4-95fa-3f3139731846")
+	)
+	(pad "2" smd rect
+		(at -1.15 0.95)
+		(size 1 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b02d2706-4aee-43d5-b24c-abd4b35ee1dc")
+	)
+	(pad "3" smd rect
+		(at 1.15 0)
+		(size 1 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "65f1f8ec-1c87-4a8a-95f2-88e54c0e48e6")
+	)
+	(embedded_fonts no)
+)

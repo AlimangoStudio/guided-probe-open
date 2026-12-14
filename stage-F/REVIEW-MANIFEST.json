@@ -1,0 +1,2262 @@
+{
+  "purpose": "DEVELOPMENT_REVIEW_ONLY",
+  "stage_complete": false,
+  "files": [
+    {
+      "path": "stage-F/audit_load_limits.py",
+      "sha256": "d98f122b0ef509cca089bd97aa187ca4d79a23e87a94828d244ae956a79ab748"
+    },
+    {
+      "path": "stage-F/audit_load_monitor.py",
+      "sha256": "dff1d5ec0ae956559357bf502485605d303159a95a3f6cea35aac704801e2fff"
+    },
+    {
+      "path": "stage-F/audit_publication.py",
+      "sha256": "5a2c8b5ee815c0ab2bbaf3496daf2d96e54b6011eb3cf8dfb259e56a2ac35fe6"
+    },
+    {
+      "path": "stage-F/bootstrap_arduino.py",
+      "sha256": "14bac3d4dd3863cc3d3ca091ad2fefb9868c8190463b9e8e80f1f636af00729a"
+    },
+    {
+      "path": "stage-F/check_controller.py",
+      "sha256": "9c6df9251e8731b95034043b87c9a48ca98b5e21099818fe7d308243e4d3cfa6"
+    },
+    {
+      "path": "stage-F/check_hmi.py",
+      "sha256": "9418c7b9cb0d7a62d102731faf83982db6b6cae492c0861d9ca6d0088a066f74"
+    },
+    {
+      "path": "stage-F/cleanup_adc_vias.py",
+      "sha256": "d15aa299f27251f66cd0fba1bad566274b8e575760b4983076aefa36db101280"
+    },
+    {
+      "path": "stage-F/compile_hmi.py",
+      "sha256": "2587701b4cec97da522a8a97eb373d8b752566d6f884d4bebc20977814cd1d3d"
+    },
+    {
+      "path": "stage-F/CONTROLLED-POWER-SOURCE.md",
+      "sha256": "7b3bbe6185be6879f6a22c268b1fba432897d2f6d40de27c1b554caf184b0dc2"
+    },
+    {
+      "path": "stage-F/electronics/controller/controller.kicad_pcb",
+      "sha256": "0e36216154c2baa21b4cf8a5a86d4be745ad2d559492b4e8f03855ec9a2fac12"
+    },
+    {
+      "path": "stage-F/electronics/controller/controller.kicad_pro",
+      "sha256": "3890c80f6d461c30ffc0c246028967b86074012c493301184c54d5362b232c6e"
+    },
+    {
+      "path": "stage-F/electronics/controller/controller.kicad_sch",
+      "sha256": "01ee5a4179ff8c2370bb4b8e48bbebc303d5e9b88898cfcf52feef7743d4807c"
+    },
+    {
+      "path": "stage-F/electronics/controller/controller_layout_REVIEW.svg",
+      "sha256": "d8fc04cb966efb73c9764404978e34b9df947c232ef6a862f3d69eaa7e1fce5d"
+    },
+    {
+      "path": "stage-F/electronics/controller/controller_native.net.xml",
+      "sha256": "2138c6800d3a502c7a3490324634a0099390d8454fd51bef432e4d7c33a17047"
+    },
+    {
+      "path": "stage-F/electronics/controller/drc.json",
+      "sha256": "9f319c745218a6b0c4a07e96acaed412792d58bfd18ebd8e4ea7e5edf787c50c"
+    },
+    {
+      "path": "stage-F/electronics/controller/erc.json",
+      "sha256": "91df440041a079f2fdf9e023d8b0b0545c8fbf20ce1e7b14871ceae003579b54"
+    },
+    {
+      "path": "stage-F/electronics/controller/fp-lib-table",
+      "sha256": "62f5bf5fda1a626194c304fe573652430c76c075d10a660a88d0a993f00bb989"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.kicad_sym",
+      "sha256": "dde5622b42e0e2ad6afb273bd200898dca8a37ccbed305ea83e168df49c70e35"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/C1_C0805.kicad_mod",
+      "sha256": "fd2aae107072b1a0a2908f529963874a2dd41ceafb3c2870b6d8f6a6ab5304a9"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/C2_C0805.kicad_mod",
+      "sha256": "aaa3e23b6f0b280ef9874906f30ff6b639c093bb379632ce92d987a4f7fc91e7"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/D1_SOD323.kicad_mod",
+      "sha256": "44f64cf33eca73d0810142478a4fa492b74276f490ba733e61dfe7a7a324f2a3"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/J1_HDR19.kicad_mod",
+      "sha256": "062ff8ba272cc8da75ec15c51d1c7face39351c334e31440feadc8d489e090f9"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/J2_HDR19.kicad_mod",
+      "sha256": "9cfcdfc421869ed67e306254134a38241519caaffcb728681ae2ffed63521844"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/J3_HDR12.kicad_mod",
+      "sha256": "a881f3a509b02ec3c4aede37ff37c99f4f5f62cad531d97d06ffdaca2e2982b8"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/J4_HDR4.kicad_mod",
+      "sha256": "43a8e77028f56c9e92973bf12bc3c59ce59a5a035e46109966058119532ddaf1"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/J5_HDR8.kicad_mod",
+      "sha256": "9e9aa5c9f9aed6d710ab8f45b08f150b09a44180b67581497728ee856f1ea545"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/J6_HDR2.kicad_mod",
+      "sha256": "7a4a7dac993ad33f20b68896e189c72be9e4ad92ceeb97dd1a8be15d6de9c0ec"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/J7_HDR2.kicad_mod",
+      "sha256": "6052934e0b8c285ba1ed0c40453e8b5950cc4a5b1eb222d7c119dfcc37935009"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/M3_NPTH.kicad_mod",
+      "sha256": "b26d136b4ebccd504c7ea80f8ff43a77b272e92b4aa5019a12f204cd688e5a5a"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/Q1_SOT23.kicad_mod",
+      "sha256": "3c0fba4de38153c7949471022d75cf34670b466675f04973dd058835359c3ad3"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/R1_R0805.kicad_mod",
+      "sha256": "cf6b265d6f55f17dce071393efe87f32c17789f4ecff494b9af0b7310d656e64"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/R2_R0805.kicad_mod",
+      "sha256": "9bd4e057abfc3ec4cf284cec2c78cfc1bcee97b4e2b3e60c3ebfdd772c177bb7"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/R3_R0805.kicad_mod",
+      "sha256": "311a76816d0aad0a0a635d9ceb519372d731e1f182501f3211ca26dbdc547c7c"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/R4_R0805.kicad_mod",
+      "sha256": "74a9b9a7b05b7f17eb037f7f22fc0f93ea2e571299400d93b7fb728e40bff74a"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/R5_R0805.kicad_mod",
+      "sha256": "9cee2192e9fd886341f4127129b5c407400121380e6cf8a6e98b0cf7e0043b54"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/R6_R0805.kicad_mod",
+      "sha256": "ce50d919d23abee34fde49e3a663e566d6cd4914d904056bab9cd13ab5fa42be"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/R7_R0805.kicad_mod",
+      "sha256": "edc5b314c726be45a85be13e60ea91a2390552b9707033cd72356395bea79e21"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/R8_R0805.kicad_mod",
+      "sha256": "945c86b143d17b428bf813d390977e0198d30b4a474c0baf5dd7b1616bcb8ae8"
+    },
+    {
+      "path": "stage-F/electronics/controller/GP.pretty/R9_R0805.kicad_mod",
+      "sha256": "a739094fd95df68acc7e47c70377d8bfc7b7852a88b42cad3e65b01650ca889e"
+    },
+    {
+      "path": "stage-F/electronics/controller/incremental-return-routing.json",
+      "sha256": "8d1b230cd5727a6072c78643ea6d05a47bd4c4b86bb1136ee5c6c8f01b62e0e7"
+    },
+    {
+      "path": "stage-F/electronics/controller/reroute-attempt.json",
+      "sha256": "8d0fb2691ff49689bafdf7fcf359264118be390d195816a649a0c428ef6f40de"
+    },
+    {
+      "path": "stage-F/electronics/controller/return-plane-repair.json",
+      "sha256": "dab0e4389d16180e36e2fab1dc2790669d2592fcaeca0f97e080338f27752499"
+    },
+    {
+      "path": "stage-F/electronics/controller/sym-lib-table",
+      "sha256": "96988a71d0fb665cc52ae715c7b4b5bd340731fe7fd40e8368f1e25e3c4cbbc9"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/connectivity.json",
+      "sha256": "c628be686cc67cb45201078dd87326e1c1653b6c2b544b88f5288bf2d0e8882a"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/fault_latch.kicad_pcb",
+      "sha256": "890b7b148d2c4884760df78bc5097165d310ffd0edd1373039fdae7ce0012ac8"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/fault_latch.kicad_pro",
+      "sha256": "d602c841eeb5c1c20a198d0aa84999cd070cbcd3bc142f7f1763c41a49ddb279"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/fault_latch.kicad_sch",
+      "sha256": "d7e637e0508088a431063c300e68e4e7a3ef39086e1f1a529a6f0b4cfab17c59"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/fault_latch_layout_REVIEW.svg",
+      "sha256": "75047d2eff233b1c4a703542cf176c47da4b2b4be6591a29b1ea4c74a2e4aadd"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/fp-lib-table",
+      "sha256": "b6bab8a3a4e0ec6f9a97ba9b7a34002c54db1207c4c5217b93b05e706202eb56"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.kicad_sym",
+      "sha256": "94fd4bbe03dd5afc5d6f46e46559f5739d11065fbc1dc281cbdde114bc04f950"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/C1_C0805.kicad_mod",
+      "sha256": "ac383540b87ed41c15763f70ee6c9840852a98d3b6e84c2196946ee12aae811c"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/C2_C0805.kicad_mod",
+      "sha256": "333719c07b4b866ee3a5caf4248b1c3258e10d00f9f9309bb681b7aa0601c410"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/C3_C0805.kicad_mod",
+      "sha256": "6b2b95564a85713fa094745649ad874f349ec9fd06e22f398eef30887aa3bae3"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/C4_C0805.kicad_mod",
+      "sha256": "9f61388c0d6fc18f0a7a41edc30198a309b4520a95db64109cead16f6dd501ac"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/C5_C0805.kicad_mod",
+      "sha256": "e9a6885548d94b1dece2f85960a50212132d93dddc587b65d12387cc74ad7aff"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/D1_SOD323.kicad_mod",
+      "sha256": "26be0876f3d4997338c33d5d5da52c815e644a9b69d35cabd62cdaac644249b3"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/D2_SOD323.kicad_mod",
+      "sha256": "a734cd688597bdc3ec1c0bbf7363aec3efc6f18b60b20ef4f36bc86ef11d4e50"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/D3_SOD323.kicad_mod",
+      "sha256": "e7e80249c4894a8da2d6024ea4bfc622a60d4d519fe822219aaaae8276aefa06"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/D4_SOD323.kicad_mod",
+      "sha256": "67bacda5632841865053458328eae1ecea1adf28f28ce8a10302afe5e164e565"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/D5_SOD323.kicad_mod",
+      "sha256": "b7454db587f5efeeb6a51ffb89d07697e79d1e942826fa0b9cb07b1c15fdaff0"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/D6_SOD323.kicad_mod",
+      "sha256": "0528f68e1de48202dde52856c5304bf96fad69450fc9a87df4e92cf5e088080c"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/J1_HDR5.kicad_mod",
+      "sha256": "91169633bc21013943cfd495c2fac9f0aa429b4720007ce70d714790365b8cdc"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/J2_HDR2.kicad_mod",
+      "sha256": "5e879e6da7bd550b62c19a8005070ce8b60e69122f1ee55c2b94a900a4a6b6e6"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/J3_HDR2.kicad_mod",
+      "sha256": "c5105336da20c41fdce098ebc6b6bfef9468e132a6e9b9402eec48ae7c9143b3"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/M3_NPTH.kicad_mod",
+      "sha256": "44de5fd756d7cdf0d834a02e78ccf2902c459d21873ee8536e422f30d7f8fe16"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/Q1_SOT23.kicad_mod",
+      "sha256": "758d759383fe39361b223c5e727b2ee0b1da4dcad217bbb178ea460ae37aa232"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/Q2_SOT23.kicad_mod",
+      "sha256": "87d7b4387709d1c6fd894ffb01165939ce79c6c52b91ad0aedc38a48602268f7"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/R10_R0805.kicad_mod",
+      "sha256": "11a2277204d2d7579a018a4bb9ae333851dacb5fecccba04b8aeed48a0f7da1e"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/R11_R0805.kicad_mod",
+      "sha256": "93e4889682d9df941f291d454ae4b8cfd1936eb308abfc2d26f6126434f6fb65"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/R12_R0805.kicad_mod",
+      "sha256": "cacf45c0ef3e06958d6418a25a822e9bb17e8f2b6c0a9cf41d5a873170ffe68b"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/R13_R0805.kicad_mod",
+      "sha256": "c5ad065fe7beb0c54222fe5f57e8f4b461de5cd62998c31aa8c3f9510fc275a1"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/R1_R0805.kicad_mod",
+      "sha256": "5a2a96e457b953e52ed3f9123224dc34ef194c5d33a30ae890901b413c18b2dd"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/R2_R0805.kicad_mod",
+      "sha256": "08f157681a18c8bfab64238f56b430dc42ef0848d4aeb5b715817af55fd5a002"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/R3_R0805.kicad_mod",
+      "sha256": "52fcc999bc414cc15470570be7b67beb858c4664567e4411fcc725da5342bc71"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/R4_R0805.kicad_mod",
+      "sha256": "ec75c5c67124d954d5eaaa7b5b1eacca35f52d1157236703bf29b92c401284eb"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/R5_R0805.kicad_mod",
+      "sha256": "357a627c7deb87b1608cc0cd514db17f25acb95bd5c3561d9fadc0fa812d84e4"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/R6_R0805.kicad_mod",
+      "sha256": "617391cec45bc0f87cdc9ab3c2afb4add36082d6541b847cc6a7c308e75c3e50"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/R7_R0805.kicad_mod",
+      "sha256": "8d2dd930804ad9f9e3a519ccfe1c71c1433084d13964b2a056da314c1faeefa3"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/R8_R0805.kicad_mod",
+      "sha256": "61033b1c7ca2340db69e8ec74875c06bae660ad21e39e5d4d0cc3cb7124c4129"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/R9_R0805.kicad_mod",
+      "sha256": "009095b1beae5bc68da4a2478d0df0649a866f45a016178e3eb911e62bae5f36"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/U1_DIP14.kicad_mod",
+      "sha256": "6bfe04a73b0e8c99965f9d51e939367635f4421790b3c826788612d53e321e95"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/GP.pretty/U2_DIP14.kicad_mod",
+      "sha256": "eba3d9af7b0c9775933c644b523ea6f5e9b5592fd1282ac6beb11d6d7d8d93aa"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/native.net.xml",
+      "sha256": "fd8ab224bc451962aa6a1c87d5a0783464f9b98e0efee69b35be002144358723"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/signal-routing-attempt.json",
+      "sha256": "7cbaeefa46faf1c1e149ae0939a4ec1740b937d3e5f2d61611194c64e2daf2ef"
+    },
+    {
+      "path": "stage-F/electronics/fault_latch/sym-lib-table",
+      "sha256": "ce314ce36e0f4545eeb669cc95412a4ed48355a7fc8ccd2a90a9d366a5850296"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/connectivity.json",
+      "sha256": "1e3e435295e72894503ef9b157a848069836ca8cbfa341bb904decc9e6b1fc41"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/fp-lib-table",
+      "sha256": "62f5bf5fda1a626194c304fe573652430c76c075d10a660a88d0a993f00bb989"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.kicad_sym",
+      "sha256": "354d35719529a2fe0edfccb0b45f3c73e1cd2362337af87960bd37443df95b07"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/C1_C0805.kicad_mod",
+      "sha256": "38afe61f04cea60c983aa58a686f0178bfa92f6238fd4e5389fe5a8f2bc35022"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/C2_C0805.kicad_mod",
+      "sha256": "d971153dd82ec1ec5d54d83001421c73d4dfcd2dafbf31fb4280719c07362f9b"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/C3_C0805.kicad_mod",
+      "sha256": "67e6f90f811bdda3d0c0dfec28ff637e95d77a86cf70f2a6b643c169b7ea31b3"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/C4_C0805.kicad_mod",
+      "sha256": "5d19f6fde64a238d5c903205e9a3f51be82fb89841d0a30ca2ba7849014b5511"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/C5_C0805.kicad_mod",
+      "sha256": "cab96d9ff41f9ef9b328e2a0d694958ec3de526b8bcf163d0553fb8eb16db8f4"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/C6_C0805.kicad_mod",
+      "sha256": "1d5df418de7d0792e51b4aca4119e3f8a950072c32fb0e3134a675d998b34dc2"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/C7_C0805.kicad_mod",
+      "sha256": "4cf2ba7ad048cd5c3c425372d3cc1c947ac6cc5294d2690c855387dff588eddc"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/C8_C0805.kicad_mod",
+      "sha256": "9d43b58b0bcd944b356157f7693e6bb18b6265a1356bb513e9449c145de84dbe"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/C9_C0805.kicad_mod",
+      "sha256": "63f2a0f82d32a1f7a18c4a8a7ccc56530116de12ab7e3acd453a54733489a7dd"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/J1_HDR4.kicad_mod",
+      "sha256": "9e58ff197d47ee1b423be41fb18723a9df673bef9d311077562b785392883b94"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/J2_HDR4.kicad_mod",
+      "sha256": "720f82de3acc7057fb68b1673b6756c5d6abb44ff836a9570d1c59ceb248c614"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/J3_HDR5.kicad_mod",
+      "sha256": "ff2518d12fe3c9a7abca25ac9697f1e83737e05b956e286b7a13ca15a1cc9ee7"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/J4_HDR5.kicad_mod",
+      "sha256": "0acf3a2c890a3310c77848aacac4e3253b012bf8718b395720ee2936b640a1cd"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/M3_NPTH.kicad_mod",
+      "sha256": "84460d7c25e71240b2c500d5e202544ceb31960f87ea99be604b301ba7617282"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/R1_R0805.kicad_mod",
+      "sha256": "86386b85dcb9568155887506e6966ae1e007e0983cc0f707e38e2b60ae25c567"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/R2_R0805.kicad_mod",
+      "sha256": "eebbf18d2d02955309d903b3e5c0cd35336962fba46c44058710add4731dceae"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/R3_R0805.kicad_mod",
+      "sha256": "8fb8a08d8c8b1d5b26128ea698aebad468afe8ba24f21e29b15476f6c266c775"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/R4_R0805.kicad_mod",
+      "sha256": "799fb8f234a94cecea72b9901c02fec3600ecce7305237bd55a7624300d975e1"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/R5_R0805.kicad_mod",
+      "sha256": "7434fcf20d837b0759f35ad1ae38a4a19b474aeef19985f189bca6ce498cd151"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/R6_R0805.kicad_mod",
+      "sha256": "f2aa21becd2ebfed3f5d421e9ee6b0fd34431027004e99528cf9bcb6c965901f"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/R7_R0805.kicad_mod",
+      "sha256": "998f3a2dadcd158496aa592515eac26fec3d8fcb497f8f738013b5d69f6ec3a9"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/R8_R0805.kicad_mod",
+      "sha256": "eefa1e9a5e2cb4c0eb9d9f56882ad1e603347885c150a61f41e4e5c18484b334"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/R9_R0805.kicad_mod",
+      "sha256": "e0e81d347111236aca25f4fcf37a38b45140210a00dbd550d557066dd50e047f"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/GP.pretty/U1_DIP28.kicad_mod",
+      "sha256": "f10e7628e489feb2cd05d48a232edbcf9b5a04432f1bbe4b6a4ba4b6df066da3"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/hmi_interface.kicad_pcb",
+      "sha256": "b9cfa0590e54cac7783a4520e245fdaa5c58d8d0a814fb37795486f625195368"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/hmi_interface.kicad_pro",
+      "sha256": "56401ef14180934ae31a7ef6154446f0fb7b2143275ba78591ef8d506fe82974"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/hmi_interface.kicad_sch",
+      "sha256": "7842fc9f55fa18ce6d98ef723ccec3454e4aa0ee06721b63e422a1a67be700a9"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/hmi_interface_layout_REVIEW.svg",
+      "sha256": "3ee2b54a2197dac1ec7fef58cfe2f35b2f842ff8365cc8cc441130d0bb271f9d"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/layout-attempt.json",
+      "sha256": "7f53755a277eddfc8b140ca9ffb19ed9a560a359bddbedf0daf2494d672f3da8"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/native.net.xml",
+      "sha256": "79823dd61750a121cd60adeccff60c8e04afdbdf1d0b5be8e4f6c8e898a2b01e"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/routing-attempt.json",
+      "sha256": "df04941d40e9dae68485a3e2b151ea9b33746de4492929621151cdb63e15d20d"
+    },
+    {
+      "path": "stage-F/electronics/hmi_interface/sym-lib-table",
+      "sha256": "96988a71d0fb665cc52ae715c7b4b5bd340731fe7fd40e8368f1e25e3c4cbbc9"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/connectivity.json",
+      "sha256": "5e376578e0629fd879b3a7b88e7256dc432f941c58d6fd4159fa95e578c56b94"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/fp-lib-table",
+      "sha256": "62f5bf5fda1a626194c304fe573652430c76c075d10a660a88d0a993f00bb989"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/GP.kicad_sym",
+      "sha256": "ee126dd74298309ae5e34b62b570473c3e4ef694b9e1e35d88e19dad5b6ca39d"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/GP.pretty/C1C1_C0805.kicad_mod",
+      "sha256": "437fded0fc09bc7c6b281c786ec6f4765a372449b57f902d3c6185d23871baf6"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/GP.pretty/C1C2_C0805.kicad_mod",
+      "sha256": "663dbc8d70c5616d0db6e724b21bc0a40eea85d453e9a91df7515a35af33a06f"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/GP.pretty/C1M1_C0805.kicad_mod",
+      "sha256": "1e05ca63e2fb6a4c19772a87f9d7aebd717a4dc6167fee578772a979c76fd7a3"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/GP.pretty/C1M2_C0805.kicad_mod",
+      "sha256": "e015b84de9e6983e5a55ccee32e878fba25ecce8896f2b1c471706c999248aad"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/GP.pretty/C2C1_C0805.kicad_mod",
+      "sha256": "041d2a7c99d7691796c8a469541929a28eaf752bc13ccd83d6e03237eae42c15"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/GP.pretty/C2C2_C0805.kicad_mod",
+      "sha256": "5c7b659dac5816d1d98941e3b7258e1b084a9aed0bb93d26e0be04c301382059"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/GP.pretty/C2M1_C0805.kicad_mod",
+      "sha256": "b4b85892818512d189d68ad070c7b5ff7778c43a12d1ade8ff12f5fbc9fa7a2b"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/GP.pretty/C2M2_C0805.kicad_mod",
+      "sha256": "a18d91133d62e2748a7d42c4526bdcdc4479244a504f7593983fb567ab905caf"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/GP.pretty/J1_HDR9.kicad_mod",
+      "sha256": "c57df1321283b6e424e7fcbeb30cdcfae082fe2a511fa7c861d46b8016758881"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/GP.pretty/J2_HDR9.kicad_mod",
+      "sha256": "8886f42d1d3259d5e5a2236c5fac8711ada46625da78cfc66b5951246d844d0e"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/GP.pretty/M3_NPTH.kicad_mod",
+      "sha256": "d7879a75d8cdb3f0dc6594dee4d35cb5003adb8b3d9343d623c06230d05a6332"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/GP.pretty/U1_SOIC16W.kicad_mod",
+      "sha256": "580e7f97ffafe3368f5947137e4079cd01c14368798f496f10b2259b6370e98b"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/GP.pretty/U2_SOIC16W.kicad_mod",
+      "sha256": "3821d9b8b8d46373ff0fb91e1780ed00d93ad0daac4a582f0b87b18b0e625bd0"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/implementation.json",
+      "sha256": "8442be4bad3940e8c7eb91c685dae72f53c0ea40e3f196a856a6a3e2e20c41b5"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/isolation_signal.kicad_pcb",
+      "sha256": "43796bcadee574058120aebf202e1117e3612f7fb4cd090daf509a1a27c533e0"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/isolation_signal.kicad_pro",
+      "sha256": "8d91a243e2e369b0dafbcacb55b329bc713b9c0d026c6323681f1b173a8210ee"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/isolation_signal.kicad_sch",
+      "sha256": "b59f372b72f1f865e41167101049759d2cbee179c5dc2bfaf105c6c62550c3d5"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/isolation_signal_layout_REVIEW.svg",
+      "sha256": "18076f376c93501bda67a0bfd05daded57dfccfe18e3957629a34ecd90fe2a33"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/isolation_signal_native.net.xml",
+      "sha256": "aa9e2f0c64f17e0925c04312cc11293c4a7b9f1a636f0ce6e2f0919938b64378"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/plane-attachments.json",
+      "sha256": "21d9517d8a2dd905e538f9acb13ae8aab809a4dbf0d540fe98a14959e4663708"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/routing-attempt.json",
+      "sha256": "f2eb3e13deac4d2a78dee5aa47c0a1067be6d49b0ae976103eaad3aed34d20bf"
+    },
+    {
+      "path": "stage-F/electronics/isolation_signal/sym-lib-table",
+      "sha256": "96988a71d0fb665cc52ae715c7b4b5bd340731fe7fd40e8368f1e25e3c4cbbc9"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/connectivity.json",
+      "sha256": "dce9ce0e032252c586ed7291431db48ce47322d7a25ca9b2f1be7826d1d0cc6f"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/fp-lib-table",
+      "sha256": "b6bab8a3a4e0ec6f9a97ba9b7a34002c54db1207c4c5217b93b05e706202eb56"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.kicad_sym",
+      "sha256": "35757da68eecfd75fbcd87857930f70e990f65346ad4370c50e052da3a45682b"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/C1_C0805.kicad_mod",
+      "sha256": "ae13f478c8ed734b780f78084b6994eab6fa2127af8e7b4ecad91838a3c2ab52"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/C2_C0805.kicad_mod",
+      "sha256": "68905bbf4620ca1cafc910c214c81f6ff2ab60915442ce4d83d2849c3b1f937b"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/C3_C0805.kicad_mod",
+      "sha256": "ac2a0db6b492460ca2e1873368ab4d92ebb094d07773e0da954f1ba5bb4e476f"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/C4_C0805.kicad_mod",
+      "sha256": "9c96d195db94f941a396c3a2e9ff0595b5c4c5848e1e1ff358ef4c1da39ab323"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/C5_C0805.kicad_mod",
+      "sha256": "9789321e88306fc07f839baf1f6ab64ff9dfa17c2ae4a25d89a3dc97532a1655"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/C6_C0805.kicad_mod",
+      "sha256": "24d95a5b6859b35a60c516e7be5d5133fa34511dd19a9363cbacc255b06202d6"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/D1_SOD323.kicad_mod",
+      "sha256": "b5ce0e8c0733da247326a28e7924029d8ca031c1897034a21440c02f2d9ea124"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/D2_SOD323.kicad_mod",
+      "sha256": "cd9aac1f11e83946108b62340c35d6136305f0d9b6904fbb3ad80bdaf133489b"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/J1_HDR2.kicad_mod",
+      "sha256": "f53c53921da92d3d0ca1b59cb08d4845325f8114c4e5aa42806d1375f38ac317"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/J2_HDR6.kicad_mod",
+      "sha256": "d673c9e86b7760fd1a481386a70b0480d28c71b8b4935b08fa5197f14f3bac9c"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/J3_HDR5.kicad_mod",
+      "sha256": "d53af1a1a842a7650d8b8c24e34de46ba18748d52f081ff41282b2879198966b"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/J4_HDR6.kicad_mod",
+      "sha256": "f5ab9dc95b48df627e0e9aa050b54531a911f687f5e290647193423afa3737c0"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/M3_NPTH.kicad_mod",
+      "sha256": "5a9aa7295eed108b7014f98b6cdedbd72cc1966457f1a05ed139e73e135e8e38"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/Q1_TO247.kicad_mod",
+      "sha256": "6fb5c72a2035270c286b74537e6db1259c1fe412c413fe19dfc72ab9c521c5cc"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/Q2_TO247.kicad_mod",
+      "sha256": "2a232048270f42074718e3b25ed7242dc0293ac4b5ff361c398fcb0d3d1efaa6"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/Q3_SOT23.kicad_mod",
+      "sha256": "5cf5c34f0f7069d9a56afdc376d9a46633d9ae0f08e2a517671c4561ab565b48"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/Q4_SOT23.kicad_mod",
+      "sha256": "7241168a87dcab06cba02eacc78d2e39490e0f19d8f1ec72f8b9c829f414f702"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/Q5_SOT23.kicad_mod",
+      "sha256": "460108d96a39436fa04bc0849877bd352b411b7b24893970c081cacd95dc797d"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/Q6_SOT23.kicad_mod",
+      "sha256": "aa4b76eb3ebc1ebd327d70561e29174cd00cb8876c86f0aa8d5327046a6a8980"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R11_SHUNT4.kicad_mod",
+      "sha256": "3cddc11f4701564deb385aacb9aca8cfff0b7c6ec4e1f8d4438d10952517fe56"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R12_SHUNT4.kicad_mod",
+      "sha256": "e75b165f4cd8e6459f02dfc4cbc29181acb64d065e93e6a9f17211e2ef286a15"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R1_R0805.kicad_mod",
+      "sha256": "43a032fecd2bfdaccc96db05d3cc849ff0e1cb96bcb67b3ece6059ff455fde5d"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R21_R0805.kicad_mod",
+      "sha256": "1b8fa5f369e1e20768a61d1b9e248251dc7ab697230ae708c2bd804012aed02b"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R22_R0805.kicad_mod",
+      "sha256": "6ea8d372bcb66e278488de4ddf68f2a9f7d645a42431ccd92fe898639558f95c"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R2_R0805.kicad_mod",
+      "sha256": "4ea9cf420669a22a9f86eb6fdefd1bc4bb965fbe4deb935873d1b52169f24e52"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R31_R0805.kicad_mod",
+      "sha256": "fe71a447dc5d3281743267e0397c52597330dc65523cbf5e90ac02810c4c6776"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R32_R0805.kicad_mod",
+      "sha256": "2ee2bae35b93bb206e86a18eb149f349bee7f33aa527b2fe3db4616be4ef7e9a"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R3_R0805.kicad_mod",
+      "sha256": "f480812fbf04599836fec1d9b34de390d05c2e39148ced9e4f0cc631d13bd24a"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R41_R0805.kicad_mod",
+      "sha256": "9e222c12e1a46539901f9a979f16b5580ba1f9e3e9dab7e8094ee0d80ddc0d40"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R42_R0805.kicad_mod",
+      "sha256": "87e8d150a23c834cdc941e1c62521dee51df47d7e0655be863554ca9c650b7a7"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R4_R0805.kicad_mod",
+      "sha256": "54f1d964af863df6fcfe03ad7cb24e38e6f9cb27b572c4cdae7f800959b06bed"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R51_R0805.kicad_mod",
+      "sha256": "30b8a4a981693a1ff2c25b146f0c73c28fcae0335de0bf18f3537ccd47126a6f"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R52_R0805.kicad_mod",
+      "sha256": "c3dc8b2048bed7d38a045251be4efaafb9cda92c0e6369a75c9a1975edb79db2"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R5_R0805.kicad_mod",
+      "sha256": "a5893ec7521ae9cbfd7ecf32e4bcac0821d6a685d30a6007d89197e192c409cf"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R6_R0805.kicad_mod",
+      "sha256": "d6b71f690c95d937f5c54424e7706ccc7c771bfcccbf77996ab0f8f845817079"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/R7_R0805.kicad_mod",
+      "sha256": "de496b0d7a138737971da36143c5aa54349729bcd3a07d84c4d9b5ad4ebf9a65"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/U1_SOT235.kicad_mod",
+      "sha256": "28e55541d8e6d6da6ea0594ca58ec8a64ebed4282f2d74610e1d8e48d09699bc"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/U2_SOT235.kicad_mod",
+      "sha256": "bb5977fa8dbc20d8179cf111c99cd0c390125133f7ef2a12b600346e094ef4c6"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/GP.pretty/U3_VSSOP8.kicad_mod",
+      "sha256": "39fbd6de45953bdce68dcca55479c57ab0b4d5093c87baa07b7a85d2db6b7e27"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/load_cc.kicad_pcb",
+      "sha256": "2d63b8e7e545679ec79c10ad58248854d6c72d9253eb128b4c2e0daf4940f9d6"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/load_cc.kicad_pro",
+      "sha256": "592dc466165794994a9c98dce80cf6a5113e87bfb2e451030d82fa40398c2e5b"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/load_cc.kicad_sch",
+      "sha256": "52e4912678e470e17836fdc5786e8257ca89844ef03792a11970377c0fba7186"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/load_cc_layout_REVIEW.svg",
+      "sha256": "bab9471dc60e983d9c82501edb90c34903b8d92c7eedd5a859ff4b2cf323559d"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/native.net.xml",
+      "sha256": "635def3ed9a192f7c4e1a599c87993cae989b6e01d0ef0ed9874920067d6c223"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/signal-routing-attempt.json",
+      "sha256": "c6ae3bc6267d1133da189d0a1f754df53dc64d7158629011ba281639389d4382"
+    },
+    {
+      "path": "stage-F/electronics/load_cc/sym-lib-table",
+      "sha256": "ce314ce36e0f4545eeb669cc95412a4ed48355a7fc8ccd2a90a9d366a5850296"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/connectivity.json",
+      "sha256": "1b1da7e9da314da67064214fb243a357d52b41f1a0c2f1490f3e44af1373d1ae"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/fp-lib-table",
+      "sha256": "b6bab8a3a4e0ec6f9a97ba9b7a34002c54db1207c4c5217b93b05e706202eb56"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.kicad_sym",
+      "sha256": "20478893840e086029232e29142222f7809f0358f59bb01a1a03a00cf98c225e"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/C10_C0805.kicad_mod",
+      "sha256": "7dfd2c45ea658f78280a91bd40dc0ab0f072259318f85ab61342ed4872531c17"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/C11_C0805.kicad_mod",
+      "sha256": "abe23bae4c597e39a497230c49fd1cacba9afdd7c3816ffcf4d3f4c5eecd3765"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/C12_C0805.kicad_mod",
+      "sha256": "40129667fb134ed8d788d47d7f5c72ff50c0821ecfde2544cb43650659ac3b75"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/C13_C0805.kicad_mod",
+      "sha256": "45194fd1dceca7b1fa4bea534b7d1e7a15c60d252a740b8136a4b1809aeaa8cd"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/C1_C0805.kicad_mod",
+      "sha256": "f24b08a5768fcbf91ae2591c6e380ab2cd3694580eb5d1b9baa96d786749da8e"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/C2_C0805.kicad_mod",
+      "sha256": "b1acbcbbb08b175899d1855c58fc91b33d9fdb58273baa966f05a96e99517345"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/C3_C0805.kicad_mod",
+      "sha256": "bb6e177c0a7210a15af48f36bc8fc5cf308e81a13d66f5d83091bcf5c304a686"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/C4_C0805.kicad_mod",
+      "sha256": "61ec220d91f79ddafa286a7fa1dcc9320730ccb51b73e999199d6ac74914daef"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/C5_C0805.kicad_mod",
+      "sha256": "7f2ddc59e87bc677ea2b1fca09591cb1faa665c20f73315f023d87d7ab4d3ea4"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/C6_C0805.kicad_mod",
+      "sha256": "a0fbd9a951c25176762627abe2125fb55035afb8130d0fb1c1a726ea0c6cda66"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/C7_C0805.kicad_mod",
+      "sha256": "158cfc5c403d8c91bc93a571065ff4854b85e04c257c99f42583386ba82da267"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/C8_C0805.kicad_mod",
+      "sha256": "be609af59032b656961248ff0a67be706b300f0e756f3996aee6c2f27b624ac3"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/C9_C0805.kicad_mod",
+      "sha256": "56dea4a590caa35566b8c64c92040ff99da1994a46de8146b1508c9a0e41f802"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/J1_HDR6.kicad_mod",
+      "sha256": "1f2b2b44fa8cd7f2ca6b7cadf5b4974e95235718c838bbca5b9874b839717e7e"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/J2_HDR5.kicad_mod",
+      "sha256": "752f9a8de8695435eea8d40e44fcc0153b0141b6911a1fafa6e8b558ed485d4e"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/M3_NPTH.kicad_mod",
+      "sha256": "691964a03a547599c62fb9f137510c1d06baa3917a19b2cc6710ff2a918af2e6"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/R10_R0805.kicad_mod",
+      "sha256": "13f10e8bf902664c653a0079d41d3d844d4a301d0ed82268ef4bad9b9e886c52"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/R11_R0805.kicad_mod",
+      "sha256": "edff974aa30e2d3a58a467f56d7980ca160ee81f93b2644787d28d23c9881d28"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/R12_R0805.kicad_mod",
+      "sha256": "5221591c5bec58a6aa8b0f5ed9840ed5358e183a5bfd0691d5d46b27aa38d87f"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/R13_R0805.kicad_mod",
+      "sha256": "ceb343920ea1e431f277c4f8e7a4a2c29ff60b96a0c94fab90b35cab469d3e5d"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/R14_R0805.kicad_mod",
+      "sha256": "506b1c814be0ff32ac4dbd586603660cc192b2d4b040370478193872152f2c00"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/R1_R0805.kicad_mod",
+      "sha256": "8a634690f351b5b8bb3ef80516ab025d70f1fac17d07c90c8ec7ff03216c111f"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/R2_R0805.kicad_mod",
+      "sha256": "69774f183931cfdcc7f1e3ffd1eb9796af711435f7826f9a0f1bb182f41834d0"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/R3_R0805.kicad_mod",
+      "sha256": "a4edf37c2921356748758a8b13106f92a31ab4011ffe6d77835e38fcf739fb83"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/R4_R0805.kicad_mod",
+      "sha256": "07a40bf46556c40c3251df9170d0c29bd6312a2112147cd2383ce7b640ca123e"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/R5_R0805.kicad_mod",
+      "sha256": "34d4807461b036119c06f5087245d61308e13e223cdecc75760825a9490764b6"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/R6_R0805.kicad_mod",
+      "sha256": "5fb83f2f4c40568c137fc75f32835285005f41b5458934834514b543669feaa6"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/R7_R0805.kicad_mod",
+      "sha256": "eede72de3a687f52bd137d39e7840376d7b078a9227375d6ce3d4e2f10b194a7"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/R8_R0805.kicad_mod",
+      "sha256": "86d91589ec8349a0f30c9e23974f3b923214a7cdee1f52199734aa0188b8c1d4"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/R9_R0805.kicad_mod",
+      "sha256": "b9103f44ea633a7aaf704dbbd8a9e6b092775312f8f137af612b9c3e1547ae13"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/U1_SOIC8.kicad_mod",
+      "sha256": "867b713654f9a9803d028d8e909b2185ed185d4440438874a1d8cf9039df8762"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/U2_SOIC8.kicad_mod",
+      "sha256": "23f0b3b881425f23003f068960aa40ce8f12f6bb2b43f9aa86428b4488694f8e"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/U3_SOT235.kicad_mod",
+      "sha256": "9c9a439eaf4500e3fe585ffb48fd614043ffe499c7edf8f83dbd1e91128560c5"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/U4_SOT235.kicad_mod",
+      "sha256": "c62d89d4e7f8b4b5e2a49b0ea71d78ecf13c880ecab4d58f74fee753caa2c5c4"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/U5_SOIC8.kicad_mod",
+      "sha256": "c7c9b2f38d9c42f54cf7c9af13224989710f8fbac5839d18f316f3edc2980d37"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/U6_SOT235.kicad_mod",
+      "sha256": "b9440c25ba0bb8b708d28342be886322e5c3ff1ff1b517e97f550707d33e1b79"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/GP.pretty/U7_VSSOP8.kicad_mod",
+      "sha256": "e773a95f5ccaba5356874d90261fb09cd2e0e9286417e55b9ce029812e49e635"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/load_monitor.kicad_pcb",
+      "sha256": "b92ca5c617d414262d252b117b9ebb1ee05b7781c82e7894b8c539f39089bef4"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/load_monitor.kicad_pro",
+      "sha256": "b60d700d1a8a2c8ed681b1e5918ffb517669012b378c6b3a0ab7f25f66849523"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/load_monitor.kicad_sch",
+      "sha256": "88791e6b7e651318a4988a699058e77833b19d29febb7db5cb9b1aaf53466354"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/load_monitor_layout_REVIEW.svg",
+      "sha256": "f5748157082fa838b802e2e159b6bdb40f3882e2c7f0652b9791535393d8f57a"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/native.net.xml",
+      "sha256": "2eaaaceb20245047c98578555c842f8f4df8e5d019e9499b61f21250c010deb1"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/signal-routing-attempt.json",
+      "sha256": "190e7973a9b6190a521f506fcafbd3abfb3a2976e07938303ea3cd82bb1f1081"
+    },
+    {
+      "path": "stage-F/electronics/load_monitor/sym-lib-table",
+      "sha256": "ce314ce36e0f4545eeb669cc95412a4ed48355a7fc8ccd2a90a9d366a5850296"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/fp-lib-table",
+      "sha256": "62f5bf5fda1a626194c304fe573652430c76c075d10a660a88d0a993f00bb989"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.kicad_sym",
+      "sha256": "5ce72e587c8f5cbb60eeffb490679ae1fb20e5d0721808a59e0dbe7e175dea9e"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/C10_C0805.kicad_mod",
+      "sha256": "f96a3c24417d5ce4281f8e93b4df0b816b1cca0c6314faa1956aea7d9c81f94e"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/C11_C0805.kicad_mod",
+      "sha256": "9b46ab9e9a14199e1a8535982b541dc7ef84e3d94e231ac0c0fd867f22159475"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/C12_C0805.kicad_mod",
+      "sha256": "4051870558cc136c753b603b8bd99342ad49a563af474f65690a1226e2326bcb"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/C13_C0805.kicad_mod",
+      "sha256": "c99c11b657ac187d04263a8f4b68b81ea0349ebb8907dc85979d723427cef09e"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/C14_C0805.kicad_mod",
+      "sha256": "5972178f233545c5f2097e7f8fae8a1b06ebaf65d64dc4aab026084939edf6f8"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/C15_C0805.kicad_mod",
+      "sha256": "7201d1cc2e00f12de7089c3986d0f3a373d5f964c05441e2bb1b3a091b83df9c"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/C1_C0805.kicad_mod",
+      "sha256": "01ab7f8abb93a1ade2aa199ca4e6ff53d1fc784a6d9bd3e6f59133e5fa6f2ae6"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/C2_C0805.kicad_mod",
+      "sha256": "ea0b40a576fa404a6c4c96fb20006ae94ce6bc0048c3982b1d7ff2b4869c11cb"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/C3_C0805.kicad_mod",
+      "sha256": "7556f6991875e589b9888e571ac747c22ed7570d42a2deb72faff86beee57746"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/C4_C0805.kicad_mod",
+      "sha256": "9585ced254fa16bdb76a14927a1c0dd21526512ea875e4632b7ce71cae40d0aa"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/C5_C0805.kicad_mod",
+      "sha256": "f20980875595f71e8ce6b5283a4e7adf60ed526e6247abb0f2310d4cbbd1afcd"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/C6_C0805.kicad_mod",
+      "sha256": "2343dc25b2ddc14cd39e43786c410777ffc33c2c16cdb8dd203f927240a391aa"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/C7_C0805.kicad_mod",
+      "sha256": "e2bc6691f444312379d4bd45f5f10e8b9cde0af63e78c2f19c30b1b05af02a56"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/C8_C0805.kicad_mod",
+      "sha256": "ae3f1538e440539f5fbbdfe954c34e39fc877eb7d6dbdf1e06c1e9982e3d9177"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/C9_C0805.kicad_mod",
+      "sha256": "86bd137e6b63e909d515fce5a062da440128bcb2e35e1140bfea7f13f4189747"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/J1_HDR4.kicad_mod",
+      "sha256": "77dcaa37912296185853e04917d1e6bf4e94a189e4169d9f3963f459afa304f7"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/J2_HDR6.kicad_mod",
+      "sha256": "cff6891ac167c5e5f755cdc20259950f42a07e3d243ccaf267327cebc4721390"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/J3_HDR10.kicad_mod",
+      "sha256": "67b3b415a92d4abaab3942ec16f32d502ab36de4296ae27bc937bcf8dd8b9300"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/M3_NPTH.kicad_mod",
+      "sha256": "8592c112247a231db4eb4dbf7193e04ef6b1883fe475c343517ef5283205707f"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R10_R0805.kicad_mod",
+      "sha256": "ad82d82b6a460fb572ec54ee51cb6aef3987fc748fc0b6a697f5fc87b799648e"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R11_R0805.kicad_mod",
+      "sha256": "95a64ddf3779155c99f06cdd42d92cbecb26aa1a9ed281e72c27524875520e30"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R12_R0805.kicad_mod",
+      "sha256": "3c2351b5e0dd5bcbc3a448c96d3672a65f7250a5f15c76edbcc3ce3f4034f54d"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R13_R0805.kicad_mod",
+      "sha256": "3db8be74f99881bbd5cf91abb408791eaf8a6032acf33443d6998beb6b1e5791"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R14_R0805.kicad_mod",
+      "sha256": "88e75dd6446eb449fb04540ddfbda46526ba5863d9d8b7934cd03df9f095535a"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R15_R0805.kicad_mod",
+      "sha256": "6545c3d1d0e6d5cc154750d50c956c7fcce444bd488b2e3af6de5a80219ffe05"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R16_R0805.kicad_mod",
+      "sha256": "6f5e3ffc1741b4b8c64c12534be75fd9a6406fb8c78fd2ec66c79d51f17e6020"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R1_R0805.kicad_mod",
+      "sha256": "0ebd780e534f47b111f74e843a6da8ed33de452928c1ede032794cc1ac843fdf"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R2_R0805.kicad_mod",
+      "sha256": "b288d00a349b718b61abd4f312217fc82cd51c5b94f90dc34e8e21d0a9ee23cc"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R3_R0805.kicad_mod",
+      "sha256": "ffa560c5dbc2f775f315a740787b1220f396b1271cd1aaace4501d362d57f51e"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R4_R0805.kicad_mod",
+      "sha256": "5d3090ab751963c1a6837a253525825e14b3a4ff998e244bae2c4e82fc12ffe1"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R5_R0805.kicad_mod",
+      "sha256": "77cd728f9e8abfc6116ff9ebe19f511a496c8ae7fdb11ba1f69db750c0d53b7e"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R6_R0805.kicad_mod",
+      "sha256": "4f9c5f43f6d66185eaa38891f168fc937170b1e2c47fc9810bb1aa9be7fbf770"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R7_R0805.kicad_mod",
+      "sha256": "de09a25292175590427ea6fd7f475b50c477708dbd79ad56d2e767f057a4218b"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R8_R0805.kicad_mod",
+      "sha256": "33e59a1cfd999b71466d71eb46f4f9bbd5c03b3d6c18519f92c9ff8fa59cd040"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/R9_R0805.kicad_mod",
+      "sha256": "189eea68a8a764ba7870c7d7781d3843fda8cfbccb78736889a19bace1b114e1"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/U1_TSSOP28.kicad_mod",
+      "sha256": "c7158af74896fca89c7544274eb2b9cbb382c4284c0466886af75a23fdbecc93"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/U2_SOIC8.kicad_mod",
+      "sha256": "f444d2689a12cd2bfe50f1ca4474a1f7467df83c5ba1b2d15ad5926c83cae2c7"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/GP.pretty/U3_SOT235.kicad_mod",
+      "sha256": "b6bbedea7eaae05b09283bd3640f28c867f75d5b1ac0dc1c2d35e6c2bf675eef"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/meter_adc.kicad_pcb",
+      "sha256": "b9f928dd3269e2bcee7075b37d5b61ee17ba02a8dc8a9e34ea0c2bd192f52399"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/meter_adc.kicad_pro",
+      "sha256": "de46743e1a2bd42110a417ba2c7998849493d14dfaa74b9742c6e8994333af5f"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/meter_adc.kicad_sch",
+      "sha256": "2a59a63504269cf83ec814ca8ad156d82dc9bbcfc49c624838fcd8175565c72c"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/meter_adc_layout_REVIEW.svg",
+      "sha256": "950d7bfa7063bc6fbd7ef7eda989af60b2dffa5989b0eeae52da265ff7ad603a"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/meter_adc_native.net.xml",
+      "sha256": "3a5aa93bcb0668041cda8361b2bf834aeecfbc049c42a9ba5765d00b3f394d4b"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc/sym-lib-table",
+      "sha256": "96988a71d0fb665cc52ae715c7b4b5bd340731fe7fd40e8368f1e25e3c4cbbc9"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/analog-placement-review.json",
+      "sha256": "fc3a010f4b417f39bf7f002553a6d72d3642a3c30576dce445114f81c8766962"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/fp-lib-table",
+      "sha256": "62f5bf5fda1a626194c304fe573652430c76c075d10a660a88d0a993f00bb989"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.kicad_sym",
+      "sha256": "5ce72e587c8f5cbb60eeffb490679ae1fb20e5d0721808a59e0dbe7e175dea9e"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/C10_C0805.kicad_mod",
+      "sha256": "f96a3c24417d5ce4281f8e93b4df0b816b1cca0c6314faa1956aea7d9c81f94e"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/C11_C0805.kicad_mod",
+      "sha256": "9b46ab9e9a14199e1a8535982b541dc7ef84e3d94e231ac0c0fd867f22159475"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/C12_C0805.kicad_mod",
+      "sha256": "4051870558cc136c753b603b8bd99342ad49a563af474f65690a1226e2326bcb"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/C13_C0805.kicad_mod",
+      "sha256": "c99c11b657ac187d04263a8f4b68b81ea0349ebb8907dc85979d723427cef09e"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/C14_C0805.kicad_mod",
+      "sha256": "5972178f233545c5f2097e7f8fae8a1b06ebaf65d64dc4aab026084939edf6f8"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/C15_C0805.kicad_mod",
+      "sha256": "7201d1cc2e00f12de7089c3986d0f3a373d5f964c05441e2bb1b3a091b83df9c"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/C1_C0805.kicad_mod",
+      "sha256": "01ab7f8abb93a1ade2aa199ca4e6ff53d1fc784a6d9bd3e6f59133e5fa6f2ae6"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/C2_C0805.kicad_mod",
+      "sha256": "ea0b40a576fa404a6c4c96fb20006ae94ce6bc0048c3982b1d7ff2b4869c11cb"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/C3_C0805.kicad_mod",
+      "sha256": "7556f6991875e589b9888e571ac747c22ed7570d42a2deb72faff86beee57746"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/C4_C0805.kicad_mod",
+      "sha256": "9585ced254fa16bdb76a14927a1c0dd21526512ea875e4632b7ce71cae40d0aa"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/C5_C0805.kicad_mod",
+      "sha256": "f20980875595f71e8ce6b5283a4e7adf60ed526e6247abb0f2310d4cbbd1afcd"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/C6_C0805.kicad_mod",
+      "sha256": "2343dc25b2ddc14cd39e43786c410777ffc33c2c16cdb8dd203f927240a391aa"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/C7_C0805.kicad_mod",
+      "sha256": "e2bc6691f444312379d4bd45f5f10e8b9cde0af63e78c2f19c30b1b05af02a56"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/C8_C0805.kicad_mod",
+      "sha256": "ae3f1538e440539f5fbbdfe954c34e39fc877eb7d6dbdf1e06c1e9982e3d9177"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/C9_C0805.kicad_mod",
+      "sha256": "86bd137e6b63e909d515fce5a062da440128bcb2e35e1140bfea7f13f4189747"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/J1_HDR4.kicad_mod",
+      "sha256": "77dcaa37912296185853e04917d1e6bf4e94a189e4169d9f3963f459afa304f7"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/J2_HDR6.kicad_mod",
+      "sha256": "cff6891ac167c5e5f755cdc20259950f42a07e3d243ccaf267327cebc4721390"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/J3_HDR10.kicad_mod",
+      "sha256": "67b3b415a92d4abaab3942ec16f32d502ab36de4296ae27bc937bcf8dd8b9300"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/M3_NPTH.kicad_mod",
+      "sha256": "8592c112247a231db4eb4dbf7193e04ef6b1883fe475c343517ef5283205707f"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R10_R0805.kicad_mod",
+      "sha256": "ad82d82b6a460fb572ec54ee51cb6aef3987fc748fc0b6a697f5fc87b799648e"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R11_R0805.kicad_mod",
+      "sha256": "95a64ddf3779155c99f06cdd42d92cbecb26aa1a9ed281e72c27524875520e30"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R12_R0805.kicad_mod",
+      "sha256": "3c2351b5e0dd5bcbc3a448c96d3672a65f7250a5f15c76edbcc3ce3f4034f54d"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R13_R0805.kicad_mod",
+      "sha256": "3db8be74f99881bbd5cf91abb408791eaf8a6032acf33443d6998beb6b1e5791"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R14_R0805.kicad_mod",
+      "sha256": "88e75dd6446eb449fb04540ddfbda46526ba5863d9d8b7934cd03df9f095535a"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R15_R0805.kicad_mod",
+      "sha256": "6545c3d1d0e6d5cc154750d50c956c7fcce444bd488b2e3af6de5a80219ffe05"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R16_R0805.kicad_mod",
+      "sha256": "6f5e3ffc1741b4b8c64c12534be75fd9a6406fb8c78fd2ec66c79d51f17e6020"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R1_R0805.kicad_mod",
+      "sha256": "0ebd780e534f47b111f74e843a6da8ed33de452928c1ede032794cc1ac843fdf"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R2_R0805.kicad_mod",
+      "sha256": "b288d00a349b718b61abd4f312217fc82cd51c5b94f90dc34e8e21d0a9ee23cc"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R3_R0805.kicad_mod",
+      "sha256": "ffa560c5dbc2f775f315a740787b1220f396b1271cd1aaace4501d362d57f51e"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R4_R0805.kicad_mod",
+      "sha256": "5d3090ab751963c1a6837a253525825e14b3a4ff998e244bae2c4e82fc12ffe1"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R5_R0805.kicad_mod",
+      "sha256": "77cd728f9e8abfc6116ff9ebe19f511a496c8ae7fdb11ba1f69db750c0d53b7e"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R6_R0805.kicad_mod",
+      "sha256": "4f9c5f43f6d66185eaa38891f168fc937170b1e2c47fc9810bb1aa9be7fbf770"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R7_R0805.kicad_mod",
+      "sha256": "de09a25292175590427ea6fd7f475b50c477708dbd79ad56d2e767f057a4218b"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R8_R0805.kicad_mod",
+      "sha256": "33e59a1cfd999b71466d71eb46f4f9bbd5c03b3d6c18519f92c9ff8fa59cd040"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/R9_R0805.kicad_mod",
+      "sha256": "189eea68a8a764ba7870c7d7781d3843fda8cfbccb78736889a19bace1b114e1"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/U1_TSSOP28.kicad_mod",
+      "sha256": "c7158af74896fca89c7544274eb2b9cbb382c4284c0466886af75a23fdbecc93"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/U2_SOIC8.kicad_mod",
+      "sha256": "f444d2689a12cd2bfe50f1ca4474a1f7467df83c5ba1b2d15ad5926c83cae2c7"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/GP.pretty/U3_SOT235.kicad_mod",
+      "sha256": "b6bbedea7eaae05b09283bd3640f28c867f75d5b1ac0dc1c2d35e6c2bf675eef"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/ground-attachment-review.json",
+      "sha256": "fed5ad051c2b73151a2a83da6442d64086b5dc6b516d412374931a5b88a27b7b"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/meter_adc_four_layer.kicad_pcb",
+      "sha256": "949e3c8b7a95ff62cb1af8152db3e21bcf1874ffe4b36ccb22cf32cde66885d4"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/meter_adc_four_layer.kicad_pro",
+      "sha256": "3296cd82ec44c65c77ff07ea16f9b7897896798405dc5cc06321a5471a7a4802"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/meter_adc_four_layer.kicad_sch",
+      "sha256": "2a59a63504269cf83ec814ca8ad156d82dc9bbcfc49c624838fcd8175565c72c"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/meter_adc_layout_REVIEW.svg",
+      "sha256": "950d7bfa7063bc6fbd7ef7eda989af60b2dffa5989b0eeae52da265ff7ad603a"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/meter_adc_native.net.xml",
+      "sha256": "3a5aa93bcb0668041cda8361b2bf834aeecfbc049c42a9ba5765d00b3f394d4b"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/placement-review.json",
+      "sha256": "30e58693408e5fbe1bb78175d6c2c389bd9c717bda7f06b369daf199ad934c68"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/signal-routing-attempt.json",
+      "sha256": "c0853ebe2af6839b78a8896f4be315b5b1cdc81d05ed2ff72ee906918129033e"
+    },
+    {
+      "path": "stage-F/electronics/meter_adc_four_layer/sym-lib-table",
+      "sha256": "96988a71d0fb665cc52ae715c7b4b5bd340731fe7fd40e8368f1e25e3c4cbbc9"
+    },
+    {
+      "path": "stage-F/ENGINEERING-ISSUES.md",
+      "sha256": "aa8cad40b0f95d2b78dd58e5759826fcc0594401e3f0d6b5d3ce8eee02c984a1"
+    },
+    {
+      "path": "stage-F/escape_load_monitor.py",
+      "sha256": "8be53a71c56e122ba281a9773e78dcefcf98204213be5d328e4c50abf3159a3a"
+    },
+    {
+      "path": "stage-F/export_board_previews.py",
+      "sha256": "c09f7902aa036a61b2ea6a7acf9120f6a77eebbc876c8b63dd7df19e7b53fbfe"
+    },
+    {
+      "path": "stage-F/export_load_bom.py",
+      "sha256": "611dfe4ffc8a7337904f5bfa939a9cfcefd5243565f592e372df27267f4f208e"
+    },
+    {
+      "path": "stage-F/fanout_adc_spi.py",
+      "sha256": "17b268f7e73f73b7fb910a8c0bdb11eb30e0ac350bf2261726d6b47f3f62b562"
+    },
+    {
+      "path": "stage-F/fanout_load_control.py",
+      "sha256": "b71ccdf4a639a0f49fca4a198f4ebbdfa60bad7d6251d6ab6d8c62a689cefbdf"
+    },
+    {
+      "path": "stage-F/fanout_monitor_comparator.py",
+      "sha256": "34c850100f96ed7876d66b15c92c59a9d5d7cfbeec7b944a2b6dfea813679c41"
+    },
+    {
+      "path": "stage-F/fault_latch_source.py",
+      "sha256": "fbf303626db861a1e191fa96a8a347a09ecbcdac66fbffd8dec191dcbd3e93cf"
+    },
+    {
+      "path": "stage-F/finish_adc_ground.py",
+      "sha256": "ec0cb97915c1945c69e95f2d3f700f14f303fa70358b46dfef444644b2507f97"
+    },
+    {
+      "path": "stage-F/finish_isolation.py",
+      "sha256": "77e9ae8d1dc04511d876d346e80ac5932d46bd769cccfa8533e56410fbfc2ea2"
+    },
+    {
+      "path": "stage-F/finish_load_monitor.py",
+      "sha256": "106e643172486e42f9c8d193f1e6c15f2464669b0a4ee730eaf7f6e8057c4771"
+    },
+    {
+      "path": "stage-F/firmware-build/bootstrap-core.log",
+      "sha256": "2b4f369f6fa626893fee555a7fde8a0b2de5fe0a9b9258377230195a40d7fbc1"
+    },
+    {
+      "path": "stage-F/firmware-build/bootstrap-index.log",
+      "sha256": "679ff22028f9669d67227691cbf1e62ddd30d82466a1e57572aeb1bae1c3dcde"
+    },
+    {
+      "path": "stage-F/firmware-build/bootstrap-libraries.log",
+      "sha256": "ff885c5862f865701bb7d94a51d5306e758456b6fbf9ec541fc75b52b29c7451"
+    },
+    {
+      "path": "stage-F/firmware-build/compile-2-knobs.log",
+      "sha256": "948e9a406f40da3e33ee005cbcb69d96393581532b0d55144f5eb4067769df32"
+    },
+    {
+      "path": "stage-F/firmware-build/compile-4-knobs.log",
+      "sha256": "4c0effd5c360d9bf5dda1fb087dcb92726e3d810c2f99a3a85d205a391a508d2"
+    },
+    {
+      "path": "stage-F/firmware-build/compile.log",
+      "sha256": "bf207909baa7f2b27feb7904601d76d18ae208cc8783601ea850f541256df989"
+    },
+    {
+      "path": "stage-F/firmware-build/manifest.json",
+      "sha256": "0054f3539c3793d4fda3349da7f082cd8591c1f65a7a93ff7c1152eb5ed2eab1"
+    },
+    {
+      "path": "stage-F/firmware-build/toolchain.json",
+      "sha256": "5ec0691d100d7c78c02eccd10d8b4f0103852dd53267b32d0eadc0b7c752c68e"
+    },
+    {
+      "path": "stage-F/GENERAL-PURPOSE-TARGETS.md",
+      "sha256": "d25afea58be3443496153bf53ed25f0c2bef8723608fcc6148a6d110350eb4bc"
+    },
+    {
+      "path": "stage-F/hardware-communication.json",
+      "sha256": "8840a57e9c4cb4944e0ecff208259bfb2b403d80c1e8c99dc03806a51b93b2e6"
+    },
+    {
+      "path": "stage-F/HARDWARE-FAULT-LATCH.md",
+      "sha256": "3a478a911e007a3fc50306f62977c2fa8247607f6367a55cc26f09a71191593d"
+    },
+    {
+      "path": "stage-F/INDEPENDENT-LOAD-MONITOR.md",
+      "sha256": "0fa55df10cd710031e6d83b77233a9ed8779c7452aaffb8e45f936e4dc3160fb"
+    },
+    {
+      "path": "stage-F/interface_comparison.json",
+      "sha256": "edae49ecc5e88af361d605fcb7f61d97daafd83882863933792d0f4159c0385f"
+    },
+    {
+      "path": "stage-F/LOAD-DEVELOPMENT-BOM.csv",
+      "sha256": "599ae1cc04bcd4f96ece899405be6f16efd371f64d7bbee5c92932771cd3cc13"
+    },
+    {
+      "path": "stage-F/load-monitor-audit-console.txt",
+      "sha256": "2714dd47a3392768c2d2a5839f729b9833c662d54deb87aa67591c0cd370a483"
+    },
+    {
+      "path": "stage-F/load-monitor-audit.json",
+      "sha256": "c25bc168f757f1c78d9d7313124a5186b3020b4587e766a7001ce85cc3fc41bf"
+    },
+    {
+      "path": "stage-F/LOAD-POWER-LAYOUT.md",
+      "sha256": "7039df2da9755b7e414203bbf44d9726bcf61f662f6a1e396ba5ae728f2405d0"
+    },
+    {
+      "path": "stage-F/load-protection-audit-console.txt",
+      "sha256": "9a7996f657006cb63edbafc60c51a9843f2f866afad9b1b693e742ae2b471a8e"
+    },
+    {
+      "path": "stage-F/load-protection-audit.json",
+      "sha256": "fac38f026cf3c2b9b2a6f5812c4b494bc22392cb25321815babb7517fa44c95d"
+    },
+    {
+      "path": "stage-F/load_monitor_source.py",
+      "sha256": "6c5f1927c2d13bd85b11278dc0fd5c053db7b2f142325fb2b46764dc4d225631"
+    },
+    {
+      "path": "stage-F/mechanical/dummy_knob_UNPOWERED_MOCKUP.stl",
+      "sha256": "1b9520547f4b2a4b84f0d7347dc1d634eb948a9ef3b5b4512de215fe595a8b02"
+    },
+    {
+      "path": "stage-F/mechanical/four_panel_PREVIEW.svg",
+      "sha256": "1b4a6ff36d9e51810dd74fb36b435cb11b328b3c9094d5d8bc1961431ae6b1b3"
+    },
+    {
+      "path": "stage-F/mechanical/four_panel_REVIEW.step",
+      "sha256": "768295134219981c946cdde9aa970c17a4d3c3f5a367322585e3fd9bafc6af74"
+    },
+    {
+      "path": "stage-F/mechanical/four_panel_UNPOWERED_MOCKUP.3mf",
+      "sha256": "814718671159591b8e0cd44e264e42d2b93636e6bd6ddc77600fa3ce2fa0b4aa"
+    },
+    {
+      "path": "stage-F/mechanical/four_panel_UNPOWERED_MOCKUP.stl",
+      "sha256": "3144fd0a57f014e3bd049e2466e111628df481aca651cf38af2e79636c483164"
+    },
+    {
+      "path": "stage-F/mechanical/PRINT-READ-ME.txt",
+      "sha256": "cc223cb20cd58de7c486d83b2dd50f02108047be7a48ced2776d88a5bf3c4c73"
+    },
+    {
+      "path": "stage-F/mechanical/RELEASE.json",
+      "sha256": "4e53127c5f2aac234d5f4cc9162e2b1377d21191393cd3ce017d2f23a7f5f0bc"
+    },
+    {
+      "path": "stage-F/mechanical/two_panel_PREVIEW.svg",
+      "sha256": "59d817a92366e8d1af8ac20274029a3eb229e6fce8cf0fb743544ce2f0fda9ef"
+    },
+    {
+      "path": "stage-F/mechanical/two_panel_REVIEW.step",
+      "sha256": "551edb6ff5abcfb090109db4f9053ea1c742f8a110c34e0ed7c1004c47297fb5"
+    },
+    {
+      "path": "stage-F/mechanical/two_panel_UNPOWERED_MOCKUP.3mf",
+      "sha256": "f8994bb0f61dee21daa968fae6d15bc7e82967b51c1292bd1bd77c950f47fd12"
+    },
+    {
+      "path": "stage-F/mechanical/two_panel_UNPOWERED_MOCKUP.stl",
+      "sha256": "0c698bcbd53ac1b39fbf9444d67b71f8c965a91c762db4a550c33bded5bd67ba"
+    },
+    {
+      "path": "stage-F/native-checks/controller_drc.json",
+      "sha256": "9e626ba2d31491606f18a4b0f50e74e6d70ef60ff3df91323aac677b221e88d6"
+    },
+    {
+      "path": "stage-F/native-checks/controller_drc.log",
+      "sha256": "7d798ae33f5009602d2095b4324e3e6c40dbdb8dc41edc1ec050378579856195"
+    },
+    {
+      "path": "stage-F/native-checks/controller_erc.json",
+      "sha256": "493d9f74be4fc1072f48e3e3b4e2e6c493e23a15bbfa93785ca4773e89fdba9b"
+    },
+    {
+      "path": "stage-F/native-checks/controller_erc.log",
+      "sha256": "7be18ca508682f9d322383b338e42471efddac30894589ad018f73214cdc4f9f"
+    },
+    {
+      "path": "stage-F/native-checks/fault_latch/drc.json",
+      "sha256": "64d154384b7e40bb8daa6ee802567e928f4d88357446ff33cef95755bfdadbff"
+    },
+    {
+      "path": "stage-F/native-checks/fault_latch/drc.log",
+      "sha256": "db7a9192d6c912fe8f0464110a2139ace6b8e0661260e7693c0c292ec1eaf922"
+    },
+    {
+      "path": "stage-F/native-checks/fault_latch/erc.json",
+      "sha256": "a27c5dfcf0374a331a3633c0192adc1bf9c1e788c2a87c6a5d39e22a37ef5fd3"
+    },
+    {
+      "path": "stage-F/native-checks/fault_latch/erc.log",
+      "sha256": "1350a44dcf99038ed557beeda066cd1c891ef2034633ab3400644a697f0bd015"
+    },
+    {
+      "path": "stage-F/native-checks/fault_latch/last-check-console.txt",
+      "sha256": "044c9d1bd705d9d21fbbe51f9f706791954dbf80ca1b81f2d74f0312acf6df48"
+    },
+    {
+      "path": "stage-F/native-checks/fault_latch/summary.json",
+      "sha256": "33282a610178117b4645a6cacbcfb90c3c05bb6f7625b8d55cd39a08bd376dca"
+    },
+    {
+      "path": "stage-F/native-checks/hmi_interface/drc.json",
+      "sha256": "2f83e37fd6707125d4ce6204949be8d4503c6dcfa0af227bc6177c321a42449c"
+    },
+    {
+      "path": "stage-F/native-checks/hmi_interface/drc.log",
+      "sha256": "8c2144bfc5ae3711b4d08827e67d36fec227227152aa17ad3b57d37f0f589d04"
+    },
+    {
+      "path": "stage-F/native-checks/hmi_interface/erc.json",
+      "sha256": "1b49b7124dd8a3ecbdcb92acdfde93755c2923ae6d6764243f8dd228cc034915"
+    },
+    {
+      "path": "stage-F/native-checks/hmi_interface/erc.log",
+      "sha256": "b15ea5205f5fdae3227fc2b2040ab465f11400d3bad556331510a11411dbc4fb"
+    },
+    {
+      "path": "stage-F/native-checks/hmi_interface/summary.json",
+      "sha256": "d8b059985a1c3053d651a9f05ecdc58cf80dc55e32d973f10b77ae0c21bc064c"
+    },
+    {
+      "path": "stage-F/native-checks/isolation_signal/drc.json",
+      "sha256": "4703764644714262d221694ea8b5cd67e5695ae2d49d890234d3c6bd91b38302"
+    },
+    {
+      "path": "stage-F/native-checks/isolation_signal/drc.log",
+      "sha256": "9784a6ee59f035c686f3b5e2e42e3bd4523388280b75ce1fc61c7355688bc0fe"
+    },
+    {
+      "path": "stage-F/native-checks/isolation_signal/erc.json",
+      "sha256": "117cf07fda59a35909252b58b4678b5eb44f48ca23fac416ee2b4343c43779d0"
+    },
+    {
+      "path": "stage-F/native-checks/isolation_signal/erc.log",
+      "sha256": "2c8e2ae38c04f9d3c7efbefed486b55e7e53b10997c1cd4837c593f15d57626b"
+    },
+    {
+      "path": "stage-F/native-checks/isolation_signal/summary.json",
+      "sha256": "bb075713bc98d9bcf1052276dc5c560ab2bf73d1e26aae91af2402d1fb2e291a"
+    },
+    {
+      "path": "stage-F/native-checks/load_cc/check-console.txt",
+      "sha256": "8f3f2db6755fd6be4ee59656c9896260bd99013e66abd90fac77580318fa47d9"
+    },
+    {
+      "path": "stage-F/native-checks/load_cc/drc.json",
+      "sha256": "078a1b0a23b22c6658a6e4c513bdd1a1af638cdc9f42fa527d131bc06d722b18"
+    },
+    {
+      "path": "stage-F/native-checks/load_cc/drc.log",
+      "sha256": "ce95903cd26b913734cdef09ff59be36a899c090f3d45492ed387e66b460821c"
+    },
+    {
+      "path": "stage-F/native-checks/load_cc/erc.json",
+      "sha256": "cc13cd7832bb713e6bebe199fde607b21f0cdae91037bf372590c448aca98adb"
+    },
+    {
+      "path": "stage-F/native-checks/load_cc/erc.log",
+      "sha256": "3f55e15abb4f8bff37fe6a87a516526a79813bd77824b7347c0c78285b9fc2aa"
+    },
+    {
+      "path": "stage-F/native-checks/load_cc/routing-console.txt",
+      "sha256": "608176e5cb5daa8ce0a4a93cdbc50c2b6fafb8f35e35bbb4a949bf531857840c"
+    },
+    {
+      "path": "stage-F/native-checks/load_cc/summary.json",
+      "sha256": "64e1b5be9d39499e822236fcbac0a47ed092a91ca86894d4e58b7e154c65b4d5"
+    },
+    {
+      "path": "stage-F/native-checks/load_monitor/check-console.txt",
+      "sha256": "4d8a40c004cfeb33549bed29846b270a76a717b3b3da8b4694c136662c67291d"
+    },
+    {
+      "path": "stage-F/native-checks/load_monitor/drc.json",
+      "sha256": "30efbd3bf561045d2cddecdd6f7273b7bba3d5c5ea2d61dc0fbbb8bf393c3bdc"
+    },
+    {
+      "path": "stage-F/native-checks/load_monitor/drc.log",
+      "sha256": "c2decde63ecc00403d0eb37622b9f194653ecf76916456ee3b07e8fcfb40ca7c"
+    },
+    {
+      "path": "stage-F/native-checks/load_monitor/erc.json",
+      "sha256": "20a2b7646e8c011ef0b36b67465436d2b2ef1ff833c1a5e860247438efe85d85"
+    },
+    {
+      "path": "stage-F/native-checks/load_monitor/erc.log",
+      "sha256": "4021e972e42459177b89608c79c553686f62045d34ca5c893fd3920ad6b627cb"
+    },
+    {
+      "path": "stage-F/native-checks/load_monitor/routing-console.txt",
+      "sha256": "76978fc656900e7f1aa0f6bb3f1a1b25130b05ad2dddbda2ed2f411039c121b0"
+    },
+    {
+      "path": "stage-F/native-checks/load_monitor/summary.json",
+      "sha256": "53e3b3673f2ffbdee34c2b0f6a31bb24c627f1e8af814c27db979c2e6f1ea946"
+    },
+    {
+      "path": "stage-F/native-checks/meter_adc/drc.json",
+      "sha256": "f07986898adc5499a9c3ebf7d735032f8b8d8eb9d25535274e86f3e54aa8d1fe"
+    },
+    {
+      "path": "stage-F/native-checks/meter_adc/drc.log",
+      "sha256": "b5283eb0f451c5e0960eafa6b6fd93977c21331836879e8318926fcabe90d465"
+    },
+    {
+      "path": "stage-F/native-checks/meter_adc/erc.json",
+      "sha256": "791be8fe6523950a856955279e648242889f2201a53d0808bdbbabb669d0a74a"
+    },
+    {
+      "path": "stage-F/native-checks/meter_adc/erc.log",
+      "sha256": "b8610e0aac1cae71d03732a14ff138d53ec640fd3774906ad1f05b3fb002c898"
+    },
+    {
+      "path": "stage-F/native-checks/meter_adc/summary.json",
+      "sha256": "26abd88296a2d4053387952d79d79f16d774b5d7446e9d2e8a7d509f91a8be98"
+    },
+    {
+      "path": "stage-F/native-checks/meter_adc_four_layer/drc.json",
+      "sha256": "43ddbe2297ebea34af280e7560681fc1a2a99afdb213a8ae01df244adb5462fc"
+    },
+    {
+      "path": "stage-F/native-checks/meter_adc_four_layer/drc.log",
+      "sha256": "d14948a0e5b176749b9e15acd03c09b0298da26038d052b9fb2ad64c16459025"
+    },
+    {
+      "path": "stage-F/native-checks/meter_adc_four_layer/erc.json",
+      "sha256": "a2b4c8f8a42e005aa46a0874c2ef3b477201b123fde509e365749991faa5e4ae"
+    },
+    {
+      "path": "stage-F/native-checks/meter_adc_four_layer/erc.log",
+      "sha256": "9ea43209b9632cc6bb5d483336f65a3f9f03d7d26f4fbf93ac58d3f0aefb05bb"
+    },
+    {
+      "path": "stage-F/native-checks/meter_adc_four_layer/last-check-console.txt",
+      "sha256": "6a9a3562308fbf3d08d5ed5e9f3d326d93bdc3b2f7301578f716bee0115c932a"
+    },
+    {
+      "path": "stage-F/native-checks/meter_adc_four_layer/summary.json",
+      "sha256": "53836f86d9f32cf1515009082fdb92e269a2474b8f79300a7bef69db913d55a1"
+    },
+    {
+      "path": "stage-F/native-checks/summary.json",
+      "sha256": "3211c87527597921e146a91554611cb9b0a35be0a367c338d8d60012862632ee"
+    },
+    {
+      "path": "stage-F/panel_variants.py",
+      "sha256": "55ad3498bb912f1ad460ee2d6a1fc1e4e9013e5eb845b1b806def997e45556d7"
+    },
+    {
+      "path": "stage-F/place_board_references.py",
+      "sha256": "cd538a0fb2a50fb1bc41ab23b6dff67a951510bca10076e9347951993813f75e"
+    },
+    {
+      "path": "stage-F/power-alternatives.csv",
+      "sha256": "9546faf83838785ff05f87ccdbc230acf43ab58c1903bf171a0b822c86f7deb5"
+    },
+    {
+      "path": "stage-F/power-architecture.json",
+      "sha256": "0dcbf1ffd457915451a42f738fa274ddad21898253aa04e60752bc82106b1299"
+    },
+    {
+      "path": "stage-F/power-telemetry-test-results.txt",
+      "sha256": "4a950472e3359e8503e4b277269ecb325ee6dcf91f97a7ddd603467ad636a8eb"
+    },
+    {
+      "path": "stage-F/POWER-TELEMETRY.md",
+      "sha256": "6454f8a4e508c46c567685a5f3ffab9c8e641eeaac080cb973d40e02748727fe"
+    },
+    {
+      "path": "stage-F/power_architecture.py",
+      "sha256": "870642193dd7cf31316cc9630615d50d43cc5d5911572fb49ba211933c49c410"
+    },
+    {
+      "path": "stage-F/pr1-review.json",
+      "sha256": "04ff0aba3fbcf08b86bb18ebe7c5536fb106ee3001bd845a2e555aa2316ba022"
+    },
+    {
+      "path": "stage-F/pr1-ui-review.json",
+      "sha256": "6f625edfdefb9321063278b982895adfa513bf2112f8282ce5c14afd34c13a0e"
+    },
+    {
+      "path": "stage-F/pr3-browser-review.json",
+      "sha256": "27b568adc6eaa63310c8f2213506e3dd5dbabc8892467ac443bf8c00959039f9"
+    },
+    {
+      "path": "stage-F/prepare_adc_placement.py",
+      "sha256": "2bef3f3cb7beafb85db9b980b9cad8a9c26583bbddec831d907fb54460b0a1f8"
+    },
+    {
+      "path": "stage-F/prepare_native_board.py",
+      "sha256": "bfbd1972115a19e8733c14586350926e475dee9e855f7c251d7d7f413c662167"
+    },
+    {
+      "path": "stage-F/previews/fault_latch_DEVELOPMENT_REVIEW.png",
+      "sha256": "d0c6f15b086e9112c9005542090660d5f8acfad9f3cbdae638c2b35cc7ed67d8"
+    },
+    {
+      "path": "stage-F/previews/fault_latch_DEVELOPMENT_REVIEW.svg",
+      "sha256": "fe12eb52f7fdc4da7b13886fe0d93c97ed0b034fd98e10b6a5530c1deb9d67f5"
+    },
+    {
+      "path": "stage-F/previews/hmi_interface_DEVELOPMENT_REVIEW.png",
+      "sha256": "e57b31b103fa880d518ee01f6ad4a6698b7fc163ccd16a330fe3379376e290c8"
+    },
+    {
+      "path": "stage-F/previews/hmi_interface_DEVELOPMENT_REVIEW.svg",
+      "sha256": "b52a8996f1e3dce62e535b0845e104a2d90b9b90e748e255a7c21981cfde912a"
+    },
+    {
+      "path": "stage-F/previews/isolation_signal_DEVELOPMENT_REVIEW.png",
+      "sha256": "bd3364fad4fb10819c771bd2502cf81ea6cafd645998c6149c8df8a69946ce3f"
+    },
+    {
+      "path": "stage-F/previews/isolation_signal_DEVELOPMENT_REVIEW.svg",
+      "sha256": "7243f550e0e40899122d1ac34a2cb2635d58ed157554cf7cc2ef67fc248f5f77"
+    },
+    {
+      "path": "stage-F/previews/load_cc_DEVELOPMENT_REVIEW.png",
+      "sha256": "5533da3bf36480955afb27567b9b624c4516b3024280074a7239ac6723bb5f69"
+    },
+    {
+      "path": "stage-F/previews/load_cc_DEVELOPMENT_REVIEW.svg",
+      "sha256": "32cdcc10b8745c1381a4cbe156443faf91a4ddf77e593cedcd996ae8b7fb5a95"
+    },
+    {
+      "path": "stage-F/previews/load_monitor_DEVELOPMENT_REVIEW.png",
+      "sha256": "f39edf7d5b4da3362929aeb04c4db57943f2d95238160656fa587b7ac014a969"
+    },
+    {
+      "path": "stage-F/previews/load_monitor_DEVELOPMENT_REVIEW.svg",
+      "sha256": "a6da13050ba088feba6086108daeaa760c46eff9a0d7373c583bd9df534df202"
+    },
+    {
+      "path": "stage-F/previews/meter_adc_four_layer_DEVELOPMENT_REVIEW.png",
+      "sha256": "55e33719b67ccb0bdcdba5d6b4e4737371bfd3ae98091da34345bd674efff988"
+    },
+    {
+      "path": "stage-F/previews/meter_adc_four_layer_DEVELOPMENT_REVIEW.svg",
+      "sha256": "ada9e69cd16421d90db5075ba713342c3717cc896d9429fcc5ca2d973b00f67a"
+    },
+    {
+      "path": "stage-F/publication-checks/adc-router.log",
+      "sha256": "4644a8ecc4f6d19b9b4147e04aff0ffc01a276f604dcd790aa6ee65458efcefe"
+    },
+    {
+      "path": "stage-F/publication-checks/board-layouts.log",
+      "sha256": "59817ec4318de3b946ebfc13eec0b53acc5a21040368b2ec5d419b8018efaa2c"
+    },
+    {
+      "path": "stage-F/publication-checks/browser-evidence.log",
+      "sha256": "823fff2dad71b5fcd254de00822f5909637c4657551128e11a92b199a44500ce"
+    },
+    {
+      "path": "stage-F/publication-checks/fault-latch.log",
+      "sha256": "02aae420287bd056286d9ba8af199d7dc2fe589a110aba1294807108dbe09f8a"
+    },
+    {
+      "path": "stage-F/publication-checks/isolation-layout.log",
+      "sha256": "966b3e28de67a3612fbbfd0ffa868890d10412932c96954057eec53511089e0a"
+    },
+    {
+      "path": "stage-F/publication-checks/javascript-camera-acceptance-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "stage-F/publication-checks/javascript-camera-fixture-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "stage-F/publication-checks/javascript-evidence-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "stage-F/publication-checks/javascript-evidence.log",
+      "sha256": "b6013ee57bc10221d220904b9c1c37c33c5f5d10f2d7f4c99772d0e6eb5f8e44"
+    },
+    {
+      "path": "stage-F/publication-checks/javascript-selection.log",
+      "sha256": "a8d0b4234f3b298ddf900a1ed25558a68a2103105306f25b2e4805d4622c45e4"
+    },
+    {
+      "path": "stage-F/publication-checks/javascript-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "stage-F/publication-checks/load-limits.log",
+      "sha256": "aa52595b152f6458c5ab3de831d13c480927f2ed415d58ff687a10f8cad2b195"
+    },
+    {
+      "path": "stage-F/publication-checks/load-monitor.log",
+      "sha256": "38e15a18fee71dcd1e3813fe9e8e3f0620815244ae2dc65e2b789d01b594618e"
+    },
+    {
+      "path": "stage-F/publication-checks/load-power-layout.log",
+      "sha256": "6a0bdaa09c8f5865e81c7a5d26e1fc0fe726c099125e901411199ece24aee8cd"
+    },
+    {
+      "path": "stage-F/publication-checks/native-net-sync.log",
+      "sha256": "162e1a8b2ce6f23e900dcc82d6ad5e3bd32bc78aae1faa4df547c06e8fa355f0"
+    },
+    {
+      "path": "stage-F/publication-checks/panel-geometry.log",
+      "sha256": "07804e75cc98a381e588df884f14c4b23d7816f470dcb643883343b63dbbf55f"
+    },
+    {
+      "path": "stage-F/publication-checks/review-evidence.log",
+      "sha256": "22e50cb720cdc100f9221afdcb95fb7fe1b8b64d319a8f2cd8e0722e037c2c79"
+    },
+    {
+      "path": "stage-F/publication-checks/software.log",
+      "sha256": "41eb25e133e8b118ea3b31c6887282d9575b6f72caaa598934d1552db33188e7"
+    },
+    {
+      "path": "stage-F/publication-checks/summary.json",
+      "sha256": "9b9ceb0b897e0b787c247632334d65a68d342bf7344a7a35675ab18a748c80a6"
+    },
+    {
+      "path": "stage-F/README.md",
+      "sha256": "0f833ca1cbb6d14f57ac1b545cb8a03f6641d385a170b13c67d17f4f64353b7a"
+    },
+    {
+      "path": "stage-F/rebuild_load_power_layout.py",
+      "sha256": "0a3515ec1d44cf19afb4924a2b1b7a8641bdebab4da56231176803b2b90fe45d"
+    },
+    {
+      "path": "stage-F/refine_adc_analog_placement.py",
+      "sha256": "a0896aa2d2fce7c06f0018c5f45b6791fef7a0818fcef229b8c83e0b5e5c770d"
+    },
+    {
+      "path": "stage-F/refine_load_bypass.py",
+      "sha256": "70cd48394e8df1a7b582f131c4a7f1643fe4ed1b3c7ae77bb16285a86b078288"
+    },
+    {
+      "path": "stage-F/repair_return_planes.py",
+      "sha256": "435c968a8469eae11bc1dbeef0559fc41335afc017b859d117a85857ac3635fe"
+    },
+    {
+      "path": "stage-F/reroute_controller.py",
+      "sha256": "21da9beca4020724ce04e2f326648c7858097f88be779c124879db4e3ba8bb43"
+    },
+    {
+      "path": "stage-F/RESUME-2026-12-08.md",
+      "sha256": "bc3186e258bb4b3fbed3f0681010ee6aafd00eaccfa81772cdaa13702207171a"
+    },
+    {
+      "path": "stage-F/resume-test-results-2026-12-08.txt",
+      "sha256": "332add217412ba6c20aea16e355fce3777f6030c83dd511eced440205e005287"
+    },
+    {
+      "path": "stage-F/revise_fault_latch_values.py",
+      "sha256": "555b12da58745f8cfd39b1c4bc1711cadcec9f2a16450004096144eacba7600a"
+    },
+    {
+      "path": "stage-F/revise_load_threshold.py",
+      "sha256": "4bffaaad20992491308a45a253c3f5caaccba4a8da9ede4c86a7a97aa40dd739"
+    },
+    {
+      "path": "stage-F/ripup_adc_reference.py",
+      "sha256": "33f74f7cef3706fc01c6b94d589071f2c9288dd32ebaf58a0ef3411af920885c"
+    },
+    {
+      "path": "stage-F/route_adc_bypass.py",
+      "sha256": "dceb9f49982fbbff9632055f14ab200e6fb73e7603ccb70a0808d5af0b1a3500"
+    },
+    {
+      "path": "stage-F/route_adc_signals.py",
+      "sha256": "f4526f19e0b272df189786767470b3e2e9b3059f0b44f0e26b9c5aaecca3e45a"
+    },
+    {
+      "path": "stage-F/route_controller_returns.py",
+      "sha256": "7c253dd2dd9b605beb0d78ef36c95c0510e0a6030d672b4fff50827178835636"
+    },
+    {
+      "path": "stage-F/route_hmi.py",
+      "sha256": "8d773ee946b7c1256f1bdef4aa74ecc40440908e0af1c22914bdc22f5a6fbd15"
+    },
+    {
+      "path": "stage-F/save_checkpoint.py",
+      "sha256": "009ba2bb08557ff612ce2b2834d1003ae0a5c42cf11fe649c0694f5671402e41"
+    },
+    {
+      "path": "stage-F/sync_adc_evidence.py",
+      "sha256": "9986cd9f423198e924e093ffc2b5aa370a751e2627d116286c45643d2b8f7cd9"
+    },
+    {
+      "path": "stage-F/test_adc_router.py",
+      "sha256": "92a240593c0ac5df444ab39631357ba17974f53e591f802832b9f974d34a75dd"
+    },
+    {
+      "path": "stage-F/test_board_layouts.py",
+      "sha256": "6bebf5abba0f53672c52079bf67474463f2b3c821aac29700ebda50cdcc4019c"
+    },
+    {
+      "path": "stage-F/test_browser_evidence.py",
+      "sha256": "a56ee321f2d28561f4daec84dd38b2822c8a20aece50928ebc10767822fd1536"
+    },
+    {
+      "path": "stage-F/test_fault_latch.py",
+      "sha256": "5144b997152f55cfbcc72c3f0d5bbfdf4bca8cd6703ea027f6627923001098f6"
+    },
+    {
+      "path": "stage-F/test_isolation_layout.py",
+      "sha256": "622b846130034b0445228e4adbba0556e51cb5cd1b1fff1d3c955e7f38cc596b"
+    },
+    {
+      "path": "stage-F/test_load_limits.py",
+      "sha256": "4233395674bf734ef23a8d65fd1bd94b058aade730fdb6a0a345c7fc171bc2a7"
+    },
+    {
+      "path": "stage-F/test_load_monitor.py",
+      "sha256": "78235072aafe048c06d77176ae89f0bd170df4546ac54fc3465506ce482c924e"
+    },
+    {
+      "path": "stage-F/test_load_power_layout.py",
+      "sha256": "ef3d5f69dae98561d0588452a230c569419774d3ee47fe735908e5d1b8a2d0fc"
+    },
+    {
+      "path": "stage-F/test_native_net_sync.py",
+      "sha256": "d390a5662184cc1a228c65c44d7e8f1a77c0ee7bc6e7277261d4d0e7543e3460"
+    },
+    {
+      "path": "stage-F/test_panel_geometry.py",
+      "sha256": "3664ef8fdaa7028bacce81b4bf7d10328cfd9d9247ee397f2c2df5797cf68f7a"
+    },
+    {
+      "path": "stage-F/test_review_evidence.py",
+      "sha256": "4ab91579210d2b87aa30df6a547ffb8f989a6354b666bc80b4c454f4a6c2a157"
+    },
+    {
+      "path": "stage-F/trim_load_monitor.py",
+      "sha256": "423795689f094c91f42d31ed3d858702302036860d9faa787ca8a1048e6d05d3"
+    },
+    {
+      "path": "stage-F/update_interface.py",
+      "sha256": "d79017a9ab62c35d97585f459bd17a3b31b05f50e02685ab6e36958c8d6881d1"
+    },
+    {
+      "path": "stage-F/validate_publication.py",
+      "sha256": "8e9bfaa7bd084fcf4436b3a2bf61e5a1e6a05ea4b0b364f143df883d27c16987"
+    },
+    {
+      "path": "stage-F/verify_review.py",
+      "sha256": "877bd2f555cc0d3ce821ffb3bb80e646ff0b9c0904193ba8fb8c5ebb5a5a5e06"
+    },
+    {
+      "path": "software/car_decode.py",
+      "sha256": "e0f08b4ba6d9e1cf759580ba3d623c976454ba65fc993a064480d402ecf73ea2"
+    },
+    {
+      "path": "software/car_demo.py",
+      "sha256": "63e237711735341e2a9a2965bd0ccdcf55576a1d4bcc5bd8d30b17575615c21e"
+    },
+    {
+      "path": "software/car_isotp.py",
+      "sha256": "deaeb55e32c66e81178344dc372b30a94c9e4ed63ad299edcc71ae7a49d1bdd2"
+    },
+    {
+      "path": "software/car_offline.py",
+      "sha256": "8eebb821d9969e6240f4282c9253495d6bae05c6c03de62a2be3878c9ca06c23"
+    },
+    {
+      "path": "software/car_pid_reference.json",
+      "sha256": "4dd482b105b5cdf0a90c82c7a461f6401f1626f16b941d870244ed68df32339e"
+    },
+    {
+      "path": "software/car_session.py",
+      "sha256": "1d710ec8db307e99fb95172683a3969bb48933fb95ca1d3017ab382a9b107b64"
+    },
+    {
+      "path": "software/case_workspace.py",
+      "sha256": "26ad29209f07b922df011b9bd133560db206851a5e03675e06fa2295d7265d98"
+    },
+    {
+      "path": "software/control_model.py",
+      "sha256": "0ffea7427fd46ff6bf3a2f9632ea20ffb2b8dce3c13b653920938749f15b66e8"
+    },
+    {
+      "path": "software/COOLING-INTEGRATION.md",
+      "sha256": "234c45cc6c1ce22a024a577b5cca2e5908ebe778a96fd575e1cd65d531594388"
+    },
+    {
+      "path": "software/cooling_policy.py",
+      "sha256": "85f44a9e65de4b0d4e784048c7fdbe007f5867a187f78ec64066342d0e1c2f0d"
+    },
+    {
+      "path": "software/demo-measurements.jsonl",
+      "sha256": "0552e306774d3918f4ef5d521277076312b2601ffc02fa44f24f8ae5a1394660"
+    },
+    {
+      "path": "software/dps_supply.py",
+      "sha256": "30b4edc62ea283e3a9a003d1f094696120d1811373604a3e206fed6b9f246307"
+    },
+    {
+      "path": "software/instrument_services.py",
+      "sha256": "37a82ea8b915689c9dfd4d5f7634c7b6f1bc124ba278bf651107fd2c6f66226d"
+    },
+    {
+      "path": "software/learning.py",
+      "sha256": "b0dceb18df6224f814b6246179187038c2ab69beb5fc970240b5ef830db418cb"
+    },
+    {
+      "path": "software/measurement_math.py",
+      "sha256": "c09a122350943975718514eff9d57905063e133ce2154aecbb065fc4eeafd81a"
+    },
+    {
+      "path": "software/panel_link.py",
+      "sha256": "d01bb1c15d970651e28445febd7318f2c64ea399c01cb3d70ddd6e95e5dcf2c1"
+    },
+    {
+      "path": "software/photos.py",
+      "sha256": "000abcb09d408e69ed9de3415641048c89708eca3cc1ec702fa0a3f15949ebbb"
+    },
+    {
+      "path": "software/planning.py",
+      "sha256": "5f2b69d952d27cec9d3ae8e2d3a75d05a31719d5ba45498fdfb14cb1a37c49fc"
+    },
+    {
+      "path": "software/power_routing.py",
+      "sha256": "01f87cef2df6f3a81b350d8c5fdd8134fb4145f8fe06090075fc73a9afc34246"
+    },
+    {
+      "path": "software/power_telemetry.py",
+      "sha256": "73bd80227da4387a1907937f98980d55979d3f377898f3f86f7df383c13e973d"
+    },
+    {
+      "path": "software/qualification.py",
+      "sha256": "de260089ba75849c80e1e26479ac3fdff49735ae18617625eee8447c1f7cc6da"
+    },
+    {
+      "path": "software/README.md",
+      "sha256": "29ecd19489ca645b26157d57cca4a4b50a9aa3f1ddd8455e7a907b0f62fb5ee8"
+    },
+    {
+      "path": "software/session_engine.py",
+      "sha256": "aa78382dd5ce3684823508743249a23adf5d46214558abcaab65dc93f09cb9c4"
+    },
+    {
+      "path": "software/test_car_stage0.py",
+      "sha256": "0b98d7bea55d4ddcce55972d0f24fb0a7c8f2f2ec84cd08690617b3ac79107a4"
+    },
+    {
+      "path": "software/test_cooling_policy.py",
+      "sha256": "3720082b1450e47409f783b4f6fb525c9eca2a3f22a6643032be7d849a8ad92b"
+    },
+    {
+      "path": "software/test_dual_mode.py",
+      "sha256": "ddec0cccb8cbd4d0fc98e34aa614f2f87800c9803c2b39afc6205aadfdbf4cb2"
+    },
+    {
+      "path": "software/test_instrument_services.py",
+      "sha256": "6b57722c11214146a4f77bb1cfbeed0c185c5b9187eb8c994582c9cdd10e3aef"
+    },
+    {
+      "path": "software/test_power_routing.py",
+      "sha256": "614d378d1babfb6f4fdab04d7ff9f8aefacda92168580aa23042f9d212d0aea3"
+    },
+    {
+      "path": "software/test_power_telemetry.py",
+      "sha256": "66227b7eea4db1792624e1aee94a64ea3dc2363b388936bee21d1a5bcedb8fad"
+    },
+    {
+      "path": "software/test_qualification.py",
+      "sha256": "4d0cffbefadf860ba229b989f4b15ebfdfef4ad249347774be2d43f2ebd01cc1"
+    },
+    {
+      "path": "software/test_resume_hmi.py",
+      "sha256": "e623f6ef3ef90050f23eb7060e9d1748ef1f885b5ae551300b3b4c15a2df27f7"
+    },
+    {
+      "path": "software/test_stage_d.py",
+      "sha256": "a2ee6a5ed2937c524e2d414680a81d594fa03c56bbbcb3163a13f939034ef02e"
+    },
+    {
+      "path": "software/test_stage_f.py",
+      "sha256": "16a93ef1517c73c57164253038d05c80976f7b167f57ffbec0dd655930877e51"
+    },
+    {
+      "path": "software/test_supply_panel_f.py",
+      "sha256": "c083d42d1ba5c2c063398bbdbec12cfc2228fe09cc42aacd38a8615364cf734b"
+    },
+    {
+      "path": "software/test_transports.py",
+      "sha256": "f7b4483f94c02f92c9e35092caba8af92f4ee027b0762a00f6346df4eefd7f45"
+    },
+    {
+      "path": "software/test_visual_evidence.py",
+      "sha256": "5b03e417841fe4cd67b91c95dd4271be19d4d256e84a78a190d6b5a1a34c3e4a"
+    },
+    {
+      "path": "software/test_workstation.py",
+      "sha256": "7fff7be4bfba9d09b92af9ea020e8546596b9c0fa2c294e0c32ecbde277515bd"
+    },
+    {
+      "path": "software/transports.py",
+      "sha256": "91a8215248a25270683f57149a6d9924841a82b03bce49b87fafa46515b792a8"
+    },
+    {
+      "path": "software/visual/app.js",
+      "sha256": "431293b2b26db7780bde9069e423f215e44db41e796bb94f2b86c60a9b0c9b35"
+    },
+    {
+      "path": "software/visual/browser_checks/evidence_checks.js",
+      "sha256": "ae33f737d8bf1bfb1e0b50bf31596e99a03270e3133c126f28b4958b799fa197"
+    },
+    {
+      "path": "software/visual/browser_checks/evidence_setup.js",
+      "sha256": "6ae575032508faa1ad912b8f8d4c4825c3d63c252c2ad8c06c1549bf08bf351d"
+    },
+    {
+      "path": "software/visual/evidence.js",
+      "sha256": "55813ca58b1fae7bf72059248e873a7dd34fecee011ef858219e64d9c59e544c"
+    },
+    {
+      "path": "software/visual/index.html",
+      "sha256": "9bfad0b40ec8514f25eb161fb8065f8752285b7277eb26fd7162ccde50f59d94"
+    },
+    {
+      "path": "software/visual/test_evidence.cjs",
+      "sha256": "291657a7c2193dbc25a7f92f8c26034419c29ba6e31747d1065bc98f77e65e43"
+    },
+    {
+      "path": "software/visual/test_selection.cjs",
+      "sha256": "0baaba77301af9e0f1378598fc28ae9b6bc45cde05d99e28706f39ff6c54e32a"
+    },
+    {
+      "path": "software/VISUAL-EVIDENCE-ISSUES.md",
+      "sha256": "0eb498751b5c3248c5e28401341bde18963580876fd42f1b6761fe6b2b90314e"
+    },
+    {
+      "path": "software/VISUAL-EVIDENCE.md",
+      "sha256": "79e035a1728303bb2c98886d3f0b79d02caa156f714e961f34fe9914f22429ab"
+    },
+    {
+      "path": "software/visual_app.py",
+      "sha256": "09aa0215034beb3350312649fa1409fe9e78c715837502c4f62dce46444089bc"
+    },
+    {
+      "path": "software/workstation.py",
+      "sha256": "6ac593bcf192115f73aa8854262ff9acc69d29a2831553726b0fdc70aeb2352e"
+    },
+    {
+      "path": "firmware/guard_console/guard_console.ino",
+      "sha256": "598516ddb53910d8efb4ce8f43e05c4f018037f90971178632f0ef48aef810f7"
+    },
+    {
+      "path": "firmware/hmi_console/DEPENDENCIES.md",
+      "sha256": "205c98335cd3e044b799bb9a3a2e41d4ad62801b6e5f3d98b23ae93444d31790"
+    },
+    {
+      "path": "firmware/hmi_console/hmi_console.ino",
+      "sha256": "274fcfd7794813fa307fdb6762b7f0f74b02b0604b9377024e53fb1810c423dd"
+    },
+    {
+      "path": "firmware/README.md",
+      "sha256": "dd9ddf26f2798789e16b77a93cf0218eac0cf8f91f07d59a6cbf89ebf8dbb070"
+    },
+    {
+      "path": "car-module/AUDIT-NOTES.md",
+      "sha256": "a32957a1c54f6b105a2faa781bb85be432ea536551d039397c51edd51d5ebd9e"
+    },
+    {
+      "path": "car-module/coverage/cars.csv",
+      "sha256": "86f514f389b9ccbacb2a2f1342a2f84f457813c17e52f94f1bc3d17d97931760"
+    },
+    {
+      "path": "car-module/coverage/README.md",
+      "sha256": "28d04ab3e22360852af292acfaead9a86c6b2ff13ec4b69dd7d80b3791746428"
+    },
+    {
+      "path": "car-module/evidence/car-tests-rebased.log",
+      "sha256": "38c3378ad98797beca9e729a802bbe87df41470511b51ec45d352b0ce081c083"
+    },
+    {
+      "path": "car-module/evidence/pr4-before-fix.log",
+      "sha256": "9d089286555aaf651143af79f93d637b6c055c5af5228eca8ecbb832ffabe2ec"
+    },
+    {
+      "path": "car-module/evidence/pr4-car-tests.log",
+      "sha256": "4812ab38aca61ce639a1d758025630ec9c4ba43be8b103e5b108a38442e2c7bd"
+    },
+    {
+      "path": "car-module/evidence/stage0-demo/demo.json",
+      "sha256": "6fa8e49bada0b6003d0837e902a7aed33116e09706d250e896b7185cbe321b74"
+    },
+    {
+      "path": "car-module/evidence/stage0-demo/observations.jsonl",
+      "sha256": "a743da1c1a2d21f77350dff53c0c8da036b727ef6942c842d7154afaf0cfe0e9"
+    },
+    {
+      "path": "car-module/evidence/verification.json",
+      "sha256": "b1906bc6f1e2e2b644068c38fb4212b1638382cbfc9d9fb39807e2c090761157"
+    },
+    {
+      "path": "car-module/README.md",
+      "sha256": "d84f55c0b452f006edd84e9f0ac4afeae3261639177d52c4680ba91c20054c2f"
+    },
+    {
+      "path": "car-module/STAGE-0.md",
+      "sha256": "c9bb7ef8613ee8991dd5159b1b64629d312263a9c51557fb35c3ebd1a331a1a1"
+    }
+  ]
+}

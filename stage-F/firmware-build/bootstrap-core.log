@@ -1,0 +1,122 @@
+Downloading packages...
+
+esp32:xtensa-esp32-elf-gcc@esp-2021r2-patch5-8.4.0 0 B / 116.20 MiB    0.00%
+esp32:xtensa-esp32-elf-gcc@esp-2021r2-patch5-8.4.0 0 B / 116.20 MiB    0.00%
+esp32:xtensa-esp32-elf-gcc@esp-2021r2-patch5-8.4.0 19.77 MiB / 116.20 MiB   17.02% 00m01s
+esp32:xtensa-esp32-elf-gcc@esp-2021r2-patch5-8.4.0 42.00 MiB / 116.20 MiB   36.14% 00m01s
+esp32:xtensa-esp32-elf-gcc@esp-2021r2-patch5-8.4.0 65.80 MiB / 116.20 MiB   56.63%
+esp32:xtensa-esp32-elf-gcc@esp-2021r2-patch5-8.4.0 89.98 MiB / 116.20 MiB   77.43%
+esp32:xtensa-esp32-elf-gcc@esp-2021r2-patch5-8.4.0 89.98 MiB / 116.20 MiB   77.43%
+esp32:xtensa-esp32-elf-gcc@esp-2021r2-patch5-8.4.0 downloaded
+
+esp32:xtensa-esp32s2-elf-gcc@esp-2021r2-patch5-8.4.0 0 B / 81.61 MiB    0.00%
+esp32:xtensa-esp32s2-elf-gcc@esp-2021r2-patch5-8.4.0 0 B / 81.61 MiB    0.00%
+esp32:xtensa-esp32s2-elf-gcc@esp-2021r2-patch5-8.4.0 24.17 MiB / 81.61 MiB   29.61%
+esp32:xtensa-esp32s2-elf-gcc@esp-2021r2-patch5-8.4.0 46.81 MiB / 81.61 MiB   57.36%
+esp32:xtensa-esp32s2-elf-gcc@esp-2021r2-patch5-8.4.0 71.17 MiB / 81.61 MiB   87.21%
+esp32:xtensa-esp32s2-elf-gcc@esp-2021r2-patch5-8.4.0 downloaded
+
+esp32:xtensa-esp32s3-elf-gcc@esp-2021r2-patch5-8.4.0 0 B / 82.04 MiB    0.00%
+esp32:xtensa-esp32s3-elf-gcc@esp-2021r2-patch5-8.4.0 0 B / 82.04 MiB    0.00%
+esp32:xtensa-esp32s3-elf-gcc@esp-2021r2-patch5-8.4.0 23.37 MiB / 82.04 MiB   28.49%
+esp32:xtensa-esp32s3-elf-gcc@esp-2021r2-patch5-8.4.0 48.41 MiB / 82.04 MiB   59.01%
+esp32:xtensa-esp32s3-elf-gcc@esp-2021r2-patch5-8.4.0 71.78 MiB / 82.04 MiB   87.50%
+esp32:xtensa-esp32s3-elf-gcc@esp-2021r2-patch5-8.4.0 downloaded
+
+esp32:xtensa-esp-elf-gdb@11.2_20220823 0 B / 23.97 MiB    0.00%
+esp32:xtensa-esp-elf-gdb@11.2_20220823 0 B / 23.97 MiB    0.00%
+esp32:xtensa-esp-elf-gdb@11.2_20220823 downloaded
+
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 0 B / 247.68 MiB    0.00%
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 0 B / 247.68 MiB    0.00%
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 24.95 MiB / 247.68 MiB   10.07% 00m03s
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 47.78 MiB / 247.68 MiB   19.29% 00m02s
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 70.65 MiB / 247.68 MiB   28.52% 00m01s
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 94.56 MiB / 247.68 MiB   38.18% 00m01s
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 94.56 MiB / 247.68 MiB   38.18% 00m01s
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 117.93 MiB / 247.68 MiB   47.61% 00m01s
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 141.12 MiB / 247.68 MiB   56.98% 00m01s
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 165.07 MiB / 247.68 MiB   66.65%
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 188.68 MiB / 247.68 MiB   76.18%
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 188.68 MiB / 247.68 MiB   76.18%
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 207.46 MiB / 247.68 MiB   83.76%
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 222.70 MiB / 247.68 MiB   89.91%
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 238.65 MiB / 247.68 MiB   96.35%
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 downloaded
+
+esp32:riscv32-esp-elf-gdb@11.2_20220823 0 B / 23.65 MiB    0.00%
+esp32:riscv32-esp-elf-gdb@11.2_20220823 0 B / 23.65 MiB    0.00%
+esp32:riscv32-esp-elf-gdb@11.2_20220823 downloaded
+
+esp32:openocd-esp32@v0.12.0-esp32-20230921 0 B / 2.58 MiB    0.00%
+esp32:openocd-esp32@v0.12.0-esp32-20230921 downloaded
+
+esp32:esptool_py@4.5.1 0 B / 6.33 MiB    0.00%
+esp32:esptool_py@4.5.1 downloaded
+
+esp32:mkspiffs@0.2.3 0 B / 243.95 KiB    0.00%
+esp32:mkspiffs@0.2.3 downloaded
+
+esp32:mklittlefs@3.0.0-gnu12-dc7f933 0 B / 337.04 KiB    0.00%
+esp32:mklittlefs@3.0.0-gnu12-dc7f933 downloaded
+
+arduino:dfu-util@0.11.0-arduino5 0 B / 557.95 KiB    0.00%
+arduino:dfu-util@0.11.0-arduino5 downloaded
+
+esp32:esp32@2.0.17 0 B / 242.86 MiB    0.00%
+esp32:esp32@2.0.17 0 B / 242.86 MiB    0.00%
+esp32:esp32@2.0.17 16.86 MiB / 242.86 MiB    6.94% 00m05s
+esp32:esp32@2.0.17 32.78 MiB / 242.86 MiB   13.50% 00m03s
+esp32:esp32@2.0.17 50.50 MiB / 242.86 MiB   20.79% 00m03s
+esp32:esp32@2.0.17 67.69 MiB / 242.86 MiB   27.87% 00m02s
+esp32:esp32@2.0.17 67.69 MiB / 242.86 MiB   27.87% 00m02s
+esp32:esp32@2.0.17 85.84 MiB / 242.86 MiB   35.34% 00m02s
+esp32:esp32@2.0.17 102.86 MiB / 242.86 MiB   42.35% 00m02s
+esp32:esp32@2.0.17 118.85 MiB / 242.86 MiB   48.94% 00m01s
+esp32:esp32@2.0.17 137.21 MiB / 242.86 MiB   56.50% 00m01s
+esp32:esp32@2.0.17 137.21 MiB / 242.86 MiB   56.50% 00m01s
+esp32:esp32@2.0.17 154.11 MiB / 242.86 MiB   63.46% 00m01s
+esp32:esp32@2.0.17 172.14 MiB / 242.86 MiB   70.88% 00m01s
+esp32:esp32@2.0.17 189.13 MiB / 242.86 MiB   77.88%
+esp32:esp32@2.0.17 207.26 MiB / 242.86 MiB   85.34%
+esp32:esp32@2.0.17 207.26 MiB / 242.86 MiB   85.34%
+esp32:esp32@2.0.17 215.25 MiB / 242.86 MiB   88.63%
+esp32:esp32@2.0.17 215.25 MiB / 242.86 MiB   88.63%
+esp32:esp32@2.0.17 232.17 MiB / 242.86 MiB   95.60%
+esp32:esp32@2.0.17 downloaded
+Installing esp32:xtensa-esp32-elf-gcc@esp-2021r2-patch5-8.4.0...
+Skipping tool configuration....
+esp32:xtensa-esp32-elf-gcc@esp-2021r2-patch5-8.4.0 installed
+Installing esp32:xtensa-esp32s2-elf-gcc@esp-2021r2-patch5-8.4.0...
+Skipping tool configuration....
+esp32:xtensa-esp32s2-elf-gcc@esp-2021r2-patch5-8.4.0 installed
+Installing esp32:xtensa-esp32s3-elf-gcc@esp-2021r2-patch5-8.4.0...
+Skipping tool configuration....
+esp32:xtensa-esp32s3-elf-gcc@esp-2021r2-patch5-8.4.0 installed
+Installing esp32:xtensa-esp-elf-gdb@11.2_20220823...
+Skipping tool configuration....
+esp32:xtensa-esp-elf-gdb@11.2_20220823 installed
+Installing esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0...
+Skipping tool configuration....
+esp32:riscv32-esp-elf-gcc@esp-2021r2-patch5-8.4.0 installed
+Installing esp32:riscv32-esp-elf-gdb@11.2_20220823...
+Skipping tool configuration....
+esp32:riscv32-esp-elf-gdb@11.2_20220823 installed
+Installing esp32:openocd-esp32@v0.12.0-esp32-20230921...
+Skipping tool configuration....
+esp32:openocd-esp32@v0.12.0-esp32-20230921 installed
+Installing esp32:esptool_py@4.5.1...
+Skipping tool configuration....
+esp32:esptool_py@4.5.1 installed
+Installing esp32:mkspiffs@0.2.3...
+Skipping tool configuration....
+esp32:mkspiffs@0.2.3 installed
+Installing esp32:mklittlefs@3.0.0-gnu12-dc7f933...
+Skipping tool configuration....
+esp32:mklittlefs@3.0.0-gnu12-dc7f933 installed
+Installing arduino:dfu-util@0.11.0-arduino5...
+Skipping tool configuration....
+arduino:dfu-util@0.11.0-arduino5 installed
+Installing platform esp32:esp32@2.0.17...
+Skipping platform configuration....
+Platform esp32:esp32@2.0.17 installed

@@ -1,0 +1,676 @@
+{
+  "board": "isolation_signal",
+  "placed_components": 12,
+  "pads": 66,
+  "local_connections_routed": 19,
+  "connection_tree_edges": 47,
+  "uncompleted_tree_edges": 28,
+  "KiCad_ERC_DRC_run": false,
+  "routing_status": "PARTIAL_NOT_RELEASED",
+  "fabrication_released": false,
+  "pad_records": [
+    {
+      "ref": "U1",
+      "pin": 1,
+      "x": 49.35,
+      "y": 17.555,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "U1",
+      "pin": 2,
+      "x": 49.35,
+      "y": 18.825,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "U1",
+      "pin": 3,
+      "x": 49.35,
+      "y": 20.095,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "SPI_SCLK_C",
+      "through": false
+    },
+    {
+      "ref": "U1",
+      "pin": 4,
+      "x": 49.35,
+      "y": 21.365,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "SPI_MOSI_C",
+      "through": false
+    },
+    {
+      "ref": "U1",
+      "pin": 5,
+      "x": 49.35,
+      "y": 22.634999999999998,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "ADC_CS_C",
+      "through": false
+    },
+    {
+      "ref": "U1",
+      "pin": 6,
+      "x": 49.35,
+      "y": 23.905,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "SPI_MISO_C",
+      "through": false
+    },
+    {
+      "ref": "U1",
+      "pin": 7,
+      "x": 49.35,
+      "y": 25.175,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "U1",
+      "pin": 8,
+      "x": 49.35,
+      "y": 26.445,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "U1",
+      "pin": 9,
+      "x": 58.65,
+      "y": 26.445,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "METER_0",
+      "through": false
+    },
+    {
+      "ref": "U1",
+      "pin": 10,
+      "x": 58.65,
+      "y": 25.175,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "METER_3V3",
+      "through": false
+    },
+    {
+      "ref": "U1",
+      "pin": 11,
+      "x": 58.65,
+      "y": 23.905,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "SPI_MISO_M",
+      "through": false
+    },
+    {
+      "ref": "U1",
+      "pin": 12,
+      "x": 58.65,
+      "y": 22.635,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "ADC_CS_M",
+      "through": false
+    },
+    {
+      "ref": "U1",
+      "pin": 13,
+      "x": 58.65,
+      "y": 21.365000000000002,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "SPI_MOSI_M",
+      "through": false
+    },
+    {
+      "ref": "U1",
+      "pin": 14,
+      "x": 58.65,
+      "y": 20.095,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "SPI_SCLK_M",
+      "through": false
+    },
+    {
+      "ref": "U1",
+      "pin": 15,
+      "x": 58.65,
+      "y": 18.825,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "METER_0",
+      "through": false
+    },
+    {
+      "ref": "U1",
+      "pin": 16,
+      "x": 58.65,
+      "y": 17.555,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "METER_3V3",
+      "through": false
+    },
+    {
+      "ref": "C1C1",
+      "pin": 1,
+      "x": 41.05,
+      "y": 15,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "C1C1",
+      "pin": 2,
+      "x": 42.95,
+      "y": 15,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "C1C2",
+      "pin": 1,
+      "x": 41.05,
+      "y": 30,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "C1C2",
+      "pin": 2,
+      "x": 42.95,
+      "y": 30,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "C1M1",
+      "pin": 1,
+      "x": 65.05,
+      "y": 15,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "METER_3V3",
+      "through": false
+    },
+    {
+      "ref": "C1M1",
+      "pin": 2,
+      "x": 66.95,
+      "y": 15,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "METER_0",
+      "through": false
+    },
+    {
+      "ref": "C1M2",
+      "pin": 1,
+      "x": 65.05,
+      "y": 30,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "METER_3V3",
+      "through": false
+    },
+    {
+      "ref": "C1M2",
+      "pin": 2,
+      "x": 66.95,
+      "y": 30,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "METER_0",
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 1,
+      "x": 49.35,
+      "y": 53.555,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 2,
+      "x": 49.35,
+      "y": 54.825,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 3,
+      "x": 49.35,
+      "y": 56.095,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "ADC_RESET_C",
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 4,
+      "x": 49.35,
+      "y": 57.365,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "ADC_START_C",
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 5,
+      "x": 49.35,
+      "y": 58.635,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 6,
+      "x": 49.35,
+      "y": 59.905,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "ADC_DRDY_C",
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 7,
+      "x": 49.35,
+      "y": 61.175,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 8,
+      "x": 49.35,
+      "y": 62.445,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 9,
+      "x": 58.65,
+      "y": 62.445,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "METER_0",
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 10,
+      "x": 58.65,
+      "y": 61.175,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "METER_3V3",
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 11,
+      "x": 58.65,
+      "y": 59.905,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "ADC_DRDY_M",
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 12,
+      "x": 58.65,
+      "y": 58.635,
+      "w": 1.5,
+      "h": 0.6,
+      "net": null,
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 13,
+      "x": 58.65,
+      "y": 57.365,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "ADC_START_M",
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 14,
+      "x": 58.65,
+      "y": 56.095,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "ADC_RESET_M",
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 15,
+      "x": 58.65,
+      "y": 54.825,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "METER_0",
+      "through": false
+    },
+    {
+      "ref": "U2",
+      "pin": 16,
+      "x": 58.65,
+      "y": 53.555,
+      "w": 1.5,
+      "h": 0.6,
+      "net": "METER_3V3",
+      "through": false
+    },
+    {
+      "ref": "C2C1",
+      "pin": 1,
+      "x": 41.05,
+      "y": 51,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "C2C1",
+      "pin": 2,
+      "x": 42.95,
+      "y": 51,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "C2C2",
+      "pin": 1,
+      "x": 41.05,
+      "y": 66,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "C2C2",
+      "pin": 2,
+      "x": 42.95,
+      "y": 66,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "C2M1",
+      "pin": 1,
+      "x": 65.05,
+      "y": 51,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "METER_3V3",
+      "through": false
+    },
+    {
+      "ref": "C2M1",
+      "pin": 2,
+      "x": 66.95,
+      "y": 51,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "METER_0",
+      "through": false
+    },
+    {
+      "ref": "C2M2",
+      "pin": 1,
+      "x": 65.05,
+      "y": 66,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "METER_3V3",
+      "through": false
+    },
+    {
+      "ref": "C2M2",
+      "pin": 2,
+      "x": 66.95,
+      "y": 66,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "METER_0",
+      "through": false
+    },
+    {
+      "ref": "J1",
+      "pin": 1,
+      "x": 15,
+      "y": 25.0,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "CTRL_3V3",
+      "through": true
+    },
+    {
+      "ref": "J1",
+      "pin": 2,
+      "x": 15,
+      "y": 27.54,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "CTRL_0",
+      "through": true
+    },
+    {
+      "ref": "J1",
+      "pin": 3,
+      "x": 15,
+      "y": 30.08,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "SPI_SCLK_C",
+      "through": true
+    },
+    {
+      "ref": "J1",
+      "pin": 4,
+      "x": 15,
+      "y": 32.62,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "SPI_MOSI_C",
+      "through": true
+    },
+    {
+      "ref": "J1",
+      "pin": 5,
+      "x": 15,
+      "y": 35.16,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "SPI_MISO_C",
+      "through": true
+    },
+    {
+      "ref": "J1",
+      "pin": 6,
+      "x": 15,
+      "y": 37.7,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "ADC_CS_C",
+      "through": true
+    },
+    {
+      "ref": "J1",
+      "pin": 7,
+      "x": 15,
+      "y": 40.24,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "ADC_DRDY_C",
+      "through": true
+    },
+    {
+      "ref": "J1",
+      "pin": 8,
+      "x": 15,
+      "y": 42.78,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "ADC_RESET_C",
+      "through": true
+    },
+    {
+      "ref": "J1",
+      "pin": 9,
+      "x": 15,
+      "y": 45.32,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "ADC_START_C",
+      "through": true
+    },
+    {
+      "ref": "J2",
+      "pin": 1,
+      "x": 95,
+      "y": 25.0,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "METER_3V3",
+      "through": true
+    },
+    {
+      "ref": "J2",
+      "pin": 2,
+      "x": 95,
+      "y": 27.54,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "METER_0",
+      "through": true
+    },
+    {
+      "ref": "J2",
+      "pin": 3,
+      "x": 95,
+      "y": 30.08,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "SPI_SCLK_M",
+      "through": true
+    },
+    {
+      "ref": "J2",
+      "pin": 4,
+      "x": 95,
+      "y": 32.62,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "SPI_MOSI_M",
+      "through": true
+    },
+    {
+      "ref": "J2",
+      "pin": 5,
+      "x": 95,
+      "y": 35.16,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "SPI_MISO_M",
+      "through": true
+    },
+    {
+      "ref": "J2",
+      "pin": 6,
+      "x": 95,
+      "y": 37.7,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "ADC_CS_M",
+      "through": true
+    },
+    {
+      "ref": "J2",
+      "pin": 7,
+      "x": 95,
+      "y": 40.24,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "ADC_DRDY_M",
+      "through": true
+    },
+    {
+      "ref": "J2",
+      "pin": 8,
+      "x": 95,
+      "y": 42.78,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "ADC_RESET_M",
+      "through": true
+    },
+    {
+      "ref": "J2",
+      "pin": 9,
+      "x": 95,
+      "y": 45.32,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "ADC_START_M",
+      "through": true
+    }
+  ],
+  "status": "UNQUALIFIED_SIGNAL_BARRIER_ONLY_NO_ISOLATED_POWER",
+  "system_working_voltage_rating": "BLOCKED_PENDING_BARRIER_AND_POWER_REVIEW",
+  "adapter_harness_required": true
+}

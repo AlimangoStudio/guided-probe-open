@@ -1,0 +1,77 @@
+(footprint "Q1_TO247"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "Q1"
+		(at 0 -2.5 0)
+		(layer "F.SilkS")
+		(uuid "ec7cfcd2-a531-4d30-a1b2-f379076f95cf")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "IXTH30N60L2"
+		(at 0 2.5 0)
+		(layer "F.Fab")
+		(uuid "8ed8c5d2-c356-4eda-83ab-26058bdfe59d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0c7dd251-3278-4c15-b75b-70c58a073303")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8d8f9f45-123f-4875-9387-7b6a92c8e1ea")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "1" thru_hole circle
+		(at -5.45 0)
+		(size 3 3)
+		(drill 1.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "8a56440d-1d06-4822-beb0-7986834a69e8")
+	)
+	(pad "2" thru_hole circle
+		(at 0 0)
+		(size 3 3)
+		(drill 1.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "813ffe9d-4b39-4605-a884-ba0702a22c52")
+	)
+	(pad "3" thru_hole circle
+		(at 5.45 0)
+		(size 3 3)
+		(drill 1.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b1105f71-e29f-4aa2-bc3e-028f370a3dee")
+	)
+	(embedded_fonts no)
+)

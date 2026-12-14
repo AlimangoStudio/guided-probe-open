@@ -1,0 +1,21 @@
+{
+  "revision": "C-development",
+  "units": "mm",
+  "release": {"fabrication_authorized": false, "electrical_safety_complete": false, "physical_fit_verified": false, "thermal_qualification_complete": false},
+  "controller": {"width": 140, "depth": 100, "thickness": 1.6, "hole_inset": 5, "mount_diameter": 3.2},
+  "meter_adc": {"width": 100, "depth": 80, "thickness": 1.6, "hole_inset": 5, "mount_diameter": 3.2},
+  "load_cc": {"width": 140, "depth": 90, "thickness": 1.6, "hole_inset": 5, "mount_diameter": 3.2},
+  "enclosure": {"width": 360, "depth": 280, "height": 125, "wall": 3, "floor": 4, "lid": 3, "panel_thickness": 3, "panel_clearance": 0.4, "partition_x": 190, "partition_thickness": 3, "rail_pitch": 10, "print_bed": [220,220,220], "split_x": 2, "split_y": 2},
+  "placements": [
+    {"id": "controller", "origin": [20,35,16], "extent": [140,100,22], "dimension_status": "DESIGNED_PCB_NOMINAL"},
+    {"id": "meter_adc", "origin": [20,165,16], "extent": [100,80,18], "dimension_status": "DESIGNED_PCB_NOMINAL"},
+    {"id": "guard_reservation", "origin": [130,165,16], "extent": [45,80,35], "dimension_status": "RESERVED_NOT_DESIGNED"},
+    {"id": "power_reservation", "origin": [205,35,16], "extent": [135,115,65], "dimension_status": "RESERVED_NOT_CONFIRMED_SKU"},
+    {"id": "load_cc", "origin": [205,170,16], "extent": [140,90,55], "dimension_status": "DESIGNED_PCB_NOMINAL_HEATSINK_UNCONFIRMED"}
+  ],
+  "source_provenance": "PCB sizes are engineering choices; component positions and board dimensions require physical first-article fit checks. Power/guard/load envelopes are reservations, not established part dimensions.",
+  "divider": {"series_count": 10, "series_ohm": 1000000, "bottom_ohm": 100000, "resistor_tcr_ppm_C": 10, "calibration_residual_ppm": 25, "temperature_delta_C": 10, "buffer_offset_drift_uV_C": 2.5, "buffer_bias_design_pA": 100, "protection_leakage_design_pA": 100, "reference_tcr_ppm_C": 2, "adc_linearity_design_ppm": 3, "adc_noise_input_referred_mV": 0.2},
+  "load": {"power_W":100, "ambient_C":30, "maximum_case_C":70, "devices":2, "device_RthetaJC_C_W":0.23, "interface_RthetaCS_C_W":0.3, "sink_RthetaSA_C_W":0.2, "design_junction_limit_C":125},
+  "source": {"output_W":150, "input_V":36, "assumed_efficiency":0.9},
+  "fault": {"V":450, "C_F":0.00047}
+}

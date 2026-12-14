@@ -1,0 +1,222 @@
+[
+  {
+    "ref": "U1",
+    "value": "MCP23017-E/SP",
+    "pins": {
+      "1": "NC_GPB0",
+      "2": "NC_GPB1",
+      "3": "NC_GPB2",
+      "4": "NC_GPB3",
+      "5": "NC_GPB4",
+      "6": "NC_GPB5",
+      "7": "NC_GPB6",
+      "8": "NC_GPB7",
+      "9": "CTRL_3V3",
+      "10": "CTRL_0",
+      "11": "NC_11",
+      "12": "HMI_SCL",
+      "13": "HMI_SDA",
+      "14": "NC_14",
+      "15": "CTRL_0",
+      "16": "CTRL_0",
+      "17": "CTRL_0",
+      "18": "HMI_RESET",
+      "19": "NC_INTB",
+      "20": "NC_INTA",
+      "21": "ENC1_A",
+      "22": "ENC1_B",
+      "23": "ENC1_SW",
+      "24": "ENC2_A",
+      "25": "ENC2_B",
+      "26": "ENC2_SW",
+      "27": "NC_GPA6",
+      "28": "NC_GPA7"
+    }
+  },
+  {
+    "ref": "J1",
+    "value": "HOST_CTRL_SIDE_3V3_ONLY",
+    "pins": {
+      "1": "CTRL_3V3",
+      "2": "CTRL_0",
+      "3": "HMI_SDA",
+      "4": "HMI_SCL"
+    }
+  },
+  {
+    "ref": "J2",
+    "value": "OLED_LABELLED_HARNESS",
+    "pins": {
+      "1": "CTRL_0",
+      "2": "CTRL_3V3",
+      "3": "HMI_SCL",
+      "4": "HMI_SDA"
+    }
+  },
+  {
+    "ref": "J3",
+    "value": "ENCODER_1_A_COM_B_SW_COM",
+    "pins": {
+      "1": "ENC1_A",
+      "2": "CTRL_0",
+      "3": "ENC1_B",
+      "4": "ENC1_SW",
+      "5": "CTRL_0"
+    }
+  },
+  {
+    "ref": "J4",
+    "value": "ENCODER_2_A_COM_B_SW_COM",
+    "pins": {
+      "1": "ENC2_A",
+      "2": "CTRL_0",
+      "3": "ENC2_B",
+      "4": "ENC2_SW",
+      "5": "CTRL_0"
+    }
+  },
+  {
+    "ref": "R1",
+    "value": "2k2 SDA pullup REVIEW_PARALLEL",
+    "pins": {
+      "1": "HMI_SDA",
+      "2": "CTRL_3V3"
+    }
+  },
+  {
+    "ref": "R2",
+    "value": "2k2 SCL pullup REVIEW_PARALLEL",
+    "pins": {
+      "1": "HMI_SCL",
+      "2": "CTRL_3V3"
+    }
+  },
+  {
+    "ref": "R3",
+    "value": "10k reset",
+    "pins": {
+      "1": "HMI_RESET",
+      "2": "CTRL_3V3"
+    }
+  },
+  {
+    "ref": "C1",
+    "value": "100n reset",
+    "pins": {
+      "1": "HMI_RESET",
+      "2": "CTRL_0"
+    }
+  },
+  {
+    "ref": "C2",
+    "value": "100n supply",
+    "pins": {
+      "1": "CTRL_3V3",
+      "2": "CTRL_0"
+    }
+  },
+  {
+    "ref": "C3",
+    "value": "4u7 10V supply",
+    "pins": {
+      "1": "CTRL_3V3",
+      "2": "CTRL_0"
+    }
+  },
+  {
+    "ref": "R4",
+    "value": "10k input pullup",
+    "pins": {
+      "1": "ENC1_A",
+      "2": "CTRL_3V3"
+    }
+  },
+  {
+    "ref": "C4",
+    "value": "10n input filter",
+    "pins": {
+      "1": "ENC1_A",
+      "2": "CTRL_0"
+    }
+  },
+  {
+    "ref": "R5",
+    "value": "10k input pullup",
+    "pins": {
+      "1": "ENC1_B",
+      "2": "CTRL_3V3"
+    }
+  },
+  {
+    "ref": "C5",
+    "value": "10n input filter",
+    "pins": {
+      "1": "ENC1_B",
+      "2": "CTRL_0"
+    }
+  },
+  {
+    "ref": "R6",
+    "value": "10k input pullup",
+    "pins": {
+      "1": "ENC1_SW",
+      "2": "CTRL_3V3"
+    }
+  },
+  {
+    "ref": "C6",
+    "value": "10n input filter",
+    "pins": {
+      "1": "ENC1_SW",
+      "2": "CTRL_0"
+    }
+  },
+  {
+    "ref": "R7",
+    "value": "10k input pullup",
+    "pins": {
+      "1": "ENC2_A",
+      "2": "CTRL_3V3"
+    }
+  },
+  {
+    "ref": "C7",
+    "value": "10n input filter",
+    "pins": {
+      "1": "ENC2_A",
+      "2": "CTRL_0"
+    }
+  },
+  {
+    "ref": "R8",
+    "value": "10k input pullup",
+    "pins": {
+      "1": "ENC2_B",
+      "2": "CTRL_3V3"
+    }
+  },
+  {
+    "ref": "C8",
+    "value": "10n input filter",
+    "pins": {
+      "1": "ENC2_B",
+      "2": "CTRL_0"
+    }
+  },
+  {
+    "ref": "R9",
+    "value": "10k input pullup",
+    "pins": {
+      "1": "ENC2_SW",
+      "2": "CTRL_3V3"
+    }
+  },
+  {
+    "ref": "C9",
+    "value": "10n input filter",
+    "pins": {
+      "1": "ENC2_SW",
+      "2": "CTRL_0"
+    }
+  }
+]

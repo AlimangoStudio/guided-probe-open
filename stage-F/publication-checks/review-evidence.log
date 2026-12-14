@@ -1,0 +1,7 @@
+test_stale_board_evidence_is_rejected (test_review_evidence.ReviewEvidenceTests.test_stale_board_evidence_is_rejected) ... ok
+test_unconnected_and_missing_checks_cannot_be_reported_clean (test_review_evidence.ReviewEvidenceTests.test_unconnected_and_missing_checks_cannot_be_reported_clean) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.011s
+
+OK

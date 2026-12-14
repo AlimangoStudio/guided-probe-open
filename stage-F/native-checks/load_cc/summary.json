@@ -1,0 +1,62 @@
+[
+  {
+    "check": "erc",
+    "exit_code": 0,
+    "report_created": true,
+    "input_sha256": "52e4912678e470e17836fdc5786e8257ca89844ef03792a11970377c0fba7186",
+    "violations": {},
+    "unconnected_items": 0,
+    "parity_violations": 0,
+    "ignored_checks": [
+      {
+        "description": "Global label only appears once in the schematic",
+        "key": "single_global_label"
+      },
+      {
+        "description": "Four connection points are joined together",
+        "key": "four_way_junction"
+      },
+      {
+        "description": "SPICE model issue",
+        "key": "simulation_model_issue"
+      },
+      {
+        "description": "Assigned footprint doesn't match footprint filters",
+        "key": "footprint_filter"
+      }
+    ],
+    "fabrication_released": false
+  },
+  {
+    "check": "drc",
+    "exit_code": 0,
+    "report_created": true,
+    "input_sha256": "2d63b8e7e545679ec79c10ad58248854d6c72d9253eb128b4c2e0daf4940f9d6",
+    "violations": {},
+    "unconnected_items": 0,
+    "parity_violations": 0,
+    "ignored_checks": [
+      {
+        "description": "Footprint has no courtyard defined",
+        "key": "missing_courtyard"
+      },
+      {
+        "description": "Track endpoint not centered on via",
+        "key": "track_not_centered_on_via"
+      },
+      {
+        "description": "Tuning profile track geometries",
+        "key": "tuning_profile_track_geometries"
+      },
+      {
+        "description": "Footprint doesn't match symbol's footprint filters",
+        "key": "footprint_filters_mismatch"
+      },
+      {
+        "description": "Footprint component type doesn't match footprint pads",
+        "key": "footprint_type_mismatch"
+      }
+    ],
+    "fabrication_released": false
+  }
+]

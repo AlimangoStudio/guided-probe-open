@@ -1,0 +1,16 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Guided Probe diagnostic step with embedded learning",
+  "type":"object",
+  "required":["id","test_name","instrument_setup","power_state","plan","why_this_test"],
+  "properties":{
+    "id":{"type":"string","minLength":1},
+    "test_name":{"type":"string","minLength":1},
+    "instrument_setup":{"type":"object","required":["instrument","function","range"],"properties":{"instrument":{"type":"string","minLength":1},"function":{"type":"string"},"range":{"oneOf":[{"const":"AUTO"},{"type":"number","exclusiveMinimum":0}]}}},
+    "power_state":{"enum":["UNPOWERED","LOW_VOLTAGE_POWERED","SIMULATED"]},
+    "plan":{"type":"object","required":["target","photo_sha256","red","black","mode","expected_min","expected_max","unit","simulated"],"description":"Runtime ProbePlan validation requires original-image identity and verified coordinate evidence; never guess points."},
+    "why_this_test":{"type":"string","minLength":3,"maxLength":260,"pattern":"^[^\\r\\n]+[.!?]$","description":"Exactly one component/circuit-specific purpose sentence; prefer 10–20 words; no assumed fault confirmation. Runtime performs sentence validation; engineering review checks technical meaning."},
+    "details":{"type":"string","maxLength":4000,"default":"","description":"Optional additional explanation; collapsed by default."},
+    "within":{"type":["string","null"]},"outside":{"type":["string","null"]},"instruction":{"type":"string"}
+  }
+}

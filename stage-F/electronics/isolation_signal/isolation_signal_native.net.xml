@@ -1,0 +1,645 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source><repo>/stage-D\electronics\isolation_signal\isolation_signal.kicad_sch</source>
+    <date>2026-12-07T17:10:11</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>isolation_signal component development schematic</title>
+        <company/>
+        <rev>D-dev</rev>
+        <date/>
+        <source>isolation_signal.kicad_sch</source>
+        <comment number="1" value="NOT FOR FABRICATION - entire workstation safety chain incomplete"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1C1">
+      <value>100n 16V</value>
+      <footprint>GP:C1C1_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C1C1_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C1C1_C0805" description=""/>
+      <property name="Sheetname" value="isolation_signal"/>
+      <property name="Sheetfile" value="isolation_signal.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e27456d3-431f-45f0-af52-397b9f410ed9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C1C2">
+      <value>1u 16V</value>
+      <footprint>GP:C1C2_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C1C2_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C1C2_C0805" description=""/>
+      <property name="Sheetname" value="isolation_signal"/>
+      <property name="Sheetfile" value="isolation_signal.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ef8a1271-8385-4c2e-bb9b-0158308a7454</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C1M1">
+      <value>100n 16V</value>
+      <footprint>GP:C1M1_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C1M1_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C1M1_C0805" description=""/>
+      <property name="Sheetname" value="isolation_signal"/>
+      <property name="Sheetfile" value="isolation_signal.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d700d20e-c879-4b27-9520-b6df0bccb75f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C1M2">
+      <value>1u 16V</value>
+      <footprint>GP:C1M2_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C1M2_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C1M2_C0805" description=""/>
+      <property name="Sheetname" value="isolation_signal"/>
+      <property name="Sheetfile" value="isolation_signal.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>95aa450f-e5d6-4dca-af2a-0dd41dd800fc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2C1">
+      <value>100n 16V</value>
+      <footprint>GP:C2C1_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C2C1_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C2C1_C0805" description=""/>
+      <property name="Sheetname" value="isolation_signal"/>
+      <property name="Sheetfile" value="isolation_signal.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>13005bbd-6823-4841-b47c-3b9b04308ae1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2C2">
+      <value>1u 16V</value>
+      <footprint>GP:C2C2_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C2C2_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C2C2_C0805" description=""/>
+      <property name="Sheetname" value="isolation_signal"/>
+      <property name="Sheetfile" value="isolation_signal.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>83905493-e380-4333-9b66-8e195c6b3933</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2M1">
+      <value>100n 16V</value>
+      <footprint>GP:C2M1_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C2M1_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C2M1_C0805" description=""/>
+      <property name="Sheetname" value="isolation_signal"/>
+      <property name="Sheetfile" value="isolation_signal.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>336e3ae8-7b24-4e92-8f2a-87b5d02a9aa4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2M2">
+      <value>1u 16V</value>
+      <footprint>GP:C2M2_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C2M2_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C2M2_C0805" description=""/>
+      <property name="Sheetname" value="isolation_signal"/>
+      <property name="Sheetfile" value="isolation_signal.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>203b5de6-4542-45e3-b8e1-bb37cecdfa6f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>CONTROL_SIDE_ONLY</value>
+      <footprint>GP:J1_HDR9</footprint>
+      <fields>
+        <field name="Footprint">GP:J1_HDR9</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="J1_HDR9" description=""/>
+      <property name="Sheetname" value="isolation_signal"/>
+      <property name="Sheetfile" value="isolation_signal.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c59c20bd-3e7d-413d-a446-d9347c764d3f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>METER_SIDE_ONLY</value>
+      <footprint>GP:J2_HDR9</footprint>
+      <fields>
+        <field name="Footprint">GP:J2_HDR9</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="J2_HDR9" description=""/>
+      <property name="Sheetname" value="isolation_signal"/>
+      <property name="Sheetfile" value="isolation_signal.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ed2b9db7-222e-4c5b-8987-d254773f025b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>ISO7741DWR non-F</value>
+      <footprint>GP:U1_SOIC16W</footprint>
+      <fields>
+        <field name="Footprint">GP:U1_SOIC16W</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="U1_SOIC16W" description=""/>
+      <property name="Sheetname" value="isolation_signal"/>
+      <property name="Sheetfile" value="isolation_signal.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5a90221a-e556-461d-b525-908482864e33</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>ISO7741DWR non-F</value>
+      <footprint>GP:U2_SOIC16W</footprint>
+      <fields>
+        <field name="Footprint">GP:U2_SOIC16W</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="U2_SOIC16W" description=""/>
+      <property name="Sheetname" value="isolation_signal"/>
+      <property name="Sheetfile" value="isolation_signal.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7450366e-c0fb-42f3-8882-117c01fdf6b9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="GP" part="C1C1_C0805">
+      <fields>
+        <field name="Reference">C1C1</field>
+        <field name="Value">100n 16V</field>
+        <field name="Footprint">GP:C1C1_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C1C2_C0805">
+      <fields>
+        <field name="Reference">C1C2</field>
+        <field name="Value">1u 16V</field>
+        <field name="Footprint">GP:C1C2_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C1M1_C0805">
+      <fields>
+        <field name="Reference">C1M1</field>
+        <field name="Value">100n 16V</field>
+        <field name="Footprint">GP:C1M1_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C1M2_C0805">
+      <fields>
+        <field name="Reference">C1M2</field>
+        <field name="Value">1u 16V</field>
+        <field name="Footprint">GP:C1M2_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C2C1_C0805">
+      <fields>
+        <field name="Reference">C2C1</field>
+        <field name="Value">100n 16V</field>
+        <field name="Footprint">GP:C2C1_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C2C2_C0805">
+      <fields>
+        <field name="Reference">C2C2</field>
+        <field name="Value">1u 16V</field>
+        <field name="Footprint">GP:C2C2_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C2M1_C0805">
+      <fields>
+        <field name="Reference">C2M1</field>
+        <field name="Value">100n 16V</field>
+        <field name="Footprint">GP:C2M1_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C2M2_C0805">
+      <fields>
+        <field name="Reference">C2M2</field>
+        <field name="Value">1u 16V</field>
+        <field name="Footprint">GP:C2M2_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="J1_HDR9">
+      <fields>
+        <field name="Reference">J1</field>
+        <field name="Value">CONTROL_SIDE_ONLY</field>
+        <field name="Footprint">GP:J1_HDR9</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="power_out"/>
+        <pin num="2" name="2" type="power_out"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+        <pin num="9" name="9" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="J2_HDR9">
+      <fields>
+        <field name="Reference">J2</field>
+        <field name="Value">METER_SIDE_ONLY</field>
+        <field name="Footprint">GP:J2_HDR9</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="power_out"/>
+        <pin num="2" name="2" type="power_out"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+        <pin num="9" name="9" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="U1_SOIC16W">
+      <fields>
+        <field name="Reference">U1</field>
+        <field name="Value">ISO7741DWR non-F</field>
+        <field name="Footprint">GP:U1_SOIC16W</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="power_in"/>
+        <pin num="2" name="2" type="power_in"/>
+        <pin num="3" name="3" type="input"/>
+        <pin num="4" name="4" type="input"/>
+        <pin num="5" name="5" type="input"/>
+        <pin num="6" name="6" type="output"/>
+        <pin num="7" name="7" type="input"/>
+        <pin num="8" name="8" type="power_in"/>
+        <pin num="9" name="9" type="power_in"/>
+        <pin num="10" name="10" type="input"/>
+        <pin num="11" name="11" type="input"/>
+        <pin num="12" name="12" type="output"/>
+        <pin num="13" name="13" type="output"/>
+        <pin num="14" name="14" type="output"/>
+        <pin num="15" name="15" type="power_in"/>
+        <pin num="16" name="16" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="U2_SOIC16W">
+      <fields>
+        <field name="Reference">U2</field>
+        <field name="Value">ISO7741DWR non-F</field>
+        <field name="Footprint">GP:U2_SOIC16W</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="power_in"/>
+        <pin num="2" name="2" type="power_in"/>
+        <pin num="3" name="3" type="input"/>
+        <pin num="4" name="4" type="input"/>
+        <pin num="5" name="5" type="input"/>
+        <pin num="6" name="6" type="output"/>
+        <pin num="7" name="7" type="input"/>
+        <pin num="8" name="8" type="power_in"/>
+        <pin num="9" name="9" type="power_in"/>
+        <pin num="10" name="10" type="input"/>
+        <pin num="11" name="11" type="input"/>
+        <pin num="12" name="12" type="output"/>
+        <pin num="13" name="13" type="output"/>
+        <pin num="14" name="14" type="output"/>
+        <pin num="15" name="15" type="power_in"/>
+        <pin num="16" name="16" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="GP">
+      <uri>${KIPRJMOD}/GP.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/ADC_CS_C" class="Default">
+      <node ref="J1" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="5_5" pintype="input"/>
+    </net>
+    <net code="2" name="/ADC_CS_M" class="Default">
+      <node ref="J2" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="12_12" pintype="output"/>
+    </net>
+    <net code="3" name="/ADC_DRDY_C" class="Default">
+      <node ref="J1" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="6_6" pintype="output"/>
+    </net>
+    <net code="4" name="/ADC_DRDY_M" class="Default">
+      <node ref="J2" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="U2" pin="11" pinfunction="11_11" pintype="input"/>
+    </net>
+    <net code="5" name="/ADC_RESET_C" class="Default">
+      <node ref="J1" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="3_3" pintype="input"/>
+    </net>
+    <net code="6" name="/ADC_RESET_M" class="Default">
+      <node ref="J2" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="U2" pin="14" pinfunction="14_14" pintype="output"/>
+    </net>
+    <net code="7" name="/ADC_START_C" class="Default">
+      <node ref="J1" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="4_4" pintype="input"/>
+    </net>
+    <net code="8" name="/ADC_START_M" class="Default">
+      <node ref="J2" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="U2" pin="13" pinfunction="13_13" pintype="output"/>
+    </net>
+    <net code="9" name="/CTRL_0" class="Default">
+      <node ref="C1C1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C1C2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C2C1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C2C2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="2_2" pintype="power_out"/>
+      <node ref="U1" pin="2" pinfunction="2_2" pintype="power_in"/>
+      <node ref="U1" pin="8" pinfunction="8_8" pintype="power_in"/>
+      <node ref="U2" pin="2" pinfunction="2_2" pintype="power_in"/>
+      <node ref="U2" pin="5" pinfunction="5_5" pintype="input"/>
+      <node ref="U2" pin="8" pinfunction="8_8" pintype="power_in"/>
+    </net>
+    <net code="10" name="/CTRL_3V3" class="Default">
+      <node ref="C1C1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C1C2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C2C1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C2C2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="1_1" pintype="power_out"/>
+      <node ref="U1" pin="1" pinfunction="1_1" pintype="power_in"/>
+      <node ref="U1" pin="7" pinfunction="7_7" pintype="input"/>
+      <node ref="U2" pin="1" pinfunction="1_1" pintype="power_in"/>
+      <node ref="U2" pin="7" pinfunction="7_7" pintype="input"/>
+    </net>
+    <net code="11" name="/METER_0" class="Default">
+      <node ref="C1M1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C1M2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C2M1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C2M2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="2_2" pintype="power_out"/>
+      <node ref="U1" pin="15" pinfunction="15_15" pintype="power_in"/>
+      <node ref="U1" pin="9" pinfunction="9_9" pintype="power_in"/>
+      <node ref="U2" pin="15" pinfunction="15_15" pintype="power_in"/>
+      <node ref="U2" pin="9" pinfunction="9_9" pintype="power_in"/>
+    </net>
+    <net code="12" name="/METER_3V3" class="Default">
+      <node ref="C1M1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C1M2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C2M1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C2M2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="1_1" pintype="power_out"/>
+      <node ref="U1" pin="10" pinfunction="10_10" pintype="input"/>
+      <node ref="U1" pin="16" pinfunction="16_16" pintype="power_in"/>
+      <node ref="U2" pin="10" pinfunction="10_10" pintype="input"/>
+      <node ref="U2" pin="16" pinfunction="16_16" pintype="power_in"/>
+    </net>
+    <net code="13" name="/SPI_MISO_C" class="Default">
+      <node ref="J1" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="6_6" pintype="output"/>
+    </net>
+    <net code="14" name="/SPI_MISO_M" class="Default">
+      <node ref="J2" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="11_11" pintype="input"/>
+    </net>
+    <net code="15" name="/SPI_MOSI_C" class="Default">
+      <node ref="J1" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="4_4" pintype="input"/>
+    </net>
+    <net code="16" name="/SPI_MOSI_M" class="Default">
+      <node ref="J2" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="13_13" pintype="output"/>
+    </net>
+    <net code="17" name="/SPI_SCLK_C" class="Default">
+      <node ref="J1" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="3_3" pintype="input"/>
+    </net>
+    <net code="18" name="/SPI_SCLK_M" class="Default">
+      <node ref="J2" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="14_14" pintype="output"/>
+    </net>
+    <net code="19" name="unconnected-(U2-Pad12)" class="Default">
+      <node ref="U2" pin="12" pinfunction="12_12" pintype="output+no_connect"/>
+    </net>
+  </nets>
+</export>

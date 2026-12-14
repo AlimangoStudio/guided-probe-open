@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#365b70"/></marker></defs>
+<rect width="1400" height="980" fill="#f4f7fa"/>
+<text x="40" y="35" font-family="Arial" font-size="23" fill="#142b3b">Guided Probe Diagnostics - architectural proposal</text>
+<path d="M690 180 V225 H250 V260" fill="none" stroke="#365b70" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M420 315 H520" fill="none" stroke="#365b70" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M960 315 H860" fill="none" stroke="#365b70" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M620 370 V420 H250 V490" fill="none" stroke="#365b70" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M690 370 V490" fill="none" stroke="#365b70" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M760 370 V420 H1130 V490" fill="none" stroke="#365b70" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M250 600 V740" fill="none" stroke="#365b70" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M690 600 V740" fill="none" stroke="#365b70" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M1130 600 V740" fill="none" stroke="#365b70" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="285" y="237" font-family="Arial" font-size="16" fill="#365b70">isolated wired path</text>
+<text x="495" y="453" font-family="Arial" font-size="16" fill="#365b70">isolated data + power interfaces; exact circuits pending</text>
+<rect x="520" y="70" width="340" height="110" rx="9" fill="white" stroke="#357085" stroke-width="2"/>
+<text x="535" y="99" font-family="Arial" font-size="18" fill="#142b3b">COMPUTER</text>
+<text x="535" y="128" font-family="Arial" font-size="15" fill="#334d5b">Original photos + verified coordinates</text>
+<text x="535" y="153" font-family="Arial" font-size="15" fill="#334d5b">AI / test planner / measurement records</text>
+<rect x="80" y="260" width="340" height="110" rx="9" fill="white" stroke="#357085" stroke-width="2"/>
+<text x="95" y="289" font-family="Arial" font-size="18" fill="#142b3b">ISOLATED USB</text>
+<text x="95" y="318" font-family="Arial" font-size="15" fill="#334d5b">Data isolation AND isolated power</text>
+<text x="95" y="343" font-family="Arial" font-size="15" fill="#334d5b">No bypass USB during measurement</text>
+<rect x="520" y="260" width="340" height="110" rx="9" fill="white" stroke="#357085" stroke-width="2"/>
+<text x="535" y="289" font-family="Arial" font-size="18" fill="#142b3b">ONE ESP32</text>
+<text x="535" y="318" font-family="Arial" font-size="15" fill="#334d5b">Commands / acquisition / hard limits</text>
+<text x="535" y="343" font-family="Arial" font-size="15" fill="#334d5b">No local display or selector</text>
+<rect x="960" y="260" width="340" height="110" rx="9" fill="white" stroke="#357085" stroke-width="2"/>
+<text x="975" y="289" font-family="Arial" font-size="18" fill="#142b3b">HARDWARE SAFETY</text>
+<text x="975" y="318" font-family="Arial" font-size="15" fill="#334d5b">NC STOP / watchdog / OVP OCP OTP</text>
+<text x="975" y="343" font-family="Arial" font-size="15" fill="#334d5b">Independent latch + relay feedback</text>
+<rect x="80" y="490" width="340" height="110" rx="9" fill="white" stroke="#357085" stroke-width="2"/>
+<text x="95" y="519" font-family="Arial" font-size="18" fill="#142b3b">FLOATING METER DOMAIN</text>
+<text x="95" y="548" font-family="Arial" font-size="15" fill="#334d5b">Protected supervisor + switched AFE</text>
+<text x="95" y="573" font-family="Arial" font-size="15" fill="#334d5b">Precision ADC / ESR / Kelvin / clamp</text>
+<rect x="520" y="490" width="340" height="110" rx="9" fill="white" stroke="#357085" stroke-width="2"/>
+<text x="535" y="519" font-family="Arial" font-size="18" fill="#142b3b">SOURCE DOMAIN</text>
+<text x="535" y="548" font-family="Arial" font-size="15" fill="#334d5b">Isolated external adapter + CV/CC</text>
+<text x="535" y="573" font-family="Arial" font-size="15" fill="#334d5b">Independent V/I + reverse cutoff</text>
+<rect x="960" y="490" width="340" height="110" rx="9" fill="white" stroke="#357085" stroke-width="2"/>
+<text x="975" y="519" font-family="Arial" font-size="18" fill="#142b3b">LOAD DOMAIN</text>
+<text x="975" y="548" font-family="Arial" font-size="15" fill="#334d5b">CC loop + linear MOSFET bank</text>
+<text x="975" y="573" font-family="Arial" font-size="15" fill="#334d5b">100 W target / SOA + thermal cutoff</text>
+<rect x="80" y="740" width="340" height="110" rx="9" fill="white" stroke="#ad5a20" stroke-width="2"/>
+<text x="95" y="769" font-family="Arial" font-size="18" fill="#142b3b">METER / KELVIN TERMINALS</text>
+<text x="95" y="798" font-family="Arial" font-size="15" fill="#334d5b">30 V normal operating limit</text>
+<text x="95" y="823" font-family="Arial" font-size="15" fill="#334d5b">450 V / 470 uF fault case UNPROVEN</text>
+<rect x="520" y="740" width="340" height="110" rx="9" fill="white" stroke="#ad5a20" stroke-width="2"/>
+<text x="535" y="769" font-family="Arial" font-size="18" fill="#142b3b">SOURCE TERMINALS</text>
+<text x="535" y="798" font-family="Arial" font-size="15" fill="#334d5b">0-30 V / 0-5 A / 150 W targets</text>
+<text x="535" y="823" font-family="Arial" font-size="15" fill="#334d5b">Two-pole normally-open isolation</text>
+<rect x="960" y="740" width="340" height="110" rx="9" fill="white" stroke="#ad5a20" stroke-width="2"/>
+<text x="975" y="769" font-family="Arial" font-size="18" fill="#142b3b">LOAD TERMINALS</text>
+<text x="975" y="798" font-family="Arial" font-size="15" fill="#334d5b">External low-voltage source testing</text>
+<text x="975" y="823" font-family="Arial" font-size="15" fill="#334d5b">Not a destructive short killer</text>
+<text x="45" y="910" font-family="Arial" font-size="19" fill="#a03e14">UNVERIFIED architecture. NOT a component schematic. NOT FOR FABRICATION.</text>
+<text x="45" y="941" font-family="Arial" font-size="16" fill="#334d5b">No source-to-meter internal connection. Hardware interlocks exclude incompatible modes. Safety must be qualified.</text></svg>

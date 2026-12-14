@@ -1,0 +1,10 @@
+test_active_fault_always_prevents_the_invalid_simultaneous_latch_inputs (test_fault_latch.FaultLatchTests.test_active_fault_always_prevents_the_invalid_simultaneous_latch_inputs) ... ok
+test_exported_schematic_matches_the_reviewed_component_connections (test_fault_latch.FaultLatchTests.test_exported_schematic_matches_the_reviewed_component_connections) ... ok
+test_held_button_has_no_dc_signal_path_to_the_edge_reset_input (test_fault_latch.FaultLatchTests.test_held_button_has_no_dc_signal_path_to_the_edge_reset_input) ... ok
+test_latch_feedback_and_separate_comparator_output_are_present (test_fault_latch.FaultLatchTests.test_latch_feedback_and_separate_comparator_output_are_present) ... ok
+test_reset_requires_a_physical_pulse_and_request_off_and_faults_clear (test_fault_latch.FaultLatchTests.test_reset_requires_a_physical_pulse_and_request_off_and_faults_clear) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.008s
+
+OK

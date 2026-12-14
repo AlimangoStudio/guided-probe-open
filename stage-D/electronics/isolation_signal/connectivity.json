@@ -1,0 +1,152 @@
+[
+  {
+    "ref": "U1",
+    "value": "ISO7741DWR non-F",
+    "pins": {
+      "1": "CTRL_3V3",
+      "2": "CTRL_0",
+      "3": "SPI_SCLK_C",
+      "4": "SPI_MOSI_C",
+      "5": "ADC_CS_C",
+      "6": "SPI_MISO_C",
+      "7": "CTRL_3V3",
+      "8": "CTRL_0",
+      "9": "METER_0",
+      "10": "METER_3V3",
+      "11": "SPI_MISO_M",
+      "12": "ADC_CS_M",
+      "13": "SPI_MOSI_M",
+      "14": "SPI_SCLK_M",
+      "15": "METER_0",
+      "16": "METER_3V3"
+    },
+    "mpn": "ISO7741DWR; DW wide-body, NOT basic-insulation B suffix"
+  },
+  {
+    "ref": "C1C1",
+    "value": "100n 16V",
+    "pins": {
+      "1": "CTRL_3V3",
+      "2": "CTRL_0"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "C1C2",
+    "value": "1u 16V",
+    "pins": {
+      "1": "CTRL_3V3",
+      "2": "CTRL_0"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "C1M1",
+    "value": "100n 16V",
+    "pins": {
+      "1": "METER_3V3",
+      "2": "METER_0"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "C1M2",
+    "value": "1u 16V",
+    "pins": {
+      "1": "METER_3V3",
+      "2": "METER_0"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "U2",
+    "value": "ISO7741DWR non-F",
+    "pins": {
+      "1": "CTRL_3V3",
+      "2": "CTRL_0",
+      "3": "ADC_RESET_C",
+      "4": "ADC_START_C",
+      "5": "CTRL_0",
+      "6": "ADC_DRDY_C",
+      "7": "CTRL_3V3",
+      "8": "CTRL_0",
+      "9": "METER_0",
+      "10": "METER_3V3",
+      "11": "ADC_DRDY_M",
+      "12": "NC_UNUSED_OUT",
+      "13": "ADC_START_M",
+      "14": "ADC_RESET_M",
+      "15": "METER_0",
+      "16": "METER_3V3"
+    },
+    "mpn": "ISO7741DWR; DW wide-body, NOT basic-insulation B suffix"
+  },
+  {
+    "ref": "C2C1",
+    "value": "100n 16V",
+    "pins": {
+      "1": "CTRL_3V3",
+      "2": "CTRL_0"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "C2C2",
+    "value": "1u 16V",
+    "pins": {
+      "1": "CTRL_3V3",
+      "2": "CTRL_0"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "C2M1",
+    "value": "100n 16V",
+    "pins": {
+      "1": "METER_3V3",
+      "2": "METER_0"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "C2M2",
+    "value": "1u 16V",
+    "pins": {
+      "1": "METER_3V3",
+      "2": "METER_0"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "J1",
+    "value": "CONTROL_SIDE_ONLY",
+    "pins": {
+      "1": "CTRL_3V3",
+      "2": "CTRL_0",
+      "3": "SPI_SCLK_C",
+      "4": "SPI_MOSI_C",
+      "5": "SPI_MISO_C",
+      "6": "ADC_CS_C",
+      "7": "ADC_DRDY_C",
+      "8": "ADC_RESET_C",
+      "9": "ADC_START_C"
+    },
+    "mpn": ""
+  },
+  {
+    "ref": "J2",
+    "value": "METER_SIDE_ONLY",
+    "pins": {
+      "1": "METER_3V3",
+      "2": "METER_0",
+      "3": "SPI_SCLK_M",
+      "4": "SPI_MOSI_M",
+      "5": "SPI_MISO_M",
+      "6": "ADC_CS_M",
+      "7": "ADC_DRDY_M",
+      "8": "ADC_RESET_M",
+      "9": "ADC_START_M"
+    },
+    "mpn": ""
+  }
+]

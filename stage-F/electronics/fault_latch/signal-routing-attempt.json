@@ -1,0 +1,166 @@
+{
+  "results": [
+    {
+      "net": "/SET_N",
+      "routed": true
+    },
+    {
+      "net": "/SET_N",
+      "routed": true
+    },
+    {
+      "net": "/RESET_N",
+      "routed": true
+    },
+    {
+      "net": "/FAULT_Q",
+      "routed": true
+    },
+    {
+      "net": "/SET_N",
+      "routed": true
+    },
+    {
+      "net": "/SET_N",
+      "routed": true
+    },
+    {
+      "net": "/FAULT_Q",
+      "routed": true
+    },
+    {
+      "net": "/FAULT_Q_N",
+      "routed": true
+    },
+    {
+      "net": "/POWER_0",
+      "routed": true
+    },
+    {
+      "net": "/LOOP_OK",
+      "routed": true
+    },
+    {
+      "net": "/SET_N",
+      "routed": true
+    },
+    {
+      "net": "/RESET_ARM",
+      "routed": true
+    },
+    {
+      "net": "/POWER_0",
+      "routed": true
+    },
+    {
+      "net": "/POWER_0",
+      "routed": true
+    },
+    {
+      "net": "/POWER_0",
+      "routed": true
+    },
+    {
+      "net": "/POWER_0",
+      "routed": true
+    },
+    {
+      "net": "/LOOP_OK",
+      "routed": true
+    },
+    {
+      "net": "/POWER_P12",
+      "routed": true
+    },
+    {
+      "net": "/LOAD_ALLOW",
+      "routed": true
+    },
+    {
+      "net": "/POWER_P12",
+      "routed": true
+    },
+    {
+      "net": "/RESET_EDGE",
+      "routed": true
+    },
+    {
+      "net": "/CLAMP_RELEASE",
+      "routed": true
+    },
+    {
+      "net": "/POWER_0",
+      "routed": true
+    },
+    {
+      "net": "/POWER_0",
+      "routed": true
+    },
+    {
+      "net": "/POWER_0",
+      "routed": true
+    },
+    {
+      "net": "/ALLOW_OFF",
+      "routed": true
+    },
+    {
+      "net": "/BOOT_FAULT",
+      "routed": true
+    },
+    {
+      "net": "/POWER_P12",
+      "routed": true
+    },
+    {
+      "net": "/POWER_P12",
+      "routed": true
+    },
+    {
+      "net": "/POWER_P12",
+      "routed": true
+    },
+    {
+      "net": "/POWER_P12",
+      "routed": true
+    },
+    {
+      "net": "/POWER_P12",
+      "routed": true
+    },
+    {
+      "net": "/POWER_P12",
+      "routed": true
+    },
+    {
+      "net": "/POWER_P12",
+      "routed": true
+    },
+    {
+      "net": "/RESET_RAW",
+      "routed": true
+    },
+    {
+      "net": "/RESET_ARM_N",
+      "routed": true
+    },
+    {
+      "net": "/RESET_EDGE",
+      "routed": true
+    },
+    {
+      "net": "/OC_FAULT_N",
+      "routed": true
+    },
+    {
+      "net": "/POWER_0",
+      "routed": true
+    },
+    {
+      "net": "/BOOT_RC",
+      "routed": true
+    }
+  ],
+  "native_checks_required": true,
+  "fabrication_released": false
+}

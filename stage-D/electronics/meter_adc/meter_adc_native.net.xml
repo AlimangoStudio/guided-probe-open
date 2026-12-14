@@ -1,0 +1,1641 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source><repo>/stage-D\electronics\meter_adc\meter_adc.kicad_sch</source>
+    <date>2026-12-07T17:10:10</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>meter_adc component development schematic</title>
+        <company/>
+        <rev>D-dev</rev>
+        <date/>
+        <source>meter_adc.kicad_sch</source>
+        <comment number="1" value="NOT FOR FABRICATION - entire workstation safety chain incomplete"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>4n7 C0G 50V</value>
+      <footprint>GP:C1_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C1_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C1_C0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cdde430a-6997-4846-a53d-915a41b49217</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>1u 16V</value>
+      <footprint>GP:C2_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C2_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C2_C0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a1118db0-588f-41e6-b5ba-9135da1e8190</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>1u 16V</value>
+      <footprint>GP:C3_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C3_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C3_C0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5dee8b63-9004-43ef-b647-bd02b1ac26f5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>100n 16V</value>
+      <footprint>GP:C4_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C4_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C4_C0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2b0d455d-b7f5-4112-b663-57d3acc5bee0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>1u 16V</value>
+      <footprint>GP:C5_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C5_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C5_C0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0f6e31dd-934c-4f01-b6bf-f1c3219835e8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>100n 16V</value>
+      <footprint>GP:C6_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C6_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C6_C0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8d15a1b1-a303-4f1a-90a0-9c94aa3c67f9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>1u 16V</value>
+      <footprint>GP:C7_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C7_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C7_C0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5b1499c5-1392-4a51-b59c-288a4183df39</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>100n 16V</value>
+      <footprint>GP:C8_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C8_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C8_C0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>12fb6e55-5c06-49b3-b97a-7e5402d7c80e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>1u 16V</value>
+      <footprint>GP:C9_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C9_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C9_C0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>efacf078-6131-4106-878a-15c441e58058</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C10">
+      <value>1u 16V</value>
+      <footprint>GP:C10_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C10_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C10_C0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b099ed9a-0415-4f28-a8ab-836b238ef3bc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C11">
+      <value>100n 16V</value>
+      <footprint>GP:C11_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C11_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C11_C0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5816fe4b-1d4a-40b5-aafe-20ab57154b4f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>100n 16V</value>
+      <footprint>GP:C12_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C12_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C12_C0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ff348a7-044a-495f-ba13-de55fdf12831</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C13">
+      <value>10n C0G 50V</value>
+      <footprint>GP:C13_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C13_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C13_C0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>586bb69d-82d0-4d31-8824-fba38ea18bbf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C14">
+      <value>1n C0G 50V</value>
+      <footprint>GP:C14_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C14_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C14_C0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6881a879-5f64-4424-8c33-865c8e31c6f3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C15">
+      <value>1n C0G 50V</value>
+      <footprint>GP:C15_C0805</footprint>
+      <fields>
+        <field name="Footprint">GP:C15_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="C15_C0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>511cde58-10b0-44c6-86a3-0d6849c6e259</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>POST_GUARD_ONLY</value>
+      <footprint>GP:J1_HDR4</footprint>
+      <fields>
+        <field name="Footprint">GP:J1_HDR4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="J1_HDR4" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3eee8aee-5189-45e4-a5e5-e05c73892409</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>QUALIFIED_ISOLATED_RAILS</value>
+      <footprint>GP:J2_HDR6</footprint>
+      <fields>
+        <field name="Footprint">GP:J2_HDR6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="J2_HDR6" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>726edb4f-5672-4003-895c-a9ba68b3d739</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>ISOLATOR_METER_SIDE</value>
+      <footprint>GP:J3_HDR10</footprint>
+      <fields>
+        <field name="Footprint">GP:J3_HDR10</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="J3_HDR10" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ea263b08-b5e3-4b63-8eee-256762c57098</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>1M 0.1% 10ppm</value>
+      <footprint>GP:R1_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R1_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R1_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a3f9d6e4-5373-4a2a-918b-660b1c3158c9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>1M 0.1% 10ppm</value>
+      <footprint>GP:R2_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R2_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R2_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>743c47b2-febf-45aa-839c-6a9b30f6e587</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>1M 0.1% 10ppm</value>
+      <footprint>GP:R3_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R3_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R3_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>072d7f9c-177a-4d74-b670-527b9aa71aaf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>1M 0.1% 10ppm</value>
+      <footprint>GP:R4_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R4_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R4_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9d8c6fb2-8d51-4605-8c9b-6cd21557f5bf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>1M 0.1% 10ppm</value>
+      <footprint>GP:R5_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R5_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R5_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>65563af9-5adb-4a8b-9a1b-74ed3f9c5e01</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>1M 0.1% 10ppm</value>
+      <footprint>GP:R6_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R6_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R6_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eda0c46d-6ad5-47ac-9dfa-462461c0d4b2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>1M 0.1% 10ppm</value>
+      <footprint>GP:R7_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R7_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R7_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0372c221-1373-4060-8163-204f4ea7d2e6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>1M 0.1% 10ppm</value>
+      <footprint>GP:R8_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R8_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R8_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>670ac60c-f432-42dc-a216-0ddf77fe1576</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>1M 0.1% 10ppm</value>
+      <footprint>GP:R9_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R9_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R9_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ac0e01fc-d52a-467f-a6fa-f8640cda40a4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>1M 0.1% 10ppm</value>
+      <footprint>GP:R10_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R10_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R10_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8c276a1f-5623-43e8-a4f3-6dc48fde99a7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>100k 0.1% 10ppm</value>
+      <footprint>GP:R11_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R11_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R11_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>89c920ee-0c5a-42ad-9ee5-f002d8088527</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R12">
+      <value>100R</value>
+      <footprint>GP:R12_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R12_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R12_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4b63938f-fb30-4ed6-ab8f-3f3ea54c9cda</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R13">
+      <value>100R</value>
+      <footprint>GP:R13_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R13_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R13_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36fab7d2-fb38-4e8a-adc3-59e6c2da4c9f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R14">
+      <value>10k</value>
+      <footprint>GP:R14_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R14_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R14_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e2229f8b-86f3-4e5f-bd6e-52acd9fa5ede</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R15">
+      <value>10k</value>
+      <footprint>GP:R15_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R15_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R15_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1ee6eb44-7464-409d-ac2f-8dbae91288a0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R16">
+      <value>10k</value>
+      <footprint>GP:R16_R0805</footprint>
+      <fields>
+        <field name="Footprint">GP:R16_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="R16_R0805" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>73d2bcf7-5e25-4146-aa40-1f86fe946e9a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>ADS1262IPW</value>
+      <footprint>GP:U1_TSSOP28</footprint>
+      <fields>
+        <field name="Footprint">GP:U1_TSSOP28</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="U1_TSSOP28" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d8ebedb5-6360-45e8-9ed0-4cad67b0ed0f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>ADR4525BRZ</value>
+      <footprint>GP:U2_SOIC8</footprint>
+      <fields>
+        <field name="Footprint">GP:U2_SOIC8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="U2_SOIC8" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a54ac55e-dca2-428c-b76c-d9a981e3e8b0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>OPA197IDBVR</value>
+      <footprint>GP:U3_SOT235</footprint>
+      <fields>
+        <field name="Footprint">GP:U3_SOT235</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="GP" part="U3_SOT235" description=""/>
+      <property name="Sheetname" value="meter_adc"/>
+      <property name="Sheetfile" value="meter_adc.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cf331002-41df-4441-a8d4-2565179e0d23</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="GP" part="C10_C0805">
+      <fields>
+        <field name="Reference">C10</field>
+        <field name="Value">1u 16V</field>
+        <field name="Footprint">GP:C10_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C11_C0805">
+      <fields>
+        <field name="Reference">C11</field>
+        <field name="Value">100n 16V</field>
+        <field name="Footprint">GP:C11_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C12_C0805">
+      <fields>
+        <field name="Reference">C12</field>
+        <field name="Value">100n 16V</field>
+        <field name="Footprint">GP:C12_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C13_C0805">
+      <fields>
+        <field name="Reference">C13</field>
+        <field name="Value">10n C0G 50V</field>
+        <field name="Footprint">GP:C13_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C14_C0805">
+      <fields>
+        <field name="Reference">C14</field>
+        <field name="Value">1n C0G 50V</field>
+        <field name="Footprint">GP:C14_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C15_C0805">
+      <fields>
+        <field name="Reference">C15</field>
+        <field name="Value">1n C0G 50V</field>
+        <field name="Footprint">GP:C15_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C1_C0805">
+      <fields>
+        <field name="Reference">C1</field>
+        <field name="Value">4n7 C0G 50V</field>
+        <field name="Footprint">GP:C1_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C2_C0805">
+      <fields>
+        <field name="Reference">C2</field>
+        <field name="Value">1u 16V</field>
+        <field name="Footprint">GP:C2_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C3_C0805">
+      <fields>
+        <field name="Reference">C3</field>
+        <field name="Value">1u 16V</field>
+        <field name="Footprint">GP:C3_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C4_C0805">
+      <fields>
+        <field name="Reference">C4</field>
+        <field name="Value">100n 16V</field>
+        <field name="Footprint">GP:C4_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C5_C0805">
+      <fields>
+        <field name="Reference">C5</field>
+        <field name="Value">1u 16V</field>
+        <field name="Footprint">GP:C5_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C6_C0805">
+      <fields>
+        <field name="Reference">C6</field>
+        <field name="Value">100n 16V</field>
+        <field name="Footprint">GP:C6_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C7_C0805">
+      <fields>
+        <field name="Reference">C7</field>
+        <field name="Value">1u 16V</field>
+        <field name="Footprint">GP:C7_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C8_C0805">
+      <fields>
+        <field name="Reference">C8</field>
+        <field name="Value">100n 16V</field>
+        <field name="Footprint">GP:C8_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="C9_C0805">
+      <fields>
+        <field name="Reference">C9</field>
+        <field name="Value">1u 16V</field>
+        <field name="Footprint">GP:C9_C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="J1_HDR4">
+      <fields>
+        <field name="Reference">J1</field>
+        <field name="Value">POST_GUARD_ONLY</field>
+        <field name="Footprint">GP:J1_HDR4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="J2_HDR6">
+      <fields>
+        <field name="Reference">J2</field>
+        <field name="Value">QUALIFIED_ISOLATED_RAILS</field>
+        <field name="Footprint">GP:J2_HDR6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="power_out"/>
+        <pin num="2" name="2" type="power_out"/>
+        <pin num="3" name="3" type="power_out"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="power_out"/>
+        <pin num="6" name="6" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="J3_HDR10">
+      <fields>
+        <field name="Reference">J3</field>
+        <field name="Value">ISOLATOR_METER_SIDE</field>
+        <field name="Footprint">GP:J3_HDR10</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+        <pin num="9" name="9" type="passive"/>
+        <pin num="10" name="10" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R10_R0805">
+      <fields>
+        <field name="Reference">R10</field>
+        <field name="Value">1M 0.1% 10ppm</field>
+        <field name="Footprint">GP:R10_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R11_R0805">
+      <fields>
+        <field name="Reference">R11</field>
+        <field name="Value">100k 0.1% 10ppm</field>
+        <field name="Footprint">GP:R11_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R12_R0805">
+      <fields>
+        <field name="Reference">R12</field>
+        <field name="Value">100R</field>
+        <field name="Footprint">GP:R12_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R13_R0805">
+      <fields>
+        <field name="Reference">R13</field>
+        <field name="Value">100R</field>
+        <field name="Footprint">GP:R13_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R14_R0805">
+      <fields>
+        <field name="Reference">R14</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">GP:R14_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R15_R0805">
+      <fields>
+        <field name="Reference">R15</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">GP:R15_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R16_R0805">
+      <fields>
+        <field name="Reference">R16</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">GP:R16_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R1_R0805">
+      <fields>
+        <field name="Reference">R1</field>
+        <field name="Value">1M 0.1% 10ppm</field>
+        <field name="Footprint">GP:R1_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R2_R0805">
+      <fields>
+        <field name="Reference">R2</field>
+        <field name="Value">1M 0.1% 10ppm</field>
+        <field name="Footprint">GP:R2_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R3_R0805">
+      <fields>
+        <field name="Reference">R3</field>
+        <field name="Value">1M 0.1% 10ppm</field>
+        <field name="Footprint">GP:R3_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R4_R0805">
+      <fields>
+        <field name="Reference">R4</field>
+        <field name="Value">1M 0.1% 10ppm</field>
+        <field name="Footprint">GP:R4_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R5_R0805">
+      <fields>
+        <field name="Reference">R5</field>
+        <field name="Value">1M 0.1% 10ppm</field>
+        <field name="Footprint">GP:R5_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R6_R0805">
+      <fields>
+        <field name="Reference">R6</field>
+        <field name="Value">1M 0.1% 10ppm</field>
+        <field name="Footprint">GP:R6_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R7_R0805">
+      <fields>
+        <field name="Reference">R7</field>
+        <field name="Value">1M 0.1% 10ppm</field>
+        <field name="Footprint">GP:R7_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R8_R0805">
+      <fields>
+        <field name="Reference">R8</field>
+        <field name="Value">1M 0.1% 10ppm</field>
+        <field name="Footprint">GP:R8_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="R9_R0805">
+      <fields>
+        <field name="Reference">R9</field>
+        <field name="Value">1M 0.1% 10ppm</field>
+        <field name="Footprint">GP:R9_R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="U1_TSSOP28">
+      <fields>
+        <field name="Reference">U1</field>
+        <field name="Value">ADS1262IPW</field>
+        <field name="Footprint">GP:U1_TSSOP28</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="AIN8" type="passive"/>
+        <pin num="2" name="AIN9" type="passive"/>
+        <pin num="3" name="AINCOM" type="passive"/>
+        <pin num="4" name="CAPP" type="output"/>
+        <pin num="5" name="CAPN" type="output"/>
+        <pin num="6" name="AVDD" type="power_in"/>
+        <pin num="7" name="AVSS" type="power_in"/>
+        <pin num="8" name="REFOUT" type="power_out"/>
+        <pin num="9" name="START" type="input"/>
+        <pin num="10" name="CS" type="input"/>
+        <pin num="11" name="SCLK" type="input"/>
+        <pin num="12" name="DIN" type="input"/>
+        <pin num="13" name="DOUT" type="output"/>
+        <pin num="14" name="DRDY" type="output"/>
+        <pin num="15" name="CLKIN" type="input"/>
+        <pin num="16" name="XTAL2" type="input"/>
+        <pin num="17" name="BYPASS" type="power_out"/>
+        <pin num="18" name="DGND" type="power_in"/>
+        <pin num="19" name="DVDD" type="power_in"/>
+        <pin num="20" name="RESET" type="input"/>
+        <pin num="21" name="AIN0/REFP1" type="passive"/>
+        <pin num="22" name="AIN1/REFN1" type="passive"/>
+        <pin num="23" name="AIN2" type="passive"/>
+        <pin num="24" name="AIN3" type="passive"/>
+        <pin num="25" name="AIN4" type="passive"/>
+        <pin num="26" name="AIN5" type="passive"/>
+        <pin num="27" name="AIN6" type="passive"/>
+        <pin num="28" name="AIN7" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="U2_SOIC8">
+      <fields>
+        <field name="Reference">U2</field>
+        <field name="Value">ADR4525BRZ</field>
+        <field name="Footprint">GP:U2_SOIC8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="power_in"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="power_in"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="power_out"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="GP" part="U3_SOT235">
+      <fields>
+        <field name="Reference">U3</field>
+        <field name="Value">OPA197IDBVR</field>
+        <field name="Footprint">GP:U3_SOT235</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="output"/>
+        <pin num="2" name="2" type="power_in"/>
+        <pin num="3" name="3" type="input"/>
+        <pin num="4" name="4" type="input"/>
+        <pin num="5" name="5" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="GP">
+      <uri>${KIPRJMOD}/GP.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/ADC_CS" class="Default">
+      <node ref="J3" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="R15" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="CS_10" pintype="input"/>
+    </net>
+    <net code="2" name="/ADC_DRDY" class="Default">
+      <node ref="J3" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="DRDY_14" pintype="output"/>
+    </net>
+    <net code="3" name="/ADC_RESET" class="Default">
+      <node ref="J3" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="R14" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="20" pinfunction="RESET_20" pintype="input"/>
+    </net>
+    <net code="4" name="/ADC_START" class="Default">
+      <node ref="J3" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="R16" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="9" pinfunction="START_9" pintype="input"/>
+    </net>
+    <net code="5" name="/ADC_VN" class="Default">
+      <node ref="C13" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C15" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R13" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="24" pinfunction="AIN3_24" pintype="passive"/>
+    </net>
+    <net code="6" name="/ADC_VP" class="Default">
+      <node ref="C13" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C14" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R12" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="23" pinfunction="AIN2_23" pintype="passive"/>
+    </net>
+    <net code="7" name="/BUFFER_OUT" class="Default">
+      <node ref="R12" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="1_1" pintype="output"/>
+      <node ref="U3" pin="4" pinfunction="4_4" pintype="input"/>
+    </net>
+    <net code="8" name="/BYPASS" class="Default">
+      <node ref="C3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="17" pinfunction="BYPASS_17" pintype="power_out"/>
+    </net>
+    <net code="9" name="/CAPN" class="Default">
+      <node ref="C1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="CAPN_5" pintype="output"/>
+    </net>
+    <net code="10" name="/CAPP" class="Default">
+      <node ref="C1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="CAPP_4" pintype="output"/>
+    </net>
+    <net code="11" name="/DIV_1" class="Default">
+      <node ref="R1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="12" name="/DIV_2" class="Default">
+      <node ref="R2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R3" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="13" name="/DIV_3" class="Default">
+      <node ref="R3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R4" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="14" name="/DIV_4" class="Default">
+      <node ref="R4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R5" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="15" name="/DIV_5" class="Default">
+      <node ref="R5" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R6" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="16" name="/DIV_6" class="Default">
+      <node ref="R6" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R7" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="17" name="/DIV_7" class="Default">
+      <node ref="R7" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R8" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="18" name="/DIV_8" class="Default">
+      <node ref="R8" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R9" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="19" name="/DIV_9" class="Default">
+      <node ref="R10" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R9" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="20" name="/DIV_NODE" class="Default">
+      <node ref="R10" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R11" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="3_3" pintype="input"/>
+    </net>
+    <net code="21" name="/INTERNAL_REF" class="Default">
+      <node ref="C2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="REFOUT_8" pintype="power_out"/>
+    </net>
+    <net code="22" name="/KELVIN_N" class="Default">
+      <node ref="J1" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="U1" pin="26" pinfunction="AIN5_26" pintype="passive"/>
+    </net>
+    <net code="23" name="/KELVIN_P" class="Default">
+      <node ref="J1" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="U1" pin="25" pinfunction="AIN4_25" pintype="passive"/>
+    </net>
+    <net code="24" name="/METER_0" class="Default">
+      <node ref="C10" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C11" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C14" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C15" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C6" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C7" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C8" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C9" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="2_2" pintype="power_out"/>
+      <node ref="J2" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R11" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R13" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R16" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="15" pinfunction="CLKIN_15" pintype="input"/>
+      <node ref="U1" pin="18" pinfunction="DGND_18" pintype="power_in"/>
+      <node ref="U1" pin="22" pinfunction="AIN1/REFN1_22" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="AINCOM_3" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="4_4" pintype="power_in"/>
+    </net>
+    <net code="25" name="/METER_3V3" class="Default">
+      <node ref="C6" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C7" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J2" pin="6" pinfunction="6_6" pintype="power_out"/>
+      <node ref="J3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R14" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R15" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="19" pinfunction="DVDD_19" pintype="power_in"/>
+    </net>
+    <net code="26" name="/METER_N2V5" class="Default">
+      <node ref="C12" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C5" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J2" pin="5" pinfunction="5_5" pintype="power_out"/>
+      <node ref="U1" pin="7" pinfunction="AVSS_7" pintype="power_in"/>
+      <node ref="U3" pin="2" pinfunction="2_2" pintype="power_in"/>
+    </net>
+    <net code="27" name="/METER_P2V5" class="Default">
+      <node ref="C12" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C5" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J2" pin="3" pinfunction="3_3" pintype="power_out"/>
+      <node ref="U1" pin="6" pinfunction="AVDD_6" pintype="power_in"/>
+      <node ref="U3" pin="5" pinfunction="5_5" pintype="power_in"/>
+    </net>
+    <net code="28" name="/METER_P5" class="Default">
+      <node ref="C8" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C9" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="1_1" pintype="power_out"/>
+      <node ref="U2" pin="2" pinfunction="2_2" pintype="power_in"/>
+    </net>
+    <net code="29" name="/POST_GUARD_HI" class="Default">
+      <node ref="J1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R1" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="30" name="/REF_2V5" class="Default">
+      <node ref="C10" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C11" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="21" pinfunction="AIN0/REFP1_21" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="6_6" pintype="power_out"/>
+    </net>
+    <net code="31" name="/SPI_MISO" class="Default">
+      <node ref="J3" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="DOUT_13" pintype="output"/>
+    </net>
+    <net code="32" name="/SPI_MOSI" class="Default">
+      <node ref="J3" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="DIN_12" pintype="input"/>
+    </net>
+    <net code="33" name="/SPI_SCLK" class="Default">
+      <node ref="J3" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="SCLK_11" pintype="input"/>
+    </net>
+    <net code="34" name="unconnected-(J3-Pad10)" class="Default">
+      <node ref="J3" pin="10" pinfunction="10_10" pintype="passive+no_connect"/>
+    </net>
+    <net code="35" name="unconnected-(U1-AIN6-Pad27)" class="Default">
+      <node ref="U1" pin="27" pinfunction="AIN6_27" pintype="passive+no_connect"/>
+    </net>
+    <net code="36" name="unconnected-(U1-AIN7-Pad28)" class="Default">
+      <node ref="U1" pin="28" pinfunction="AIN7_28" pintype="passive+no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(U1-AIN8-Pad1)" class="Default">
+      <node ref="U1" pin="1" pinfunction="AIN8_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(U1-AIN9-Pad2)" class="Default">
+      <node ref="U1" pin="2" pinfunction="AIN9_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(U1-XTAL2-Pad16)" class="Default">
+      <node ref="U1" pin="16" pinfunction="XTAL2_16" pintype="input+no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(U2-Pad1)" class="Default">
+      <node ref="U2" pin="1" pinfunction="1_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="41" name="unconnected-(U2-Pad3)" class="Default">
+      <node ref="U2" pin="3" pinfunction="3_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="42" name="unconnected-(U2-Pad5)" class="Default">
+      <node ref="U2" pin="5" pinfunction="5_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="43" name="unconnected-(U2-Pad7)" class="Default">
+      <node ref="U2" pin="7" pinfunction="7_7" pintype="passive+no_connect"/>
+    </net>
+    <net code="44" name="unconnected-(U2-Pad8)" class="Default">
+      <node ref="U2" pin="8" pinfunction="8_8" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

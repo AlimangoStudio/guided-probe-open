@@ -1,0 +1,7 @@
+test_blocked_goal_does_not_expand_the_entire_board (test_adc_router.AdcRouterTests.test_blocked_goal_does_not_expand_the_entire_board) ... ok
+test_off_grid_back_layer_start_never_creates_a_front_stub (test_adc_router.AdcRouterTests.test_off_grid_back_layer_start_never_creates_a_front_stub) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.007s
+
+OK

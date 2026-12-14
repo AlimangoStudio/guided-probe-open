@@ -1,0 +1,13 @@
+{
+  "status": "LIMITED_OFFLINE_REFERENCE_NOT_STANDARDS_CONFORMANCE",
+  "mode01": {
+    "05": {"name": "Engine coolant temperature", "bytes": 1, "scale": 1, "offset": -40, "unit": "C"},
+    "0C": {"name": "Engine speed", "bytes": 2, "scale": 0.25, "offset": 0, "unit": "rpm"},
+    "0D": {"name": "Vehicle speed", "bytes": 1, "scale": 1, "offset": 0, "unit": "km/h"}
+  },
+  "source_notes": "Original minimal numeric facts checked against manufacturer/application documentation; no third-party implementation or DBC copied.",
+  "sources": [
+    "https://www.obdsol.com/knowledgebase/obd-software-development/reading-real-time-data/",
+    "https://cdn.senquip.com/wp-content/uploads/2024/08/13083857/APN0035-Rev-1.0-Reading-OBD-from-a-Light-Vehicle.pdf"
+  ]
+}

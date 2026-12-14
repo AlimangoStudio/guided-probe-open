@@ -1,0 +1,22 @@
+{
+  "revision": "B",
+  "cost_is_hard_constraint": false,
+  "optimization_target_PHP": [
+    10000,
+    15000
+  ],
+  "production_cost_aspiration_PHP": 5000,
+  "components": 24,
+  "modules": 12,
+  "routes": [
+    "OPEN_SOURCE",
+    "COMMERCIAL",
+    "LOWER_COST_EQUIVALENT",
+    "SECOND_HAND",
+    "RECOVERED_REPURPOSED",
+    "CUSTOM_PCBA"
+  ],
+  "alternative_rows": 216,
+  "approved_deviations": 0,
+  "price_status": "UNVERIFIED planning bands; not quotes or confirmed used/recovered inventory"
+}

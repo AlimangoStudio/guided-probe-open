@@ -1,0 +1,48 @@
+{
+  "status": "VERIFIED_SOFTWARE_SOURCE_AND_ARTIFACT_TESTS_ONLY",
+  "tests": 78,
+  "runs": [
+    {
+      "scope": "software",
+      "exit_code": 0,
+      "tests": 60,
+      "shared_lock": true
+    },
+    {
+      "scope": "stage-C",
+      "exit_code": 0,
+      "tests": 11,
+      "shared_lock": false
+    },
+    {
+      "scope": "stage-D",
+      "exit_code": 0,
+      "tests": 5,
+      "shared_lock": false
+    },
+    {
+      "scope": "stage-E",
+      "exit_code": 0,
+      "tests": 2,
+      "shared_lock": false
+    }
+  ],
+  "physical_HMI_qualified": false,
+  "firmware_compiled": false,
+  "energized_release": false,
+  "final_targeted_rechecks": [
+    {
+      "scope": "test_dual_mode.py",
+      "exit_code": 0
+    },
+    {
+      "scope": "test_qualification.py",
+      "exit_code": 0
+    },
+    {
+      "scope": "test_hmi_artifacts.py",
+      "exit_code": 0
+    }
+  ],
+  "final_full_rerun": "Not run: shared suite lock held by another job; earlier locked 78-test run retained, followed by targeted final checks"
+}

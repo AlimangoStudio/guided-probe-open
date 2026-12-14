@@ -1,0 +1,17 @@
+{
+  "required_tree_edges": 14,
+  "routed_tree_edges": 14,
+  "failed_pads": [],
+  "grid_mm": 0.25,
+  "trace_width_mm": 0.2,
+  "native_DRC_required": true,
+  "precision_return_review_complete": false,
+  "fabrication_released": false,
+  "nominal_copper_free_strip_x_mm": [
+    50.1,
+    57.9
+  ],
+  "power_first": true,
+  "isolated_power_qualified": false,
+  "system_working_voltage_rating": null
+}

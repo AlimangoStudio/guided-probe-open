@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "revision": "B",
+  "interface_change": {"revision": "ECR-DUAL-MODE", "authority": "OWNER", "operating_modes": ["AI", "MANUAL"], "physical_pushbutton_rotary_encoders": true, "OLED_status_display": true, "mandatory_step_field": "why_this_test", "supersedes": "Earlier no-local-display/no-knobs interface requirement", "independent_safety_required_in_all_modes": true, "electrical_or_thermal_specification_reduced": false},
+  "cost_policy": {"is_hard_constraint": false, "prototype_optimization_PHP": [10000, 15000], "production_aspiration_PHP": 5000},
+  "qualification_note": "Static screening never qualifies physical hardware or authorizes procurement. DRAFT numeric criteria require engineering review; no owner requirement is reduced.",
+  "modules": {
+    "M01": {"name": "Precision meter", "open_requirements": [], "criteria": [
+      {"metric": "normal_voltage_ceiling", "unit": "V", "op": "le", "value": 30, "authority": "OWNER"},
+      {"metric": "voltage_range_capacity", "unit": "V", "op": "ge", "value": 30, "authority": "OWNER"},
+      {"metric": "dcv_error_reading_percent", "unit": "%", "op": "le", "value": 0.05, "authority": "DRAFT"},
+      {"metric": "dcv_error_absolute", "unit": "mV", "op": "le", "value": 1, "authority": "DRAFT"},
+      {"metric": "normal_voltage_input_resistance", "unit": "Mohm", "op": "ge", "value": 10, "authority": "DRAFT"}]},
+    "M02": {"name": "ESR", "open_requirements": [], "criteria": [
+      {"metric": "reference_frequency", "unit": "kHz", "op": "eq", "value": 100, "authority": "DRAFT"},
+      {"metric": "stimulus_peak_ceiling", "unit": "mV", "op": "le", "value": 100, "authority": "DRAFT"},
+      {"metric": "esr_error_reading_percent", "unit": "%", "op": "le", "value": 10, "authority": "DRAFT"},
+      {"metric": "esr_error_absolute", "unit": "mohm", "op": "le", "value": 10, "authority": "DRAFT"}]},
+    "M03": {"name": "Kelvin finder", "open_requirements": [], "criteria": [
+      {"metric": "force_current_ceiling", "unit": "mA", "op": "le", "value": 100, "authority": "DRAFT"},
+      {"metric": "compliance_ceiling", "unit": "mV", "op": "le", "value": 100, "authority": "DRAFT"},
+      {"metric": "resistance_error_reading_percent", "unit": "%", "op": "le", "value": 2, "authority": "DRAFT"},
+      {"metric": "resistance_error_absolute", "unit": "mohm", "op": "le", "value": 1, "authority": "DRAFT"}]},
+    "M04": {"name": "Supply", "open_requirements": [], "criteria": [
+      {"metric": "voltage_capacity", "unit": "V", "op": "ge", "value": 30, "authority": "OWNER"},
+      {"metric": "current_capacity", "unit": "A", "op": "ge", "value": 5, "authority": "OWNER"},
+      {"metric": "continuous_power_capacity", "unit": "W", "op": "ge", "value": 150, "authority": "OWNER"},
+      {"metric": "system_voltage_ceiling", "unit": "V", "op": "le", "value": 30, "authority": "OWNER"},
+      {"metric": "system_current_ceiling", "unit": "A", "op": "le", "value": 5, "authority": "OWNER"},
+      {"metric": "system_power_ceiling", "unit": "W", "op": "le", "value": 150, "authority": "OWNER"}]},
+    "M05": {"name": "Electronic load", "open_requirements": [], "criteria": [
+      {"metric": "continuous_power_capacity", "unit": "W", "op": "ge", "value": 100, "authority": "OWNER"},
+      {"metric": "system_power_ceiling", "unit": "W", "op": "le", "value": 100, "authority": "OWNER"},
+      {"metric": "current_error_reading_percent", "unit": "%", "op": "le", "value": 0.5, "authority": "DRAFT"},
+      {"metric": "current_error_absolute", "unit": "mA", "op": "le", "value": 5, "authority": "DRAFT"}]},
+    "M06": {"name": "Discharge", "open_requirements": ["Maximum low-voltage capacitance energy and duty cycle"], "criteria": [
+      {"metric": "residual_including_uncertainty", "unit": "mV", "op": "le", "value": 50, "authority": "DRAFT"},
+      {"metric": "residual_dwell", "unit": "s", "op": "ge", "value": 1, "authority": "DRAFT"},
+      {"metric": "rebound_observation", "unit": "s", "op": "ge", "value": 10, "authority": "DRAFT"}]},
+    "M07": {"name": "Clamp input", "open_requirements": ["AC-only versus AC/DC sensor class and current range"], "criteria": []},
+    "M08": {"name": "Guard and isolation", "open_requirements": ["Applicable insulation test levels category environment and fault-current envelope"], "criteria": [
+      {"metric": "fault_evaluation_voltage", "unit": "V", "op": "ge", "value": 450, "authority": "OWNER"},
+      {"metric": "fault_evaluation_capacitance", "unit": "uF", "op": "ge", "value": 470, "authority": "OWNER"}]},
+    "M09": {"name": "Communication", "open_requirements": [], "criteria": [
+      {"metric": "application_esp32_count", "unit": "count", "op": "eq", "value": 1, "authority": "OWNER"},
+      {"metric": "lease_expiry_shutdown_initiation", "unit": "ms", "op": "le", "value": 500, "authority": "DRAFT"},
+      {"metric": "stop_to_isolation", "unit": "ms", "op": "le", "value": 50, "authority": "DRAFT"}]},
+    "M10": {"name": "Scope", "open_requirements": [], "criteria": [
+      {"metric": "active_channels", "unit": "count", "op": "ge", "value": 2, "authority": "OWNER"},
+      {"metric": "analog_bandwidth", "unit": "MHz", "op": "ge", "value": 50, "authority": "OWNER"},
+      {"metric": "sample_rate_two_active_per_channel", "unit": "MSps", "op": "ge", "value": 250, "authority": "DRAFT"},
+      {"metric": "memory_per_active_channel", "unit": "Mpoint", "op": "ge", "value": 1, "authority": "DRAFT"}]},
+    "M11": {"name": "Generator", "open_requirements": ["Frequency waveform amplitude offset load impedance and distortion envelope"], "criteria": []},
+    "M12": {"name": "Calibration", "open_requirements": ["Final intervals environmental range and complete uncertainty budget"], "criteria": []},
+    "M13": {"name": "Car module: separate third unit", "implementation_scope": "OFFLINE_STAGE0_MODEL_ONLY", "controller_boundary": "Separate proposed car ESP32; M09 count applies to the electrical unit", "physical_qualified": false, "vehicle_connection_authorized": false, "open_requirements": ["Normative protocol and flow-control addressing audit", "ESP32 firmware enforcement and hardware TX gate", "Automotive power/transient protection", "Bluetooth transport and Windows mode integration", "K-line implementation", "Real six-make coverage and independent scan-tool comparison", "Honda ABS protocol applicability"], "criteria": [
+      {"metric": "request_rate_ceiling", "unit": "Hz", "op": "le", "value": 10, "authority": "DRAFT"},
+      {"metric": "lease_ceiling", "unit": "ms", "op": "le", "value": 500, "authority": "DRAFT"},
+      {"metric": "sleep_current_ceiling", "unit": "mA", "op": "le", "value": 5, "authority": "DRAFT"},
+      {"metric": "idle_before_sleep", "unit": "min", "op": "le", "value": 5, "authority": "DRAFT"},
+      {"metric": "battery_sense_range", "unit": "V", "op": "ge", "value": 20, "authority": "DRAFT"},
+      {"metric": "battery_sense_error", "unit": "%", "op": "le", "value": 2, "authority": "DRAFT"}]}
+  }
+}

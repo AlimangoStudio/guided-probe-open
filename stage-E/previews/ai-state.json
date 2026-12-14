@@ -1,0 +1,133 @@
+{
+  "status": "COMPLETE",
+  "error": null,
+  "step": "repeat",
+  "instruction": "Synthetic verification: automatically configured next step.",
+  "test_name": "Output stability verification",
+  "power_state": "SIMULATED",
+  "instrument_setup": {
+    "instrument": "meter",
+    "function": "VOLT:DC",
+    "range": "AUTO"
+  },
+  "why_this_test": "Repeating the simulated rail test checks output stability across separate voltage readings.",
+  "details": "",
+  "why_validation": {
+    "word_count": 12,
+    "preferred_length": true
+  },
+  "target": "SYNTHETIC/verification",
+  "mode": "VOLT:DC",
+  "unit": "V",
+  "expected": [
+    20.5,
+    21.5
+  ],
+  "value": 21.0018,
+  "simulated": true,
+  "history": [
+    {
+      "step": "rail",
+      "value": 21.0018,
+      "unit": "V",
+      "interpretation": "WITHIN_EXPECTED",
+      "simulated": true,
+      "operating_mode": "MANUAL"
+    },
+    {
+      "step": "rail",
+      "value": 21.0018,
+      "unit": "V",
+      "interpretation": "WITHIN_EXPECTED",
+      "simulated": true,
+      "operating_mode": "AI"
+    },
+    {
+      "step": "repeat",
+      "value": 21.0018,
+      "unit": "V",
+      "interpretation": "WITHIN_EXPECTED",
+      "simulated": true,
+      "operating_mode": "AI"
+    }
+  ],
+  "instrument": "SIMULATOR,NO_HARDWARE,0,0.1",
+  "photo_sha256": "9fe67fdb8872dffb8e3e99bb30d7a9f7bd1133380243258f8eae4aec1e4ce47a",
+  "controls": {
+    "revision": 5,
+    "operating_mode": "AI",
+    "setting": {
+      "instrument": "meter",
+      "function": "VOLT:DC",
+      "requested_range": "AUTO",
+      "effective_range": 30.0
+    },
+    "phase": "OFF",
+    "last_origin": "AI",
+    "reason": null,
+    "oled_lines": [
+      "AI meter",
+      "VOLT:DC",
+      "AUTO 30.0",
+      "21.0018 V",
+      "COMPLETE",
+      "rev 5"
+    ],
+    "instruments": [
+      {
+        "id": "meter",
+        "identity": "SIMULATOR,NO_HARDWARE,0,0.1",
+        "functions": [
+          "CAP",
+          "CLAMP",
+          "CONT",
+          "DIOD",
+          "ESR",
+          "LOWR",
+          "RES",
+          "VOLT:DC"
+        ]
+      }
+    ],
+    "ranges": {
+      "VOLT:DC": [
+        0.3,
+        3.0,
+        30.0
+      ],
+      "RES": [
+        300.0,
+        3000.0,
+        30000.0,
+        300000.0,
+        3000000.0
+      ],
+      "CONT": [
+        300.0
+      ],
+      "DIOD": [
+        3.0
+      ],
+      "CAP": [
+        1e-06,
+        0.0001,
+        0.01
+      ],
+      "ESR": [
+        1.0,
+        10.0,
+        100.0
+      ],
+      "LOWR": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "CLAMP": [
+        10.0,
+        100.0
+      ]
+    }
+  },
+  "diagnostic_step_active": true
+}

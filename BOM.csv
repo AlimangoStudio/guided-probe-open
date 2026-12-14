@@ -1,0 +1,25 @@
+Item,Qty,Role,Marketplace_search_term,Rough_PHP_line_low,Rough_PHP_line_high,Second_source_option,Status
+ESP32 WROOM DevKit with USB UART,1,One application controller,ESP32 DevKit V1 WROOM 32,200,450,ESP32 DevKitC exact pinout requalification,UNVERIFIED estimate stock and exact revision
+Bare ADS1256 module,1,Precision meter ADC,ADS1256 ADC module SPI no STM32,450,1000,PCB fabrication service assembled ADS1256 daughterboard,UNVERIFIED bare module availability
+ADS1115 module,1,Auxiliary slow supervisor not ESR ADC,ADS1115 16 bit ADC,150,250,ADS1115 different seller inspected board,VERIFIED indexed listing exists stock UNVERIFIED
+INA226 modules,2,Independent power and load monitoring,INA226 CJMCU 226,340,600,PCB fabrication service INA226 assembly,VERIFIED indexed listing exists exact shunt UNVERIFIED
+Programmable CV CC supply module 150W minimum,1,0 to 30V 5A control,DPS5005 communication UART DPM8605,1500,3000,Custom EEZ derived PCB fabrication service power board cost unknown,BLOCKED exact headless SKU
+Boxed isolated DC adapter headroom for 150W output,1,External power input no mains on carrier,36V 6A power adapter isolated,1000,2200,Qualified 36V 200W plus adapter from another manufacturer,BLOCKED safety and stock qualification
+Fixed isolated USB assembly with isolated power,1,Laptop isolation,ADUM3160 USB isolator isolated power,500,1100,ADUM4160 assembly candidate with engineering qualification and quote pending,BLOCKED system isolation qualification
+Digital isolation daughterboards,2,Separate meter and power data domains,ADUM1401 SPI isolation ISO1540 I2C isolation,350,900,PCB fabrication service assembled specified isolators,UNVERIFIED topology and pinout
+Isolated DC DC and low noise analog rails set,1,Power floating measurement domain,B0505S isolated DC DC low noise regulator,250,700,Qualified isolated module with PCB fabrication service regulator,BLOCKED fault voltage rating
+Precision reference and buffer set,1,Reference and bipolar front end,ADR4525 OPA197 precision reference op amp,250,650,REF5025 and OPA2197 with redesigned board,UNVERIFIED exact parts online marketplace authenticity
+Range excitation and sense amplifiers set,1,Ohms diode Kelvin functions,OPA197 INA826 precision op amp module,350,900,PCB fabrication service assembled selected AFE,UNVERIFIED circuit and sourcing
+DAC and stimulus switch set,1,Low level setpoints and pulse generation,MCP4728 DAC module analog switch,200,500,AD5683 module with interface redesign,UNVERIFIED DAC settling and source protection
+ESR timing sample stage,1,Pulse or synchronous acquisition,ESR meter sample hold amplifier LF398,300,900,PCB fabrication service assembled faster ADC AFE,BLOCKED no qualified complete stage
+Rated relays cutoff FETs drivers and feedback set,1,Break before make and source disconnect,DC safety relay signal relay MOSFET driver,500,1400,Qualified manufacturer relays PCB fabrication service assembly,BLOCKED 450V ratings and DC interruption
+Comparator watchdog latch STOP chain set,1,Independent safety interlocks,LM393 comparator watchdog latch NC emergency stop,250,650,PCB fabrication service assembled supervisor circuit,UNVERIFIED complete safety design
+HRC DC rated fuse holder resistor strings clamps set,1,Input fault protection,ceramic HRC fuse DC rated fuse holder high voltage resistor,500,1600,Authorized sourced protection assembly PCB fabrication service,BLOCKED 47.6J coordination and availability
+100W load MOSFET amplifier shunt set,1,Load constant current circuit,linear MOSFET electronic load shunt op amp,450,1200,Re load derived PCB fabrication service assembled stage,BLOCKED MOSFET linear SOA
+Heatsink fan hardware thermal cutoff set,1,100W continuous thermal management,100W heatsink fan thermostat thermal switch,450,1000,Larger qualified cooler with thermal review,UNVERIFIED thermal performance
+Discharge power resistors switches and sensing set,1,Low voltage capacitor discharge,aluminum power resistor 50W MOSFET relay,180,500,Wirewound pulse rated resistor bank,BLOCKED approved low voltage energy envelope
+Commercial insulated clamp or CT,1,Non contact current input,SCT 013 030 current clamp AC current sensor,350,1000,Documented insulated voltage output clamp,BLOCKED exact model rating AC DC scope
+Kelvin probes ordinary probes shrouded terminals set,1,User connections,4 wire Kelvin clips needle multimeter probes shrouded banana,400,1000,Qualified branded probes exact voltage rating,UNVERIFIED fault ratings
+Carrier PCB and assembly allocated per prototype,1,PCB fabrication service sockets and safety circuitry,PCB fabrication service carrier PCBA,700,2000,Separate daughterboard assembly costs need quote,BLOCKED no manufacturing data or quote
+Enclosure harness sockets LED beeper STOP set,1,Touch safe assembly and controls,ABS enclosure NC STOP LED active buzzer JST connector,500,1100,Alternate enclosure same isolation clearances,UNVERIFIED exact BOM
+Calibration standards and fixture allocated,1,Prototype verification known standards,precision resistor capacitor reference Kelvin fixture,250,1000,Traceable lab standards cost separate,UNVERIFIED no accuracy certification

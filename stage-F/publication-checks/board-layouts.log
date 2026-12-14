@@ -1,0 +1,8 @@
+test_adc_candidate_has_dedicated_ground_and_short_local_bypass_placement (test_board_layouts.BoardLayoutTests.test_adc_candidate_has_dedicated_ground_and_short_local_bypass_placement) ... ok
+test_hmi_has_clean_current_native_checks_and_unchanged_schematic (test_board_layouts.BoardLayoutTests.test_hmi_has_clean_current_native_checks_and_unchanged_schematic) ... ok
+test_same_net_vias_still_need_manufacturing_hole_spacing (test_board_layouts.BoardLayoutTests.test_same_net_vias_still_need_manufacturing_hole_spacing) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.046s
+
+OK

@@ -1,0 +1,5 @@
+﻿candidate,base_PHP_target,price_verified,voltage_claim_V,current_claim_A,power_claim_W,digital_control,decision,reason
+DPS5005 communication variant,1000,False,50,5,250,Modbus documented,ADAPT_PENDING_BENCH_QUALIFICATION,Protocol implementation available; exact communication SKU and actual 150W continuous performance must be verified.
+XY5005E / XY5008E listing,1000,False,50,5,250,Exact listing/variant UNVERIFIED,UNVERIFIED_CANDIDATE,online marketplace listing found; marketing mixes buck/boost and model variants. Do not assume serial support or ratings from title.
+XL4016 potentiometer CC/CV board,1000,False,30,5,150,No verified serial interface,REJECT_AS_IS,Potentiometer feedback is not software control; DAC replacement requires a complete module-specific loop/protection redesign.
+Low-power 120W/150W-advertised small buck board,1000,False,30,5,120,UNVERIFIED,REJECT_UNDERSPECIFIED,A 120W limit cannot supply the required 150W. No price-based relaxation is permitted.

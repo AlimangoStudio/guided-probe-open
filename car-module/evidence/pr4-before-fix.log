@@ -1,0 +1,50 @@
+test_disabled_flow_control_cannot_be_masked_by_another_ecu_after_timeout (test_car_stage0.CarReviewRegressions.test_disabled_flow_control_cannot_be_masked_by_another_ecu_after_timeout) ... FAIL
+test_later_support_refresh_revokes_descendant_blocks (test_car_stage0.CarReviewRegressions.test_later_support_refresh_revokes_descendant_blocks) ... FAIL
+test_pending_final_reply_before_lease_expiry_is_observed_without_renewal (test_car_stage0.CarReviewRegressions.test_pending_final_reply_before_lease_expiry_is_observed_without_renewal) ... ok
+test_pending_reply_cannot_extend_the_lease (test_car_stage0.CarReviewRegressions.test_pending_reply_cannot_extend_the_lease) ... ok
+test_silent_responder_cannot_retain_support_after_a_refresh (test_car_stage0.CarReviewRegressions.test_silent_responder_cannot_retain_support_after_a_refresh) ... ERROR
+
+======================================================================
+ERROR: test_silent_responder_cannot_retain_support_after_a_refresh (test_car_stage0.CarReviewRegressions.test_silent_responder_cannot_retain_support_after_a_refresh)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/software\test_car_stage0.py", line 466, in test_silent_responder_cannot_retain_support_after_a_refresh
+    with self.assertRaises(PermissionError):a.query(1,12)
+                                            ~~~~~~~^^^^^^
+  File "<repo>/software\car_session.py", line 28, in query
+    reply=self.transport.call('OBD',service=service,pid=pid,freeze_frame=freeze_frame)
+  File "<repo>/software\car_offline.py", line 230, in call
+    raw=self.module.handle(message)
+  File "<repo>/software\car_offline.py", line 127, in handle
+    try:return self._handle(raw)
+               ~~~~~~~~~~~~^^^^^
+  File "<repo>/software\car_offline.py", line 164, in _handle
+    else:result=self._obd(now,**args)
+                ~~~~~~~~~^^^^^^^^^^^^
+  File "<repo>/software\car_offline.py", line 214, in _obd
+    if not responses or self.assembler.pending or waiting:raise TransportFault('Incomplete/no fake ECU response')
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+transports.TransportFault: Incomplete/no fake ECU response
+
+======================================================================
+FAIL: test_disabled_flow_control_cannot_be_masked_by_another_ecu_after_timeout (test_car_stage0.CarReviewRegressions.test_disabled_flow_control_cannot_be_masked_by_another_ecu_after_timeout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/software\test_car_stage0.py", line 441, in test_disabled_flow_control_cannot_be_masked_by_another_ecu_after_timeout
+    with self.assertRaises(TransportFault):t.call('OBD',service=9,pid=2,freeze_frame=None)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: TransportFault not raised
+
+======================================================================
+FAIL: test_later_support_refresh_revokes_descendant_blocks (test_car_stage0.CarReviewRegressions.test_later_support_refresh_revokes_descendant_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/software\test_car_stage0.py", line 455, in test_later_support_refresh_revokes_descendant_blocks
+    with self.assertRaises(PermissionError):a.query(1,0x41)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: PermissionError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+FAILED (failures=2, errors=1)

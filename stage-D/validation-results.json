@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-07",
+  "status": "VERIFIED_SOFTWARE_AND_SOURCE_CHECKS_ONLY",
+  "distinct_tests_passed": 60,
+  "runs": [
+    {"scope": "software", "tests": 44, "result": "PASS", "fresh_run_seconds": 2.047, "shared_suite_lock_used": true},
+    {"scope": "stage-C/test_design.py", "tests": 11, "result": "PASS", "run_seconds": 0.017},
+    {"scope": "stage-D/test_stage_d_artifacts.py", "tests": 5, "result": "PASS", "run_seconds": 0.186},
+    {"scope": "software/test_stage_d.py targeted recheck", "tests": 9, "result": "PASS", "included_in_distinct_total": true}
+    ,{"scope": "software/test_instrument_services.py final current-envelope recheck", "tests": 4, "result": "PASS", "included_in_distinct_total": true}
+  ],
+  "native_ERC": "PASS_FOR_FOUR_DEVELOPMENT_SCHEMATICS",
+  "native_DRC": "FAIL_FOR_ALL_FOUR_BOARDS_SEE_NATIVE_REPORTS",
+  "native_schematic_PCB_parity": "ZERO_MISMATCHES_FOR_FOUR_BOARDS",
+  "physical_instrument_tested": false,
+  "electrical_safety_qualified": false,
+  "thermal_qualified": false,
+  "unpowered_fit_mesh_export_authorized": true,
+  "energized_enclosure_authorized": false,
+  "browser": "Local headless Chrome screenshot; completed two-step SIMULATED test card",
+  "AI_diagnosis_implemented": false
+}

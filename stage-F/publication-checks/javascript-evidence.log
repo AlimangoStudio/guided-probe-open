@@ -1,0 +1,18 @@
+PASS no camera permission request occurs at load
+PASS denied permission leaves camera closed
+PASS close during permission request stops the late stream
+PASS late enumeration cannot relabel a closed camera live
+PASS closing while a still encodes cancels its exports
+PASS oversized recording never exports a misleading partial clip
+PASS capture before first frame exports nothing
+PASS a still hash matches exported bytes and has no diagnostic authority
+PASS repeated clicks cannot create overlapping capture exports
+PASS state failure is explicit and does not erase a valid still
+PASS oversized frame and oversized encoded still are refused
+PASS double Stop waits for the final recorder data event
+PASS recording timeout exports a complete clip and asynchronous sidecar
+PASS closing cancels recording and cleans up unexpected audio tracks
+PASS recorder startup failure leaves no recording timer or stuck controls
+PASS an unsolicited recorder stop is not attributed to the user
+PASS late stop event cannot block or clear a reopened recording
+17/17 evidence regressions passed

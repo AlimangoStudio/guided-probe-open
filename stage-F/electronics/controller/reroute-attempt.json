@@ -1,0 +1,156 @@
+{
+  "nets": [
+    {
+      "net": "/CTRL_0",
+      "pads": 18,
+      "connected_tree_edges": 17,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/CTRL_3V3",
+      "pads": 5,
+      "connected_tree_edges": 4,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/HEARTBEAT",
+      "pads": 3,
+      "connected_tree_edges": 2,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/GUARD_OK",
+      "pads": 3,
+      "connected_tree_edges": 2,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/STOP_OK",
+      "pads": 3,
+      "connected_tree_edges": 2,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/SOURCE_REQ",
+      "pads": 3,
+      "connected_tree_edges": 2,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/LOAD_REQ",
+      "pads": 3,
+      "connected_tree_edges": 2,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/EXCITE_REQ",
+      "pads": 3,
+      "connected_tree_edges": 2,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/SPI_MOSI",
+      "pads": 2,
+      "connected_tree_edges": 1,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/I2C_SCL",
+      "pads": 2,
+      "connected_tree_edges": 1,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/I2C_SDA",
+      "pads": 2,
+      "connected_tree_edges": 1,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/SPI_MISO",
+      "pads": 2,
+      "connected_tree_edges": 1,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/SPI_SCLK",
+      "pads": 2,
+      "connected_tree_edges": 1,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/PWR_TX",
+      "pads": 2,
+      "connected_tree_edges": 1,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/PWR_RX",
+      "pads": 2,
+      "connected_tree_edges": 1,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/LED_DRIVE",
+      "pads": 2,
+      "connected_tree_edges": 1,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/BEEP_DRIVE",
+      "pads": 2,
+      "connected_tree_edges": 1,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/ADC_CS",
+      "pads": 2,
+      "connected_tree_edges": 1,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/ADC_DRDY",
+      "pads": 2,
+      "connected_tree_edges": 1,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/ADC_RESET",
+      "pads": 2,
+      "connected_tree_edges": 1,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/ADC_START",
+      "pads": 2,
+      "connected_tree_edges": 1,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/LED_A",
+      "pads": 2,
+      "connected_tree_edges": 1,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/BEEP_LOW",
+      "pads": 3,
+      "connected_tree_edges": 2,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/BEEP_BASE",
+      "pads": 3,
+      "connected_tree_edges": 2,
+      "unrouted_pads": []
+    },
+    {
+      "net": "/USB_5V_BUS",
+      "pads": 4,
+      "connected_tree_edges": 3,
+      "unrouted_pads": []
+    }
+  ],
+  "native_DRC_required": true,
+  "fabrication_released": false
+}

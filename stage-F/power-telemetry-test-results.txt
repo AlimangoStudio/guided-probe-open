@@ -1,0 +1,20 @@
+VERIFIED — software verification, 2026-12-07
+
+Command:
+"C:\Program Files\Git\bin\bash.exe" <suite-lock.sh> guided-probe-power-telemetry python -m unittest discover -s software -v
+
+Observed completion:
+Ran 96 tests in 10.951s
+OK
+Exit code: 0
+
+The run includes 10 power-telemetry tests and 6 power-routing tests.
+Numeric telemetry fixtures are synthetic and do not qualify physical hardware.
+The suite's demonstration output was explicitly labelled SIMULATED.
+
+Additional command:
+node --check software/visual/app.js
+Exit code: 0
+
+This file summarizes actual command results; it is not a verbatim full-suite transcript.
+BLOCKED — physical source/meter communication, timing and isolation qualification.

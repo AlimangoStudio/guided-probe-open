@@ -1,0 +1,10 @@
+{
+  "status":"BLOCKED_NO_SERIAL_PORT_EXPOSED_TO_SESSION",
+  "inventory_method":"System.IO.Ports.SerialPort.GetPortNames()",
+  "exposed_serial_ports":[],
+  "physical_communication_tested":false,
+  "board_flashed":false,
+  "OLED_or_encoder_hardware_tested":false,
+  "software_protocol_tests_are_not_physical_tests":true,
+  "next_required":"Connect and identify the intended ESP32/HMI test assembly; verify the isolated/control-side link and measure encoder/display behavior before claiming hardware communication."
+}

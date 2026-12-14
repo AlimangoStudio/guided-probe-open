@@ -1,0 +1,120 @@
+{
+  "status": "PASS_SOFTWARE_AND_SOURCE_CHECKS_ONLY",
+  "verified_at_utc": "2026-12-08T10:49:09.620240+00:00",
+  "python_tests": 203,
+  "runs": [
+    {
+      "scope": "software",
+      "exit_code": 0,
+      "python_tests": 168,
+      "shared_full_suite_lock": true
+    },
+    {
+      "scope": "javascript-selection",
+      "exit_code": 0,
+      "python_tests": 0,
+      "shared_full_suite_lock": false
+    },
+    {
+      "scope": "javascript-syntax",
+      "exit_code": 0,
+      "python_tests": 0,
+      "shared_full_suite_lock": false
+    },
+    {
+      "scope": "javascript-evidence",
+      "exit_code": 0,
+      "python_tests": 0,
+      "shared_full_suite_lock": false,
+      "javascript_cases_passed": 17,
+      "javascript_cases_total": 17
+    },
+    {
+      "scope": "javascript-evidence-syntax",
+      "exit_code": 0,
+      "python_tests": 0,
+      "shared_full_suite_lock": false
+    },
+    {
+      "scope": "javascript-camera-fixture-syntax",
+      "exit_code": 0,
+      "python_tests": 0,
+      "shared_full_suite_lock": false
+    },
+    {
+      "scope": "javascript-camera-acceptance-syntax",
+      "exit_code": 0,
+      "python_tests": 0,
+      "shared_full_suite_lock": false
+    },
+    {
+      "scope": "board-layouts",
+      "exit_code": 0,
+      "python_tests": 3,
+      "shared_full_suite_lock": false
+    },
+    {
+      "scope": "adc-router",
+      "exit_code": 0,
+      "python_tests": 2,
+      "shared_full_suite_lock": false
+    },
+    {
+      "scope": "isolation-layout",
+      "exit_code": 0,
+      "python_tests": 2,
+      "shared_full_suite_lock": false
+    },
+    {
+      "scope": "fault-latch",
+      "exit_code": 0,
+      "python_tests": 5,
+      "shared_full_suite_lock": false
+    },
+    {
+      "scope": "load-power-layout",
+      "exit_code": 0,
+      "python_tests": 6,
+      "shared_full_suite_lock": false
+    },
+    {
+      "scope": "native-net-sync",
+      "exit_code": 0,
+      "python_tests": 1,
+      "shared_full_suite_lock": false
+    },
+    {
+      "scope": "load-limits",
+      "exit_code": 0,
+      "python_tests": 3,
+      "shared_full_suite_lock": false
+    },
+    {
+      "scope": "load-monitor",
+      "exit_code": 0,
+      "python_tests": 7,
+      "shared_full_suite_lock": false
+    },
+    {
+      "scope": "review-evidence",
+      "exit_code": 0,
+      "python_tests": 2,
+      "shared_full_suite_lock": false
+    },
+    {
+      "scope": "panel-geometry",
+      "exit_code": 0,
+      "python_tests": 1,
+      "shared_full_suite_lock": false
+    },
+    {
+      "scope": "browser-evidence",
+      "exit_code": 0,
+      "python_tests": 3,
+      "shared_full_suite_lock": false
+    }
+  ],
+  "hardware_qualified": false,
+  "fabrication_released": false,
+  "energized_operation_authorized": false
+}

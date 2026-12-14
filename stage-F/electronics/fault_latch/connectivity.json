@@ -1,0 +1,279 @@
+[
+  {
+    "ref": "U1",
+    "value": "CD4093BE",
+    "pins": {
+      "1": "SET_N",
+      "2": "FAULT_Q_N",
+      "3": "FAULT_Q",
+      "4": "FAULT_Q_N",
+      "5": "FAULT_Q",
+      "6": "RESET_N",
+      "7": "POWER_0",
+      "8": "RESET_EDGE",
+      "9": "ALLOW_OFF",
+      "10": "RESET_ARM_N",
+      "11": "RESET_ARM",
+      "12": "RESET_ARM_N",
+      "13": "RESET_ARM_N",
+      "14": "POWER_P12"
+    }
+  },
+  {
+    "ref": "U2",
+    "value": "CD4093BE",
+    "pins": {
+      "1": "RESET_ARM",
+      "2": "SET_N",
+      "3": "RESET_N",
+      "4": "BOOT_FAULT",
+      "5": "BOOT_RC",
+      "6": "BOOT_RC",
+      "7": "POWER_0",
+      "8": "BOOT_FAULT",
+      "9": "BOOT_FAULT",
+      "10": "BOOT_OK_N",
+      "11": "NC_UNUSED_GATE",
+      "12": "POWER_0",
+      "13": "POWER_0",
+      "14": "POWER_P12"
+    }
+  },
+  {
+    "ref": "J1",
+    "value": "POWER_DOMAIN_LOAD_HARNESS",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "POWER_0",
+      "3": "OC_FAULT_N",
+      "4": "LOAD_ALLOW",
+      "5": "CLAMP_RELEASE"
+    }
+  },
+  {
+    "ref": "J2",
+    "value": "INDEPENDENT_NC_SAFETY_LOOP",
+    "pins": {
+      "1": "LOOP_FEED",
+      "2": "LOOP_OK"
+    }
+  },
+  {
+    "ref": "J3",
+    "value": "PHYSICAL_MOMENTARY_RESET",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "RESET_RAW"
+    }
+  },
+  {
+    "ref": "Q1",
+    "value": "2N7002 fault clamp",
+    "pins": {
+      "1": "FAULT_GATE",
+      "2": "POWER_0",
+      "3": "CLAMP_RELEASE"
+    }
+  },
+  {
+    "ref": "Q2",
+    "value": "MMBT3904 allow sense",
+    "pins": {
+      "1": "ALLOW_BASE",
+      "2": "POWER_0",
+      "3": "ALLOW_OFF"
+    }
+  },
+  {
+    "ref": "R1",
+    "value": "1k",
+    "pins": {
+      "1": "FAULT_Q",
+      "2": "FAULT_GATE"
+    }
+  },
+  {
+    "ref": "R2",
+    "value": "100k",
+    "pins": {
+      "1": "FAULT_GATE",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "R3",
+    "value": "22k",
+    "pins": {
+      "1": "LOAD_ALLOW",
+      "2": "ALLOW_BASE"
+    }
+  },
+  {
+    "ref": "R4",
+    "value": "100k",
+    "pins": {
+      "1": "ALLOW_BASE",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "R5",
+    "value": "10k",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "ALLOW_OFF"
+    }
+  },
+  {
+    "ref": "R6",
+    "value": "10k",
+    "pins": {
+      "1": "RESET_RAW",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "R7",
+    "value": "4k7",
+    "pins": {
+      "1": "RESET_DRIVE",
+      "2": "RESET_EDGE"
+    }
+  },
+  {
+    "ref": "R8",
+    "value": "100k",
+    "pins": {
+      "1": "RESET_EDGE",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "R9",
+    "value": "100k",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "BOOT_RC"
+    }
+  },
+  {
+    "ref": "R10",
+    "value": "47k",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "SET_N"
+    }
+  },
+  {
+    "ref": "R11",
+    "value": "10k",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "OC_FAULT_N"
+    }
+  },
+  {
+    "ref": "R12",
+    "value": "10k",
+    "pins": {
+      "1": "LOOP_OK",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "R13",
+    "value": "1k",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "LOOP_FEED"
+    }
+  },
+  {
+    "ref": "C1",
+    "value": "10n 25V",
+    "pins": {
+      "1": "RESET_RAW",
+      "2": "RESET_DRIVE"
+    }
+  },
+  {
+    "ref": "C2",
+    "value": "100n 25V",
+    "pins": {
+      "1": "BOOT_RC",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "C3",
+    "value": "100n 25V",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "C4",
+    "value": "100n 25V",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "C5",
+    "value": "10u 25V",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "D1",
+    "value": "BAT54WS",
+    "pins": {
+      "1": "RESET_EDGE",
+      "2": "POWER_0"
+    }
+  },
+  {
+    "ref": "D2",
+    "value": "BAT54WS",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "RESET_EDGE"
+    }
+  },
+  {
+    "ref": "D3",
+    "value": "BAT54WS",
+    "pins": {
+      "1": "POWER_P12",
+      "2": "BOOT_RC"
+    }
+  },
+  {
+    "ref": "D4",
+    "value": "BAT54WS",
+    "pins": {
+      "1": "OC_FAULT_N",
+      "2": "SET_N"
+    }
+  },
+  {
+    "ref": "D5",
+    "value": "BAT54WS",
+    "pins": {
+      "1": "LOOP_OK",
+      "2": "SET_N"
+    }
+  },
+  {
+    "ref": "D6",
+    "value": "BAT54WS",
+    "pins": {
+      "1": "BOOT_OK_N",
+      "2": "SET_N"
+    }
+  }
+]

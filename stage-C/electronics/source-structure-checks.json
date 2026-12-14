@@ -1,0 +1,23 @@
+[
+  {
+    "board": "controller",
+    "components": 20,
+    "structure_parse": "PASS",
+    "native_KiCad_ERC_DRC": "NOT_RUN",
+    "fabrication_released": false
+  },
+  {
+    "board": "load_cc",
+    "components": 36,
+    "structure_parse": "PASS",
+    "native_KiCad_ERC_DRC": "NOT_RUN",
+    "fabrication_released": false
+  },
+  {
+    "board": "meter_adc",
+    "components": 37,
+    "structure_parse": "PASS",
+    "native_KiCad_ERC_DRC": "NOT_RUN",
+    "fabrication_released": false
+  }
+]

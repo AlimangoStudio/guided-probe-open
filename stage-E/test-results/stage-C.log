@@ -1,0 +1,16 @@
+test_ads1262_pin_fixture_matches_manufacturer_pin_table (test_design.DesignTests.test_ads1262_pin_fixture_matches_manufacturer_pin_table) ... ok
+test_divider_is_contiguous_and_10Mohm_or_greater (test_design.DesignTests.test_divider_is_contiguous_and_10Mohm_or_greater) ... ok
+test_fabrication_release_is_locked_and_no_mesh_files_exist (test_design.DesignTests.test_fabrication_release_is_locked_and_no_mesh_files_exist) ... ok
+test_fault_voltage_is_never_reported_as_safe (test_design.DesignTests.test_fault_voltage_is_never_reported_as_safe) ... ok
+test_load_defaults_kill_from_analog_power_not_missing_logic_rail (test_design.DesignTests.test_load_defaults_kill_from_analog_power_not_missing_logic_rail) ... ok
+test_load_disabled_bias_exceeds_max_offset_without_claiming_loop_stability (test_design.DesignTests.test_load_disabled_bias_exceeds_max_offset_without_claiming_loop_stability) ... ok
+test_low_voltage_boards_do_not_bridge_control_and_meter_grounds (test_design.DesignTests.test_low_voltage_boards_do_not_bridge_control_and_meter_grounds) ... ok
+test_pads_fit_designed_board_outline_and_no_cross_net_overlap (test_design.DesignTests.test_pads_fit_designed_board_outline_and_no_cross_net_overlap) ... ok
+test_reference_packages_have_all_numbered_pads (test_design.DesignTests.test_reference_packages_have_all_numbered_pads) ... ok
+test_required_adc_capacitor_connections (test_design.DesignTests.test_required_adc_capacitor_connections) ... ok
+test_thermal_design_detects_undersized_heatsink (test_design.DesignTests.test_thermal_design_detects_undersized_heatsink) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.012s
+
+OK

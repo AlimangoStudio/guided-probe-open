@@ -1,0 +1,5 @@
+AUTHORIZED ONLY: unpowered dimensional-fit mockup. No wiring, energized electronics, mains, charged capacitors, power MOSFETs or hot components.
+Use dummy boards or inert dimensional surrogates. Attach the UNPOWERED FIT ONLY warning tag.
+These meshes do not authorize an electrical instrument enclosure or establish a flame rating.
+Fit-check board holes, trays, joining bridges, rails and replaceable panels. Record collisions, shrinkage and fastening issues before revising the common parameters.
+Slicer settings/supports and material-specific shrinkage need printer review. 3MF files contain meshes, not qualified printer/process settings.

@@ -1,0 +1,9 @@
+{
+  "status":"PROVISIONAL_COMPARISON_NOT_FINAL_SELECTION",
+  "two_knobs":{"controls":"Field navigation plus value/action adjustment","benefits":["Compact panel","Less assembly and wiring","Fewer external parts"],"tradeoffs":["More field navigation","Greater dependence on selected context","Workflow actions share the same menu"]},
+  "four_knobs":{"controls":["Instrument","Function","Range","Workflow"],"benefits":["Direct field access","Clearer physical labels","Dedicated expert workflow control"],"tradeoffs":["Larger panel and rear clearance","More wiring and validation","Additional exposed controls can be bumped"]},
+  "mitigations":["Rotation edits an unapplied draft","Push applies through the common safety path","Stale display/control/plan revisions cannot issue expert actions","OLED carries short status only; learning and detailed decisions stay in Windows"],
+  "recommendation":"Four as the professional-use candidate; retain both mockups until measured usability and fit checks are complete.",
+  "new_safety_limits":false,
+  "physical_usability_tested":false
+}

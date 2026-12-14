@@ -1,0 +1,101 @@
+(footprint "U2_SOIC8"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "U2"
+		(at 0 -2.5 0)
+		(layer "F.SilkS")
+		(uuid "da76b97a-378e-4a19-9813-6172075f0a6c")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "ADR4525BRZ"
+		(at 0 2.5 0)
+		(layer "F.Fab")
+		(uuid "62b061db-7169-4d67-97c4-e859effcf9f5")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f2dd785f-b595-451c-9cdb-c1968ac6b441")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "864b7830-d695-43f8-8137-1dae03be8e2a")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "1" smd rect
+		(at -2.8 -1.905)
+		(size 1.55 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f3f8ac49-bc7d-4498-8c00-b555df09782e")
+	)
+	(pad "2" smd rect
+		(at -2.8 -0.635)
+		(size 1.55 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f4b2ba39-ca05-47c7-92fb-2f73d8975f4e")
+	)
+	(pad "3" smd rect
+		(at -2.8 0.635)
+		(size 1.55 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "d1967d16-ef86-4611-af82-83172f71f2bb")
+	)
+	(pad "4" smd rect
+		(at -2.8 1.905)
+		(size 1.55 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "9c574c88-4b7c-4aa3-b6ca-875a28d0b7b4")
+	)
+	(pad "5" smd rect
+		(at 2.8 1.905)
+		(size 1.55 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "5d48ffae-b26b-464e-8781-ec5bee0a4356")
+	)
+	(pad "6" smd rect
+		(at 2.8 0.635)
+		(size 1.55 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "82e7b536-436c-4d05-b553-0889fc263d8c")
+	)
+	(pad "7" smd rect
+		(at 2.8 -0.635)
+		(size 1.55 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "70923c70-7c02-41fc-a79a-8576b7a83243")
+	)
+	(pad "8" smd rect
+		(at 2.8 -1.905)
+		(size 1.55 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "a69cff39-98b9-4872-96c0-8502ffbb86c8")
+	)
+	(embedded_fonts no)
+)

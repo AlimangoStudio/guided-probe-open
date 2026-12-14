@@ -1,0 +1,83 @@
+{
+  "status": "PASS_SYNTHETIC_BROWSER_ONLY",
+  "checks": [
+    "denied camera refusal",
+    "unavailable camera refusal",
+    "close during permission acquisition",
+    "close during enumeration",
+    "selected synthetic HDMI source; real MediaStream preview",
+    "repeated real PNG downloads plus asynchronous JSON manifests",
+    "state timeout still exports explicit uncorrelated image",
+    "close cancels in-flight state/capture",
+    "real MediaRecorder video decodes with hash-linked start/end sidecar",
+    "synthetic device disconnect cleans up stream",
+    "camera operations issue no instrument POST or external request",
+    "exact captured PNG re-import preserves SHA-256 without probe markers"
+  ],
+  "viewports": [
+    {
+      "viewport": 1440,
+      "scroll": 1440
+    },
+    {
+      "viewport": 375,
+      "scroll": 375
+    },
+    {
+      "viewport": 320,
+      "scroll": 320
+    }
+  ],
+  "saved_files": [
+    "guided-probe-b72e356c-df69-4b0f-9fae-3b668987e569.png",
+    "guided-probe-b72e356c-df69-4b0f-9fae-3b668987e569.png.json",
+    "guided-probe-a4628df8-bf28-4e3c-bcfb-c7b6f48ea471.png",
+    "guided-probe-a4628df8-bf28-4e3c-bcfb-c7b6f48ea471.png.json",
+    "guided-probe-f8ca17c3-2317-47db-9dbe-fa22e0273e8d.png",
+    "guided-probe-f8ca17c3-2317-47db-9dbe-fa22e0273e8d.png.json",
+    "guided-probe-e6134674-2e95-4390-9272-3ce7886f287b.webm",
+    "guided-probe-e6134674-2e95-4390-9272-3ce7886f287b.webm.json"
+  ],
+  "first_capture_hash": "da7646c0a4efb152edbb5afdc17a5b111f3472d7b5e84ae55c58a079c6386c7a",
+  "video_sha256": "ee0bc65cb46c391fcd389222d7f0a353dccb8c81c6f9881a08dc64dd165815f1",
+  "device_constraints_audio_false": true,
+  "physical_camera_opened": false,
+  "camera_commissioned": false,
+  "synchronized_sampling": false,
+  "diagnostic_authority": false,
+  "errors": [],
+  "verified_at_utc": "2026-12-08T10:01:26.643432+00:00",
+  "source_hashes": {
+    "software/visual/evidence.js": "55813ca58b1fae7bf72059248e873a7dd34fecee011ef858219e64d9c59e544c",
+    "software/visual/index.html": "9bfad0b40ec8514f25eb161fb8065f8752285b7277eb26fd7162ccde50f59d94",
+    "software/visual_app.py": "09aa0215034beb3350312649fa1409fe9e78c715837502c4f62dce46444089bc",
+    "software/visual/browser_checks/evidence_setup.js": "6ae575032508faa1ad912b8f8d4c4825c3d63c252c2ad8c06c1549bf08bf351d",
+    "software/visual/browser_checks/evidence_checks.js": "ae33f737d8bf1bfb1e0b50bf31596e99a03270e3133c126f28b4958b799fa197"
+  },
+  "independent_download_hash_checks": [
+    {
+      "file": "guided-probe-b72e356c-df69-4b0f-9fae-3b668987e569.png",
+      "sha256": "da7646c0a4efb152edbb5afdc17a5b111f3472d7b5e84ae55c58a079c6386c7a",
+      "bytes": 17294
+    },
+    {
+      "file": "guided-probe-a4628df8-bf28-4e3c-bcfb-c7b6f48ea471.png",
+      "sha256": "dd9cbfb8d961c31dc933cc5f749c99bc14bd3c3daae15c76f96cde0adf965357",
+      "bytes": 17286
+    },
+    {
+      "file": "guided-probe-f8ca17c3-2317-47db-9dbe-fa22e0273e8d.png",
+      "sha256": "99325f6ffe3f8fe2734878fd5f094c5e2c822bd2d5d6330c7b81664b36a8cb09",
+      "bytes": 17374
+    },
+    {
+      "file": "guided-probe-e6134674-2e95-4390-9272-3ce7886f287b.webm",
+      "sha256": "ee0bc65cb46c391fcd389222d7f0a353dccb8c81c6f9881a08dc64dd165815f1",
+      "bytes": 28730
+    }
+  ],
+  "artifacts_are_local_only": true,
+  "hardware_qualified": false,
+  "fabrication_released": false,
+  "energized_operation_authorized": false
+}

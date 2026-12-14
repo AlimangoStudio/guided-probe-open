@@ -1,0 +1,48 @@
+{
+  "status": "VERIFIED_UI_REVIEW_ONLY",
+  "verified_at_utc": "2026-12-08T07:39:58.426930+00:00",
+  "original_pr_head": "7cdac27842763eb015b0524d9f1bcb0e60b17047",
+  "base_sha": "5e7ebb1cfc08c70caba9df4708b3438e5ef8d77e",
+  "html_sha256": "9bfad0b40ec8514f25eb161fb8065f8752285b7277eb26fd7162ccde50f59d94",
+  "dom_ids_preserved": 34,
+  "duplicate_ids": [],
+  "expert_actions_preserved": [
+    "PROCEED",
+    "SKIP",
+    "RETEST",
+    "PREVIOUS",
+    "MANUAL_OVERRIDE",
+    "SUGGEST_ALTERNATIVE"
+  ],
+  "javascript_unchanged": true,
+  "browser": "Playwright CLI Chromium",
+  "viewports_without_horizontal_overflow": [
+    [
+      1440,
+      1000
+    ],
+    [
+      375,
+      812
+    ],
+    [
+      320,
+      720
+    ]
+  ],
+  "checks": [
+    "Synthetic AI sequence completed with two readings",
+    "Manual 30 V range applied",
+    "Manual simulated measurement stopped through Stop sequence",
+    "Keyboard focus outline measured 3px",
+    "Desktop and mobile screenshots visually inspected"
+  ],
+  "browser_console_note": "Only missing favicon.ico 404 observed; no application JavaScript error.",
+  "software_tests": 101,
+  "javascript_selection_regression": "PASS",
+  "javascript_syntax": "PASS",
+  "initial_suite_failure": "Obsolete Stage D subtitle assertion; changed to stable document title; full suite rerun passed.",
+  "hardware_qualified": false,
+  "fabrication_released": false,
+  "energized_operation_authorized": false
+}

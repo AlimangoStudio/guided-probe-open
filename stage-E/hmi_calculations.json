@@ -1,0 +1,32 @@
+{
+  "status": "VERIFIED_ARITHMETIC_UNVERIFIED_HARDWARE_ASSUMPTIONS",
+  "I2C": {
+    "pullup_ohm": 2200.0,
+    "assumed_bus_capacitance_pF": 150.0,
+    "rise_time_ns": 279.60900000000004,
+    "capacitance_for_300ns_pF": 160.9390255678465,
+    "sink_at_0p4V_mA": 1.3181818181818181,
+    "note": "Total parallel pullups, measured capacitance, module voltage and actual edge waveform require verification."
+  },
+  "OLED": {
+    "clock_Hz": 400000,
+    "full_buffer_bytes": 1024,
+    "ideal_full_transfer_ms": 23.040000000000003,
+    "chunk_bytes": 16,
+    "ideal_chunk_payload_ms": 0.38249999999999995,
+    "note": "Firmware flushes one small chunk per loop; encoder sampling and visible/acknowledged latency are UNVERIFIED on hardware."
+  },
+  "encoder_RC": {
+    "pullup_ohm": 10000,
+    "filter_F": 1e-08,
+    "time_constant_us": 100.0,
+    "button_debounce_ms": 25,
+    "note": "Quadrature bounce, polling throughput and rapid-turn behavior require measured testing."
+  },
+  "safety": {
+    "HMI_is_safety_controller": false,
+    "HMI_offline_ms": 1000,
+    "existing_energy_lease_target_ms": 500,
+    "note": "HMI display timeout does not replace or relax the independent energy shutdown lease."
+  }
+}

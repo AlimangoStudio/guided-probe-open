@@ -1,0 +1,48 @@
+{
+  "status": "VERIFIED_STATIC_ARITHMETIC_WITH_UNQUALIFIED_ASSUMPTIONS",
+  "nominal_power_trip_W": 87.62705387848682,
+  "conditional_latest_power_trip_W": 98.23147704477613,
+  "conditional_latest_current_trip_A": 4.670128253878073,
+  "nominal_current_trip_A": 4.493695070691632,
+  "assumptions": {
+    "resistors_total_fraction": 0.002,
+    "reference_total_fraction": 0.002,
+    "shunts_total_fraction": 0.02,
+    "temperature_C": [
+      -40,
+      85
+    ],
+    "voltage_domain_V": [
+      0,
+      30
+    ],
+    "current_domain_A": [
+      0,
+      5
+    ],
+    "multiplier_total_error_V": 0.3,
+    "comparator_offset_V": 0.0055,
+    "current_signal_negative_offset_V": 0.01368838057066514,
+    "voltage_signal_negative_offset_V": 0.0005,
+    "supplies_V": [
+      -15,
+      15
+    ],
+    "external_reference_V": 2.5
+  },
+  "native_monitor_present": true,
+  "load_harness_integrated": false,
+  "qualified_total_current_cap": false,
+  "qualified_100W_cutoff": false,
+  "fabrication_released": false,
+  "energized_operation_authorized": false,
+  "exclusions": [
+    "Supply/reference absence, brownout and startup validity",
+    "Open/short Kelvin leads and ground mismatch",
+    "Component faults, reverse input and external input protection",
+    "Transient overload energy, response time and MOSFET SOA",
+    "Shunt self-heating, exact parts, board parasitics and calibration"
+  ],
+  "source_sha256": "6c5f1927c2d13bd85b11278dc0fd5c053db7b2f142325fb2b46764dc4d225631",
+  "schematic_sha256": "88791e6b7e651318a4988a699058e77833b19d29febb7db5cb9b1aaf53466354"
+}

@@ -1,0 +1,7 @@
+test_hmi_does_not_connect_to_dut_energy_or_stop_lines (test_hmi_artifacts.HmiArtifactTests.test_hmi_does_not_connect_to_dut_energy_or_stop_lines) ... ok
+test_native_evidence_and_mechanical_release_remain_truthful (test_hmi_artifacts.HmiArtifactTests.test_native_evidence_and_mechanical_release_remain_truthful) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK

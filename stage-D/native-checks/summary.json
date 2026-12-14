@@ -1,0 +1,90 @@
+[
+  {
+    "board": "controller",
+    "check": "erc",
+    "tool": "KiCad 10.0.8",
+    "exit_code": 0,
+    "input_sha256": "01ee5a4179ff8c2370bb4b8e48bbebc303d5e9b88898cfcf52feef7743d4807c",
+    "violations": {},
+    "unconnected": 0,
+    "schematic_parity_violations": 0,
+    "fabrication_released": false
+  },
+  {
+    "board": "controller",
+    "check": "drc",
+    "tool": "KiCad 10.0.8",
+    "exit_code": 5,
+    "input_sha256": "565d86d26719be6f2297d6f856f7ba216ce96622d109822a2d0e07833ec5a318",
+    "violations": {},
+    "unconnected": 2,
+    "schematic_parity_violations": 0,
+    "fabrication_released": false
+  },
+  {
+    "board": "meter_adc",
+    "check": "erc",
+    "tool": "KiCad 10.0.8",
+    "exit_code": 0,
+    "input_sha256": "2a59a63504269cf83ec814ca8ad156d82dc9bbcfc49c624838fcd8175565c72c",
+    "violations": {},
+    "unconnected": 0,
+    "schematic_parity_violations": 0,
+    "fabrication_released": false
+  },
+  {
+    "board": "meter_adc",
+    "check": "drc",
+    "tool": "KiCad 10.0.8",
+    "exit_code": 5,
+    "input_sha256": "b9f928dd3269e2bcee7075b37d5b61ee17ba02a8dc8a9e34ea0c2bd192f52399",
+    "violations": {},
+    "unconnected": 12,
+    "schematic_parity_violations": 0,
+    "fabrication_released": false
+  },
+  {
+    "board": "load_cc",
+    "check": "erc",
+    "tool": "KiCad 10.0.8",
+    "exit_code": 0,
+    "input_sha256": "466caa08d5a83370ec907cd08802c3f4818b9f2b7ca9efc784280653ac11abd6",
+    "violations": {},
+    "unconnected": 0,
+    "schematic_parity_violations": 0,
+    "fabrication_released": false
+  },
+  {
+    "board": "load_cc",
+    "check": "drc",
+    "tool": "KiCad 10.0.8",
+    "exit_code": 5,
+    "input_sha256": "376e6e5227dd5be3800d7bb845a254d82fbbf9c044e1b376ab8b5f708c250615",
+    "violations": {},
+    "unconnected": 48,
+    "schematic_parity_violations": 0,
+    "fabrication_released": false
+  },
+  {
+    "board": "isolation_signal",
+    "check": "erc",
+    "tool": "KiCad 10.0.8",
+    "exit_code": 0,
+    "input_sha256": "b59f372b72f1f865e41167101049759d2cbee179c5dc2bfaf105c6c62550c3d5",
+    "violations": {},
+    "unconnected": 0,
+    "schematic_parity_violations": 0,
+    "fabrication_released": false
+  },
+  {
+    "board": "isolation_signal",
+    "check": "drc",
+    "tool": "KiCad 10.0.8",
+    "exit_code": 5,
+    "input_sha256": "9452a757bea2070aac7ab3db8b0eea7c12a1f3992f0394823e7fcd0fce7d2794",
+    "violations": {},
+    "unconnected": 28,
+    "schematic_parity_violations": 0,
+    "fabrication_released": false
+  }
+]

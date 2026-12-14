@@ -1,0 +1,50 @@
+[
+  {
+    "board": "controller",
+    "KiCad_ERC_DRC_run": true,
+    "native_ERC_pass": true,
+    "native_DRC_pass": false,
+    "unconnected_items": 2,
+    "reported_other_violations": {},
+    "schematic_parity_violations": 0,
+    "routing_status": "INCOMPLETE_NOT_RELEASED",
+    "precision_return_review_complete": false,
+    "fabrication_released": false
+  },
+  {
+    "board": "meter_adc",
+    "KiCad_ERC_DRC_run": true,
+    "native_ERC_pass": true,
+    "native_DRC_pass": false,
+    "unconnected_items": 12,
+    "reported_other_violations": {},
+    "schematic_parity_violations": 0,
+    "routing_status": "INCOMPLETE_NOT_RELEASED",
+    "precision_return_review_complete": false,
+    "fabrication_released": false
+  },
+  {
+    "board": "load_cc",
+    "KiCad_ERC_DRC_run": true,
+    "native_ERC_pass": true,
+    "native_DRC_pass": false,
+    "unconnected_items": 48,
+    "reported_other_violations": {},
+    "schematic_parity_violations": 0,
+    "routing_status": "INCOMPLETE_NOT_RELEASED",
+    "precision_return_review_complete": false,
+    "fabrication_released": false
+  },
+  {
+    "board": "isolation_signal",
+    "KiCad_ERC_DRC_run": true,
+    "native_ERC_pass": true,
+    "native_DRC_pass": false,
+    "unconnected_items": 28,
+    "reported_other_violations": {},
+    "schematic_parity_violations": 0,
+    "routing_status": "INCOMPLETE_NOT_RELEASED",
+    "precision_return_review_complete": false,
+    "fabrication_released": false
+  }
+]

@@ -1,0 +1,6 @@
+test_track_via_and_zone_names_follow_pads_without_touching_other_nets (test_native_net_sync.NativeNetSyncTests.test_track_via_and_zone_names_follow_pads_without_touching_other_nets) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+OK

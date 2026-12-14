@@ -1,0 +1,34 @@
+{
+  "results": [
+    {
+      "net": "/REF_2V5",
+      "routed": true
+    },
+    {
+      "net": "/REF_2V5",
+      "routed": true
+    },
+    {
+      "net": "/REF_2V5",
+      "routed": true
+    },
+    {
+      "net": "/SPI_MOSI",
+      "routed": true
+    },
+    {
+      "net": "/SPI_MISO",
+      "routed": true
+    },
+    {
+      "net": "/ADC_DRDY",
+      "routed": true
+    },
+    {
+      "net": "/SPI_SCLK",
+      "routed": true
+    }
+  ],
+  "native_checks_required": true,
+  "fabrication_released": false
+}

@@ -1,0 +1,57 @@
+{
+  "purpose": "INERT_ERGONOMIC_MOCKUP_ONLY",
+  "basis": "Prior authorized unpowered prototype plus requested HMI comparison",
+  "final_knob_count": null,
+  "recommendation": "FOUR_PROVISIONAL",
+  "energized_operation": false,
+  "real_encoder_or_OLED_fit_verified": false,
+  "shaft_holes_are_provisional_mm": 7.3,
+  "profiles": [
+    {
+      "profile": "two",
+      "centers_xz_mm": [
+        [
+          45,
+          40,
+          "SELECT"
+        ],
+        [
+          95,
+          40,
+          "ADJUST"
+        ]
+      ],
+      "CAD_valid": true,
+      "actual_part_fit_verified": false,
+      "electrical_release": false
+    },
+    {
+      "profile": "four",
+      "centers_xz_mm": [
+        [
+          45,
+          60,
+          "INSTR"
+        ],
+        [
+          95,
+          60,
+          "FUNC"
+        ],
+        [
+          45,
+          30,
+          "RANGE"
+        ],
+        [
+          95,
+          30,
+          "WORKFLOW"
+        ]
+      ],
+      "CAD_valid": true,
+      "actual_part_fit_verified": false,
+      "electrical_release": false
+    }
+  ]
+}

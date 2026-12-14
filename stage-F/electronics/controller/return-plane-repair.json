@@ -1,0 +1,44 @@
+{
+  "initial_plane_graph_components": 3,
+  "screened_ground_vias_added": [],
+  "final_graph_components": 3,
+  "ground_pads_per_component": {
+    "5": [
+      "R7.2",
+      "J2.7",
+      "J2.7",
+      "J3.2",
+      "J3.2",
+      "J3.12",
+      "J3.12",
+      "R5.2",
+      "J5.1",
+      "J5.1",
+      "R3.2",
+      "C1.2",
+      "J6.2",
+      "J6.2",
+      "R9.2",
+      "J4.2",
+      "J4.2",
+      "J1.14",
+      "J1.14",
+      "R6.2",
+      "R4.2",
+      "C2.2",
+      "Q1.2"
+    ],
+    "1": [
+      "R8.2"
+    ],
+    "8": [
+      "J2.1",
+      "J2.1"
+    ]
+  },
+  "unassigned_ground_pads": [],
+  "floating_vias_removed": [],
+  "native_DRC_required": true,
+  "analog_ground_and_RF_review_complete": false,
+  "fabrication_released": false
+}

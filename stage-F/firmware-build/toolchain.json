@@ -1,0 +1,172 @@
+{
+  "CLI": "1.6.0",
+  "core": "esp32:esp32@2.0.17",
+  "libraries": {
+    "installed_libraries": [
+      {
+        "library": {
+          "name": "ArduinoJson",
+          "author": "Benoit Blanchon <blog.benoitblanchon.fr>",
+          "maintainer": "Benoit Blanchon <blog.benoitblanchon.fr>",
+          "sentence": "A simple and efficient JSON library for embedded C++.",
+          "paragraph": "\u2b50 6953 stars on GitHub! Supports serialization, deserialization, MessagePack, streams, filtering, and more. Fully tested and documented.",
+          "website": "https://arduinojson.org/?utm_source=meta&utm_medium=library.properties",
+          "category": "Data Processing",
+          "architectures": [
+            "*"
+          ],
+          "install_dir": "<build-cache>\\user\\libraries\\ArduinoJson",
+          "source_dir": "<build-cache>\\user\\libraries\\ArduinoJson\\src",
+          "version": "7.4.2",
+          "license": "MIT",
+          "properties": {},
+          "location": "user",
+          "layout": "recursive",
+          "examples": [
+            "<build-cache>\\user\\libraries\\ArduinoJson\\examples\\JsonConfigFile",
+            "<build-cache>\\user\\libraries\\ArduinoJson\\examples\\JsonFilterExample",
+            "<build-cache>\\user\\libraries\\ArduinoJson\\examples\\JsonGeneratorExample",
+            "<build-cache>\\user\\libraries\\ArduinoJson\\examples\\JsonHttpClient",
+            "<build-cache>\\user\\libraries\\ArduinoJson\\examples\\JsonParserExample",
+            "<build-cache>\\user\\libraries\\ArduinoJson\\examples\\JsonServer",
+            "<build-cache>\\user\\libraries\\ArduinoJson\\examples\\JsonUdpBeacon",
+            "<build-cache>\\user\\libraries\\ArduinoJson\\examples\\MsgPackParser",
+            "<build-cache>\\user\\libraries\\ArduinoJson\\examples\\ProgmemExample",
+            "<build-cache>\\user\\libraries\\ArduinoJson\\examples\\StringExample"
+          ],
+          "provides_includes": [
+            "ArduinoJson.h",
+            "ArduinoJson.hpp"
+          ],
+          "compatible_with": {}
+        },
+        "release": {
+          "author": "Benoit Blanchon <blog.benoitblanchon.fr>",
+          "version": "7.4.3",
+          "maintainer": "Benoit Blanchon <blog.benoitblanchon.fr>",
+          "sentence": "A simple and efficient JSON library for embedded C++.",
+          "paragraph": "\u2b50 7124 stars on GitHub! Supports serialization, deserialization, MessagePack, streams, filtering, and more. Fully tested and documented.",
+          "website": "https://arduinojson.org/?utm_source=meta&utm_medium=library.properties",
+          "category": "Data Processing",
+          "architectures": [
+            "*"
+          ],
+          "types": [
+            "Contributed"
+          ]
+        }
+      },
+      {
+        "library": {
+          "name": "Adafruit GFX Library",
+          "author": "Adafruit",
+          "maintainer": "Adafruit <info@adafruit.com>",
+          "sentence": "Adafruit GFX graphics core library, this is the 'core' class that all our other graphics libraries derive from.",
+          "paragraph": "Install this library in addition to the display library for your hardware.",
+          "website": "https://github.com/adafruit/Adafruit-GFX-Library",
+          "category": "Display",
+          "architectures": [
+            "*"
+          ],
+          "install_dir": "<build-cache>\\user\\libraries\\Adafruit_GFX_Library",
+          "source_dir": "<build-cache>\\user\\libraries\\Adafruit_GFX_Library\\src",
+          "version": "2.0.0",
+          "license": "Unspecified",
+          "properties": {},
+          "location": "user",
+          "layout": "recursive",
+          "examples": [
+            "<build-cache>\\user\\libraries\\Adafruit_GFX_Library\\examples\\GFXbenchmark",
+            "<build-cache>\\user\\libraries\\Adafruit_GFX_Library\\examples\\GFXcanvas",
+            "<build-cache>\\user\\libraries\\Adafruit_GFX_Library\\examples\\fonts",
+            "<build-cache>\\user\\libraries\\Adafruit_GFX_Library\\examples\\mock_ili9341"
+          ],
+          "provides_includes": [
+            "Adafruit_GFX.h",
+            "Adafruit_GrayOLED.h",
+            "Adafruit_SPITFT.h",
+            "Adafruit_SPITFT_Macros.h",
+            "gfxfont.h"
+          ],
+          "compatible_with": {}
+        }
+      },
+      {
+        "library": {
+          "name": "Adafruit BusIO",
+          "author": "Adafruit",
+          "maintainer": "Adafruit <info@adafruit.com>",
+          "sentence": "This is a library for abstracting away UART, I2C and SPI interfacing",
+          "paragraph": "This is a library for abstracting away UART, I2C and SPI interfacing",
+          "website": "https://github.com/adafruit/Adafruit_BusIO",
+          "category": "Signal Input/Output",
+          "architectures": [
+            "*"
+          ],
+          "install_dir": "<build-cache>\\user\\libraries\\Adafruit_BusIO",
+          "source_dir": "<build-cache>\\user\\libraries\\Adafruit_BusIO",
+          "version": "1.17.4",
+          "license": "Unspecified",
+          "properties": {},
+          "location": "user",
+          "layout": "flat",
+          "examples": [
+            "<build-cache>\\user\\libraries\\Adafruit_BusIO\\examples\\genericdevice_uartregtest",
+            "<build-cache>\\user\\libraries\\Adafruit_BusIO\\examples\\genericdevice_uarttest",
+            "<build-cache>\\user\\libraries\\Adafruit_BusIO\\examples\\i2c_address_detect",
+            "<build-cache>\\user\\libraries\\Adafruit_BusIO\\examples\\i2c_readwrite",
+            "<build-cache>\\user\\libraries\\Adafruit_BusIO\\examples\\i2c_registers",
+            "<build-cache>\\user\\libraries\\Adafruit_BusIO\\examples\\i2corspi_register",
+            "<build-cache>\\user\\libraries\\Adafruit_BusIO\\examples\\spi_modetest",
+            "<build-cache>\\user\\libraries\\Adafruit_BusIO\\examples\\spi_readwrite",
+            "<build-cache>\\user\\libraries\\Adafruit_BusIO\\examples\\spi_register_bits",
+            "<build-cache>\\user\\libraries\\Adafruit_BusIO\\examples\\spi_registers"
+          ],
+          "provides_includes": [
+            "Adafruit_BusIO_Register.h",
+            "Adafruit_GenericDevice.h",
+            "Adafruit_I2CDevice.h",
+            "Adafruit_I2CRegister.h",
+            "Adafruit_SPIDevice.h"
+          ],
+          "compatible_with": {}
+        }
+      },
+      {
+        "library": {
+          "name": "Adafruit SSD1306",
+          "author": "Adafruit",
+          "maintainer": "Adafruit <info@adafruit.com>",
+          "sentence": "SSD1306 oled driver library for monochrome 128x64 and 128x32 displays",
+          "paragraph": "SSD1306 oled driver library for monochrome 128x64 and 128x32 displays",
+          "website": "https://github.com/adafruit/Adafruit_SSD1306",
+          "category": "Display",
+          "architectures": [
+            "*"
+          ],
+          "install_dir": "<build-cache>\\user\\libraries\\Adafruit_SSD1306",
+          "source_dir": "<build-cache>\\user\\libraries\\Adafruit_SSD1306",
+          "version": "2.5.18",
+          "license": "Unspecified",
+          "properties": {},
+          "location": "user",
+          "layout": "flat",
+          "examples": [
+            "<build-cache>\\user\\libraries\\Adafruit_SSD1306\\examples\\OLED_featherwing",
+            "<build-cache>\\user\\libraries\\Adafruit_SSD1306\\examples\\ssd1306_128x32_i2c",
+            "<build-cache>\\user\\libraries\\Adafruit_SSD1306\\examples\\ssd1306_128x32_spi",
+            "<build-cache>\\user\\libraries\\Adafruit_SSD1306\\examples\\ssd1306_128x64_i2c",
+            "<build-cache>\\user\\libraries\\Adafruit_SSD1306\\examples\\ssd1306_128x64_spi",
+            "<build-cache>\\user\\libraries\\Adafruit_SSD1306\\examples\\ssd1306_64x32_i2c"
+          ],
+          "provides_includes": [
+            "Adafruit_SSD1306.h",
+            "splash.h"
+          ],
+          "compatible_with": {}
+        }
+      }
+    ]
+  },
+  "flash_performed": false
+}

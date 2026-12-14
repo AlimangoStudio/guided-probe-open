@@ -1,0 +1,8 @@
+{
+  "port": null,
+  "usb_serial": null,
+  "vid": null,
+  "pid": null,
+  "commissioned_link": false,
+  "qualification_status": "UNVERIFIED; example does not authorize opening a physical link"
+}

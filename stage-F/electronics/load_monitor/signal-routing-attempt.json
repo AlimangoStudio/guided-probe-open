@@ -1,0 +1,38 @@
+{
+  "results": [
+    {
+      "net": "/POWER_P15",
+      "routed": true
+    },
+    {
+      "net": "/POWER_P15",
+      "routed": true
+    },
+    {
+      "net": "/P_TRIP",
+      "routed": true
+    },
+    {
+      "net": "/POWER_PRODUCT",
+      "routed": true
+    },
+    {
+      "net": "/I_COMPARE",
+      "routed": true
+    },
+    {
+      "net": "/OC_FAULT_N",
+      "routed": true
+    },
+    {
+      "net": "/OC_FAULT_N",
+      "routed": true
+    },
+    {
+      "net": "/POWER_REF2V5",
+      "routed": true
+    }
+  ],
+  "native_checks_required": true,
+  "fabrication_released": false
+}

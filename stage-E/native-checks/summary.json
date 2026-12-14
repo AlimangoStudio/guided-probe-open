@@ -1,0 +1,20 @@
+[
+  {
+    "check": "erc",
+    "exit_code": 0,
+    "input_sha256": "7842fc9f55fa18ce6d98ef723ccec3454e4aa0ee06721b63e422a1a67be700a9",
+    "violations": {},
+    "unconnected_items": 0,
+    "parity_violations": 0,
+    "fabrication_released": false
+  },
+  {
+    "check": "drc",
+    "exit_code": 5,
+    "input_sha256": "31f1760022e7cdd05c7b853f49c406fb685d25d004de5311c92b5ed1498c136f",
+    "violations": {},
+    "unconnected_items": 34,
+    "parity_violations": 0,
+    "fabrication_released": false
+  }
+]

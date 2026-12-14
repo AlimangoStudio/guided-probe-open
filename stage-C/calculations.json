@@ -1,0 +1,64 @@
+{
+  "status": "CALCULATED_WITH_UNVERIFIED_ASSUMPTIONS_NOT_QUALIFIED",
+  "meter": {
+    "input_resistance_ohm": 10100000,
+    "divider_ratio": 101.0,
+    "buffer_source_resistance_ohm": 99009.900990099,
+    "ADC_input_at_30V": 0.297029702970297,
+    "contributions": {
+      "calibrated_ratio_residual_mV": 0.75,
+      "ratio_TCR_worst_direction_mV": 5.9405940594059405,
+      "buffer_drift_mV": 2.525,
+      "buffer_bias_mV": 1.0,
+      "terminal_leakage_approx_mV": 1.0,
+      "reference_temp_mV": 0.6,
+      "ADC_linearity_allocation_mV": 0.09,
+      "ADC_noise_allocation_mV": 0.2
+    },
+    "worst_case_allocated_sum_mV": 12.10559405940594,
+    "draft_bound_mV": 16.0,
+    "allocation_fits_at_30V_only": true,
+    "open_terms": [
+      "Measured protection leakage versus voltage/temperature/humidity",
+      "Guaranteed buffer bias over calibration envelope",
+      "Divider voltage coefficient and long-term stability",
+      "Relay charge/leakage and all lower ranges",
+      "Actual ADC/reference gain and calibration uncertainty"
+    ]
+  },
+  "fault": {
+    "stored_J": 47.5875,
+    "divider_current_A": 4.455445544554455e-05,
+    "per_upper_resistor_V": 44.554455445544555,
+    "per_upper_resistor_W": 0.0019850995000490145,
+    "unguarded_divider_node_V": 4.455445544554456,
+    "voltage_path_safe_without_guard": false,
+    "statement": "Divider-node voltage exceeds the selected +/-2.5V ADC rails. No 450V survival claim. Low-impedance paths need a separate guard."
+  },
+  "load": {
+    "per_device_W": 50.0,
+    "sink_C": 50.0,
+    "case_C": 65.0,
+    "junction_C": 76.5,
+    "case_within_70C_target": true,
+    "junction_within_design_limit": true,
+    "required_sink_Rtheta_for_case_limit": 0.25,
+    "status": "THERMAL_MODEL_ONLY_SOA_AIRFLOW_AND_CONTACT_UNVERIFIED"
+  },
+  "source": {
+    "loss_W": 16.666666666666675,
+    "input_A": 4.62962962962963,
+    "status": "ASSUMED_EFFICIENCY_NOT_MEASURED"
+  },
+  "isolation": {
+    "status": "BLOCKED_NUMERIC_RATING_NOT_ASSIGNED",
+    "required_inputs": [
+      "Working voltage and fault common-mode for each barrier",
+      "Insulation class and pollution degree",
+      "Altitude material CTI and coating qualification",
+      "Required impulse/withstand/leakage limits from applicable standards",
+      "All shield/earth/debug/adapter paths"
+    ],
+    "clearance_is_not_certified_by_enclosure_partition": true
+  }
+}

@@ -1,0 +1,485 @@
+{
+  "status": "VERIFIED_NOMINAL_CAD_GEOMETRY_ONLY",
+  "design_sha256": "d2cd8f4ab5494a2dfa7ebd5c629e5eaec9d0c856006eeb1ecc90fe163a612704",
+  "physical_fit_verified": false,
+  "checks": [
+    {
+      "check": "controller_PCB_to_shell_positive_volume",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "meter_adc_PCB_to_shell_positive_volume",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "load_cc_PCB_to_shell_positive_volume",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_0_0_valid",
+      "pass": true
+    },
+    {
+      "check": "base_0_0_nominal_bed_fit",
+      "dimensions_mm": [
+        125.0,
+        140.0,
+        180.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "base_0_1_valid",
+      "pass": true
+    },
+    {
+      "check": "base_0_1_nominal_bed_fit",
+      "dimensions_mm": [
+        125.0,
+        140.0,
+        180.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "base_1_0_valid",
+      "pass": true
+    },
+    {
+      "check": "base_1_0_nominal_bed_fit",
+      "dimensions_mm": [
+        125.0,
+        140.0,
+        180.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "base_1_1_valid",
+      "pass": true
+    },
+    {
+      "check": "base_1_1_nominal_bed_fit",
+      "dimensions_mm": [
+        125.0,
+        140.0,
+        180.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "lid_0_0_valid",
+      "pass": true
+    },
+    {
+      "check": "lid_0_0_nominal_bed_fit",
+      "dimensions_mm": [
+        3.0,
+        140.0,
+        180.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "lid_0_1_valid",
+      "pass": true
+    },
+    {
+      "check": "lid_0_1_nominal_bed_fit",
+      "dimensions_mm": [
+        3.0,
+        140.0,
+        180.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "lid_1_0_valid",
+      "pass": true
+    },
+    {
+      "check": "lid_1_0_nominal_bed_fit",
+      "dimensions_mm": [
+        3.0,
+        140.0,
+        180.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "lid_1_1_valid",
+      "pass": true
+    },
+    {
+      "check": "lid_1_1_nominal_bed_fit",
+      "dimensions_mm": [
+        3.0,
+        140.0,
+        180.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "bridge_x_0_valid",
+      "pass": true
+    },
+    {
+      "check": "bridge_x_0_nominal_bed_fit",
+      "dimensions_mm": [
+        3.0,
+        14.0,
+        36.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "bridge_x_1_valid",
+      "pass": true
+    },
+    {
+      "check": "bridge_x_1_nominal_bed_fit",
+      "dimensions_mm": [
+        3.0,
+        14.0,
+        36.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "bridge_y_0_valid",
+      "pass": true
+    },
+    {
+      "check": "bridge_y_0_nominal_bed_fit",
+      "dimensions_mm": [
+        3.0,
+        14.0,
+        36.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "bridge_y_1_valid",
+      "pass": true
+    },
+    {
+      "check": "bridge_y_1_nominal_bed_fit",
+      "dimensions_mm": [
+        3.0,
+        14.0,
+        36.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "front_panel_0_blank_valid",
+      "pass": true
+    },
+    {
+      "check": "front_panel_0_blank_nominal_bed_fit",
+      "dimensions_mm": [
+        3.0,
+        104.2,
+        109.2
+      ],
+      "pass": true
+    },
+    {
+      "check": "front_panel_1_blank_valid",
+      "pass": true
+    },
+    {
+      "check": "front_panel_1_blank_nominal_bed_fit",
+      "dimensions_mm": [
+        3.0,
+        104.2,
+        109.20000000000002
+      ],
+      "pass": true
+    },
+    {
+      "check": "front_panel_2_blank_valid",
+      "pass": true
+    },
+    {
+      "check": "front_panel_2_blank_nominal_bed_fit",
+      "dimensions_mm": [
+        3.0,
+        104.2,
+        109.20000000000002
+      ],
+      "pass": true
+    },
+    {
+      "check": "rear_panel_blank_valid",
+      "pass": true
+    },
+    {
+      "check": "rear_panel_blank_nominal_bed_fit",
+      "dimensions_mm": [
+        3.0,
+        104.2,
+        139.20000000000002
+      ],
+      "pass": true
+    },
+    {
+      "check": "thermal_partition_0_valid",
+      "pass": true
+    },
+    {
+      "check": "thermal_partition_0_nominal_bed_fit",
+      "dimensions_mm": [
+        3.0,
+        118.0,
+        137.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "thermal_partition_1_valid",
+      "pass": true
+    },
+    {
+      "check": "thermal_partition_1_nominal_bed_fit",
+      "dimensions_mm": [
+        3.0,
+        118.0,
+        137.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "mount_rail_0_0_valid",
+      "pass": true
+    },
+    {
+      "check": "mount_rail_0_0_nominal_bed_fit",
+      "dimensions_mm": [
+        4.0,
+        7.0,
+        120.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "mount_rail_0_1_valid",
+      "pass": true
+    },
+    {
+      "check": "mount_rail_0_1_nominal_bed_fit",
+      "dimensions_mm": [
+        4.0,
+        7.0,
+        120.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "mount_rail_1_0_valid",
+      "pass": true
+    },
+    {
+      "check": "mount_rail_1_0_nominal_bed_fit",
+      "dimensions_mm": [
+        4.0,
+        7.0,
+        120.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "mount_rail_1_1_valid",
+      "pass": true
+    },
+    {
+      "check": "mount_rail_1_1_nominal_bed_fit",
+      "dimensions_mm": [
+        4.0,
+        7.0,
+        120.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "tray_controller_valid",
+      "pass": true
+    },
+    {
+      "check": "tray_controller_nominal_bed_fit",
+      "dimensions_mm": [
+        8.0,
+        106.0,
+        146.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "tray_meter_adc_valid",
+      "pass": true
+    },
+    {
+      "check": "tray_meter_adc_nominal_bed_fit",
+      "dimensions_mm": [
+        8.0,
+        86.0,
+        106.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "tray_load_cc_valid",
+      "pass": true
+    },
+    {
+      "check": "tray_load_cc_nominal_bed_fit",
+      "dimensions_mm": [
+        8.0,
+        96.0,
+        146.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "base_0_0_vs_bridge_x_0_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_0_0_vs_bridge_y_0_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_0_0_vs_front_panel_0_blank_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_0_0_vs_front_panel_1_blank_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_0_0_vs_mount_rail_0_0_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_0_0_vs_mount_rail_1_0_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_0_0_vs_tray_controller_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_0_0_vs_controller_PCB_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_0_1_vs_bridge_x_1_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_0_1_vs_bridge_y_0_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_0_1_vs_mount_rail_0_1_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_0_1_vs_mount_rail_1_1_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_0_1_vs_tray_meter_adc_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_0_1_vs_meter_adc_PCB_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_1_0_vs_bridge_x_0_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_1_0_vs_bridge_y_1_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_1_0_vs_front_panel_1_blank_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_1_0_vs_front_panel_2_blank_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_1_0_vs_thermal_partition_0_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_1_1_vs_bridge_x_1_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_1_1_vs_bridge_y_1_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_1_1_vs_rear_panel_blank_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_1_1_vs_thermal_partition_1_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_1_1_vs_tray_load_cc_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "base_1_1_vs_load_cc_PCB_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "bridge_x_0_vs_thermal_partition_0_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "check": "bridge_x_1_vs_thermal_partition_1_interference",
+      "value_mm3": 0.0,
+      "pass": true
+    }
+  ],
+  "STEP_roundtrip_valid": true,
+  "STL_3MF_exported": false,
+  "power_and_guard_envelopes_are_reservations": true
+}

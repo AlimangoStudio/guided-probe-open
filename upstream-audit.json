@@ -1,0 +1,210 @@
+[
+  {
+    "repository": "bve/OpenOSC",
+    "commit": "f0b9c4fe09ccfd8ea2b88beb1a5ed1658ade3db1",
+    "date": "2026-12-07T00:00:20Z",
+    "tree_sha": "52fc41cf979bf4fa07fa9f46bd991c8cb80aea4c",
+    "status": "VERIFIED_METADATA_ONLY",
+    "tree_truncated": false,
+    "schematic_board_pdf_paths": [],
+    "licence_paths": [
+      ".github/workflows/license-check.yml",
+      "LICENSE",
+      "src/esp32/main/swd/arm/LICENSE",
+      "vendor/arduinojson/LICENSE.txt",
+      "vendor/cmsis/LICENSE.txt",
+      "vendor/cmsis_dsp/LICENSE.txt",
+      "vendor/hal/LICENSE.md",
+      "vendor/lvgl/LICENCE.txt",
+      "vendor/lvgl/src/libs/FT800-FT813/LICENSE",
+      "vendor/lvgl/src/libs/barcode/LICENSE.txt",
+      "vendor/lvgl/src/libs/freetype/LiberationSans-LICENSE.txt",
+      "vendor/lvgl/src/libs/freetype/freetype-LICENSE.txt",
+      "vendor/lvgl/src/libs/frogfs/LICENSE.txt",
+      "vendor/lvgl/src/libs/gif/LICENSE",
+      "vendor/lvgl/src/libs/lodepng/LICENSE.txt",
+      "vendor/lvgl/src/libs/lz4/LICENSE.txt",
+      "vendor/lvgl/src/libs/nanovg/LICENSE.txt",
+      "vendor/lvgl/src/libs/qrcode/LICENSE.txt",
+      "vendor/lvgl/src/libs/thorvg/LICENSE.txt",
+      "vendor/lvgl/src/libs/tiny_ttf/LICENSE.txt",
+      "vendor/lvgl/src/libs/tjpgd/LICENSE.txt",
+      "vendor/lvgl/src/libs/vg_lite_driver/LICENSE.txt",
+      "vendor/lvgl/src/stdlib/builtin/LICENSE_SPRINTF.txt",
+      "vendor/lvgl/src/stdlib/builtin/LICENSE_TLSF.txt",
+      "vendor/usb/LICENSE.md",
+      "vendor/zlib/LICENSE"
+    ]
+  },
+  {
+    "repository": "fletto2/zoyi_gui",
+    "commit": "d82b6802dc7bbce3c919959c884b9a82938d2cff",
+    "date": "2026-12-06T13:36:48Z",
+    "tree_sha": "2ec8f47eac9b5e8fa5e95d7e2a94f1cfd5a1ef75",
+    "status": "VERIFIED_METADATA_ONLY",
+    "tree_truncated": false,
+    "schematic_board_pdf_paths": [],
+    "licence_paths": [
+      "LICENSE"
+    ]
+  },
+  {
+    "repository": "MartinD-CZ/STM32F1-open-source-multimeter",
+    "commit": "79df3bc0b744beb2b9bbe851fb5268cc55a7e554",
+    "date": "2021-01-06T15:45:39Z",
+    "tree_sha": "8650b87658f2d6e2f94e8f717f4b547972667e25",
+    "status": "VERIFIED_METADATA_ONLY",
+    "tree_truncated": false,
+    "schematic_board_pdf_paths": [
+      "hardware/V15_USB_isolator.brd",
+      "hardware/V15_USB_isolator.sch",
+      "hardware/v15.brd",
+      "hardware/v15.sch"
+    ],
+    "licence_paths": [
+      "LICENSE"
+    ]
+  },
+  {
+    "repository": "jduffy105/HydraMeter_0.4",
+    "commit": "4617591e2bd71f104e9e01386a59a300deacc7d2",
+    "date": "2026-07-13T04:32:11Z",
+    "tree_sha": "208e418a604e0ae3a4d21acf46387aeccc0941a7",
+    "status": "VERIFIED_METADATA_ONLY",
+    "tree_truncated": false,
+    "schematic_board_pdf_paths": [
+      "MMTR_AFE_00_04_TORELEASE/Amp_AFE.kicad_sch",
+      "MMTR_AFE_00_04_TORELEASE/Input_Mod.kicad_sch",
+      "MMTR_AFE_00_04_TORELEASE/MCU.kicad_sch",
+      "MMTR_AFE_00_04_TORELEASE/MMTR_AFE_00_04_TORELEASE.kicad_pcb",
+      "MMTR_AFE_00_04_TORELEASE/MMTR_AFE_00_04_TORELEASE.kicad_sch",
+      "MMTR_AFE_00_04_TORELEASE/Ohm_AFE.kicad_sch",
+      "MMTR_AFE_00_04_TORELEASE/PGA_ADC.kicad_sch",
+      "MMTR_AFE_00_04_TORELEASE/Schematic_PDF_and_Pics/Schematic_PDF_2024_12_20.pdf",
+      "MMTR_AFE_00_04_TORELEASE/Volt_AFE.kicad_sch"
+    ],
+    "licence_paths": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "repository": "espotek-org/Labrador",
+    "commit": "a418b02266aafbaac174dfcf8e8791d3850e4d91",
+    "date": "2026-09-30T07:01:36Z",
+    "tree_sha": "e460624a33b18ce09656d7c17ca0b14c9294f0a5",
+    "status": "VERIFIED_METADATA_ONLY",
+    "tree_truncated": false,
+    "schematic_board_pdf_paths": [
+      "PCB/AltiumPCB/labrador.pdf",
+      "PCB/Tinylab_proto1.kicad_pcb",
+      "PCB/Tinylab_proto1.sch",
+      "PCB/rescue-backup/Tinylab_proto1-2018-07-29-16-12-45.sch",
+      "PCB/rescue-backup/Tinylab_proto1-2018-07-29-18-57-28.sch"
+    ],
+    "licence_paths": [
+      "Desktop_Interface/build_win/fftw/x64/COPYING",
+      "Desktop_Interface/build_win/fftw/x86/COPYING"
+    ]
+  },
+  {
+    "repository": "andrey-nakin/scpi-multimeter",
+    "commit": "a739653850b899c6621bd03efb89f89770b9e6d4",
+    "date": "2018-10-05T09:58:08Z",
+    "tree_sha": "68ceab8a1f3321cfddfa85c2ef9d181f6b732526",
+    "status": "VERIFIED_METADATA_ONLY",
+    "tree_truncated": false,
+    "schematic_board_pdf_paths": [],
+    "licence_paths": [
+      "LICENSE"
+    ]
+  },
+  {
+    "repository": "arachnidlabs/reload-pro",
+    "commit": "0b7adce801d8dea1045ff2ef6afa3b6d8763888c",
+    "date": "2017-02-22T18:16:31Z",
+    "tree_sha": "8b148380dca36aec55cae2b976c810be56d081b5",
+    "status": "VERIFIED_METADATA_ONLY",
+    "tree_truncated": false,
+    "schematic_board_pdf_paths": [
+      "User Manual.pdf",
+      "pcb/Reload Pro Schematic.pdf"
+    ],
+    "licence_paths": [
+      "LICENSE"
+    ]
+  },
+  {
+    "repository": "eez-open/psu-hw",
+    "commit": "eef089135b58d398419a0d1138970fe71320d6a7",
+    "date": "2021-11-05T22:07:47Z",
+    "tree_sha": "b42023be1cc1513fab0e2fc0e4b63e9293f51f98",
+    "status": "VERIFIED_METADATA_ONLY",
+    "tree_truncated": false,
+    "schematic_board_pdf_paths": [
+      "Arduino shield/EEZ PSU Arduino pin mapping r5B12.pdf",
+      "Arduino shield/EEZ PSU Arduino shield+BP TLC5925 codes r3B3.pdf",
+      "Building instructions/Complete kit assembly instructions (150 dpi).pdf",
+      "Building instructions/EEZ PSU H24005 building instructions r5B9.pdf",
+      "Building instructions/EEZ PSU H24005 building instructions.pdf",
+      "Building instructions/EEZ PSU H24005 wire harness r5B9.pdf",
+      "Building instructions/EEZ PSU H24005 wire harness.pdf",
+      "Consolidated/BOM/EEZ PSU consolidated r5B13a BOM.pdf",
+      "Consolidated/EEZ PSU consolidated r5B13a.pdf",
+      "Consolidated/Eagle files/EEZ PSU block diagram rev5.4.sch",
+      "Consolidated/Eagle files/EEZ PSU consolidated r5B13a.brd",
+      "Consolidated/Eagle files/EEZ PSU consolidated r5B13a.sch",
+      "Consolidated/Eagle files/EEZ PSU r5B13a panel.brd",
+      "Consolidated/KiCad/AC_soft-start,_+5V_power.sch",
+      "Consolidated/KiCad/Bias_power.sch",
+      "Consolidated/KiCad/Binding_posts_relays,_LED_driver.sch",
+      "Consolidated/KiCad/CC%2fCV,_Remote_sense_protection.sch",
+      "Consolidated/KiCad/Digital_control,_voltage_reference.sch",
+      "Consolidated/KiCad/EEZ PSU consolidated r5B13a.kicad_pcb",
+      "Consolidated/KiCad/EEZ PSU consolidated r5B13a.sch",
+      "Consolidated/KiCad/EEZ_PSU_consolidated_r5B13a_12.sch",
+      "Consolidated/KiCad/Ethernet,_USB,_Fan.sch",
+      "Consolidated/KiCad/Isolators,_Arduino.sch",
+      "Consolidated/KiCad/Post-regulator.sch",
+      "Consolidated/KiCad/Power_pre-regulator.sch",
+      "Consolidated/KiCad/Reset,_load_temp,_digital_input.sch",
+      "Consolidated/KiCad/SPI_peripherals,_TFT_display.sch",
+      "Mechanical/EEZ PSU H24005 enclosure 3D model r5B12.PDF",
+      "Mechanical/EEZ PSU H24005 enclosure r5B12 (for 4mm acryl).brd",
+      "Mechanical/EEZ PSU H24005 heatsink unfolded.brd",
+      "Mechanical/Enclosure model (Varisom).PDF",
+      "Mechanical/Heatsink model (Varisom).PDF",
+      "Mechanical/Power modules mounting rail (Varisom).PDF"
+    ],
+    "licence_paths": [
+      "Arduino shield/LICENSE.TXT",
+      "Aux power/LICENSE.TXT",
+      "Consolidated/LICENSE.TXT",
+      "LICENSE.TXT",
+      "Power board/LICENSE.TXT"
+    ]
+  },
+  {
+    "repository": "latchdevel/C_ESR_METER",
+    "commit": "8d361de53f519b38de679c1b9e27c8fdbc7ecefe",
+    "date": "2026-05-16T20:15:25Z",
+    "tree_sha": "c855f86f2f7b66e971047f5c4e99ab6fae3110d9",
+    "status": "VERIFIED_METADATA_ONLY",
+    "tree_truncated": false,
+    "schematic_board_pdf_paths": [],
+    "licence_paths": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "repository": "dfreitas-git/Milliohmmeter",
+    "commit": "3dcdefd17866dad31609a33447cd32b6c57b59ab",
+    "date": "2025-06-05T14:43:51Z",
+    "tree_sha": "62dbb7e83cd064e12dbded59b4cdcd086297bc61",
+    "status": "VERIFIED_METADATA_ONLY",
+    "tree_truncated": false,
+    "schematic_board_pdf_paths": [],
+    "licence_paths": [
+      "LICENSE"
+    ]
+  }
+]

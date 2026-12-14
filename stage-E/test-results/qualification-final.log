@@ -1,0 +1,14 @@
+test_aggregate_scope_rate_is_not_per_channel_rate (test_qualification.QualificationTests.test_aggregate_scope_rate_is_not_per_channel_rate) ... ok
+test_all_component_and_module_groups_have_six_sourcing_routes (test_qualification.QualificationTests.test_all_component_and_module_groups_have_six_sourcing_routes) ... ok
+test_cheap_underpowered_candidate_is_rejected (test_qualification.QualificationTests.test_cheap_underpowered_candidate_is_rejected) ... ok
+test_expensive_conforming_candidate_is_not_cost_blocked (test_qualification.QualificationTests.test_expensive_conforming_candidate_is_not_cost_blocked) ... ok
+test_larger_capacity_does_not_allow_higher_operating_limit (test_qualification.QualificationTests.test_larger_capacity_does_not_allow_higher_operating_limit) ... ok
+test_no_approved_deviations_or_hard_cost_gate (test_qualification.QualificationTests.test_no_approved_deviations_or_hard_cost_gate) ... ok
+test_open_generator_envelope_cannot_be_silently_completed (test_qualification.QualificationTests.test_open_generator_envelope_cannot_be_silently_completed) ... ok
+test_unknown_missing_or_unverified_evidence_never_passes (test_qualification.QualificationTests.test_unknown_missing_or_unverified_evidence_never_passes) ... ok
+test_wrong_units_nan_boolean_rejected (test_qualification.QualificationTests.test_wrong_units_nan_boolean_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+OK

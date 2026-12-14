@@ -1,0 +1,313 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T08:52:52",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "meter_adc.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [/METER_0] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "6d8c481c-4bdd-43d1-845e-568959790240"
+                },
+                {
+                    "description": "Zone [/METER_0] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "17cf1cd4-4aeb-4894-94a6-398e653b7a68"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [/METER_0] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "17cf1cd4-4aeb-4894-94a6-398e653b7a68"
+                },
+                {
+                    "description": "Zone [/METER_0] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "6d8c481c-4bdd-43d1-845e-568959790240"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [/METER_0] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "17cf1cd4-4aeb-4894-94a6-398e653b7a68"
+                },
+                {
+                    "description": "Zone [/METER_0] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "17cf1cd4-4aeb-4894-94a6-398e653b7a68"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [/METER_0] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "17cf1cd4-4aeb-4894-94a6-398e653b7a68"
+                },
+                {
+                    "description": "Zone [/METER_0] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "17cf1cd4-4aeb-4894-94a6-398e653b7a68"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone [/METER_0] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "17cf1cd4-4aeb-4894-94a6-398e653b7a68"
+                },
+                {
+                    "description": "Zone [/METER_0] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "17cf1cd4-4aeb-4894-94a6-398e653b7a68"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 24 [/ADC_VN] of U1 on F.Cu",
+                    "pos": {
+                        "x": 67.1,
+                        "y": 36.375
+                    },
+                    "uuid": "b01b06e9-8a99-4163-a42a-598b8865f342"
+                },
+                {
+                    "description": "Track [/ADC_VN] on F.Cu, length 1.0000 mm",
+                    "pos": {
+                        "x": 52.0,
+                        "y": 42.0
+                    },
+                    "uuid": "0c6027a3-11dc-4b30-bcc3-61582909c36f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [/METER_P2V5] of U1 on F.Cu",
+                    "pos": {
+                        "x": 60.9,
+                        "y": 37.025
+                    },
+                    "uuid": "f476d936-0b12-438b-a317-1a418c6241c6"
+                },
+                {
+                    "description": "Track [/METER_P2V5] on F.Cu, length 0.7500 mm",
+                    "pos": {
+                        "x": 58.0,
+                        "y": 26.0
+                    },
+                    "uuid": "f3eb8805-35e8-4944-af59-218c7b63f55f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [/METER_N2V5] on F.Cu, length 1.2500 mm",
+                    "pos": {
+                        "x": 53.75,
+                        "y": 43.75
+                    },
+                    "uuid": "82e30b8c-8ef4-447c-b4d2-f1caaaad768b"
+                },
+                {
+                    "description": "Pad 7 [/METER_N2V5] of U1 on F.Cu",
+                    "pos": {
+                        "x": 60.9,
+                        "y": 37.675
+                    },
+                    "uuid": "9694392b-a8dc-4f73-9696-2942c125cf09"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [/CAPP] of C1 on F.Cu",
+                    "pos": {
+                        "x": 54.05,
+                        "y": 45.0
+                    },
+                    "uuid": "edb202bd-c65f-4557-b76a-7e1f4554a232"
+                },
+                {
+                    "description": "Pad 4 [/CAPP] of U1 on F.Cu",
+                    "pos": {
+                        "x": 60.9,
+                        "y": 35.725
+                    },
+                    "uuid": "48a6a2f8-1ac0-4783-ab67-2fcceab8544d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 21 [/REF_2V5] of U1 on F.Cu",
+                    "pos": {
+                        "x": 67.1,
+                        "y": 38.325
+                    },
+                    "uuid": "685d88fc-7a08-409a-a676-aa3ea62d0f35"
+                },
+                {
+                    "description": "Track [/REF_2V5] on F.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 49.0,
+                        "y": 58.0
+                    },
+                    "uuid": "0de4e620-34cd-4e6a-b681-731de8c6e5dd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [/ADC_START] on F.Cu, length 13.0000 mm",
+                    "pos": {
+                        "x": 91.0,
+                        "y": 38.25
+                    },
+                    "uuid": "14ebc720-d759-4161-a259-c4e55f7fde4f"
+                },
+                {
+                    "description": "Pad 9 [/ADC_START] of U1 on F.Cu",
+                    "pos": {
+                        "x": 60.9,
+                        "y": 38.975
+                    },
+                    "uuid": "72914592-0c37-446c-81b0-a33bd801401f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 23 [/ADC_VP] of U1 on F.Cu",
+                    "pos": {
+                        "x": 67.1,
+                        "y": 37.025
+                    },
+                    "uuid": "f049cfed-39cb-4f90-b3e5-a6a05bb4a949"
+                },
+                {
+                    "description": "Track [/ADC_VP] on F.Cu, length 0.5000 mm",
+                    "pos": {
+                        "x": 50.0,
+                        "y": 41.25
+                    },
+                    "uuid": "0f032dfd-43aa-4dc4-b4b2-ab9d75107cc2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": []
+}

@@ -1,0 +1,70 @@
+{
+  "results": [
+    {
+      "net": "/INV_A",
+      "routed": true
+    },
+    {
+      "net": "/AMP_B",
+      "routed": true
+    },
+    {
+      "net": "/INV_B",
+      "routed": true
+    },
+    {
+      "net": "/INV_B",
+      "routed": true
+    },
+    {
+      "net": "/AMP_A",
+      "routed": true
+    },
+    {
+      "net": "/INV_A",
+      "routed": true
+    },
+    {
+      "net": "/AMP_B",
+      "routed": true
+    },
+    {
+      "net": "/AMP_A",
+      "routed": true
+    },
+    {
+      "net": "/POWER_0",
+      "routed": true
+    },
+    {
+      "net": "/POWER_P12",
+      "routed": true
+    },
+    {
+      "net": "/POWER_P12",
+      "routed": true
+    },
+    {
+      "net": "/POWER_P12",
+      "routed": true
+    },
+    {
+      "net": "/SET_ACTIVE",
+      "routed": true
+    },
+    {
+      "net": "/SET_ACTIVE",
+      "routed": true
+    },
+    {
+      "net": "/POWER_P12",
+      "routed": true
+    },
+    {
+      "net": "/POWER_P12",
+      "routed": true
+    }
+  ],
+  "native_checks_required": true,
+  "fabrication_released": false
+}

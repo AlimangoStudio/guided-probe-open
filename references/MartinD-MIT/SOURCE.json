@@ -1,0 +1,32 @@
+[
+  {
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/MartinD-CZ/STM32F1-open-source-multimeter/79df3bc0b744beb2b9bbe851fb5268cc55a7e554/LICENSE",
+    "bytes": 1069,
+    "sha256": "f5e93682e2cd43abea5255c4acabc70ca90ee4c15321e64ac603ef407819b6ab"
+  },
+  {
+    "path": "hardware/v15.sch",
+    "url": "https://raw.githubusercontent.com/MartinD-CZ/STM32F1-open-source-multimeter/79df3bc0b744beb2b9bbe851fb5268cc55a7e554/hardware/v15.sch",
+    "bytes": 1171768,
+    "sha256": "cafb179a5347c13e483b907f1c83c3d23e3164a934f8147a3e8bdf61ec8ac438"
+  },
+  {
+    "path": "hardware/v15.brd",
+    "url": "https://raw.githubusercontent.com/MartinD-CZ/STM32F1-open-source-multimeter/79df3bc0b744beb2b9bbe851fb5268cc55a7e554/hardware/v15.brd",
+    "bytes": 289964,
+    "sha256": "82bdb04a20857c3f7e993a6e60d873a47483d9c99f046b9b875a4ce2db4f0ef7"
+  },
+  {
+    "path": "hardware/V15_USB_isolator.sch",
+    "url": "https://raw.githubusercontent.com/MartinD-CZ/STM32F1-open-source-multimeter/79df3bc0b744beb2b9bbe851fb5268cc55a7e554/hardware/V15_USB_isolator.sch",
+    "bytes": 525483,
+    "sha256": "00617c65bdce054f8d3c56da7025c5c70ce7305337c20699530e2b27b8ce230a"
+  },
+  {
+    "path": "hardware/V15_USB_isolator.brd",
+    "url": "https://raw.githubusercontent.com/MartinD-CZ/STM32F1-open-source-multimeter/79df3bc0b744beb2b9bbe851fb5268cc55a7e554/hardware/V15_USB_isolator.brd",
+    "bytes": 105420,
+    "sha256": "75fd9bbdd5b8f65b27568253821d27fb6614c1f07a1bfc499db01e7c5d8da59f"
+  }
+]

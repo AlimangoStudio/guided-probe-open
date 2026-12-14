@@ -1,0 +1,462 @@
+{
+  "purpose": "UNPOWERED_DIMENSIONAL_FIT_ONLY",
+  "owner_authorized": true,
+  "energized_operation_authorized": false,
+  "electrical_fabrication_authorized": false,
+  "install_power_components": false,
+  "material_flame_rating_claimed": false,
+  "basis": "Owner Stage D instruction 8; independent of energized release gates",
+  "source_design_sha256": "d2cd8f4ab5494a2dfa7ebd5c629e5eaec9d0c856006eeb1ecc90fe163a612704",
+  "parts": [
+    {
+      "name": "base_0_0",
+      "bed_envelope_mm": [
+        180.0,
+        140.0,
+        125.0
+      ],
+      "files": [
+        {
+          "file": "base_0_0_UNPOWERED_FIT.stl",
+          "sha256": "c27aeaec33cd13c447372f0f9c54cb524869aac44ed820a1a50d4c7303bd6573"
+        },
+        {
+          "file": "base_0_0_UNPOWERED_FIT.3mf",
+          "sha256": "1bb56fa93e121350941d76a618bd27f53c918a7c19c4fc8d2d00ecd671981967"
+        }
+      ]
+    },
+    {
+      "name": "base_0_1",
+      "bed_envelope_mm": [
+        180.0,
+        140.0,
+        125.0
+      ],
+      "files": [
+        {
+          "file": "base_0_1_UNPOWERED_FIT.stl",
+          "sha256": "8d6efdafc4171e136197e3c3d34a0ab9ef9181d627b4835ebc1940add33150a2"
+        },
+        {
+          "file": "base_0_1_UNPOWERED_FIT.3mf",
+          "sha256": "0c8da56f64d121527ca152a03e058e8b9367e435e7425e2db58fd8d264697561"
+        }
+      ]
+    },
+    {
+      "name": "base_1_0",
+      "bed_envelope_mm": [
+        180.0,
+        140.0,
+        125.0
+      ],
+      "files": [
+        {
+          "file": "base_1_0_UNPOWERED_FIT.stl",
+          "sha256": "273025384cd5aa3748dbbc7aaac7ad5d073c372c3465f778ef4cf99902217ad9"
+        },
+        {
+          "file": "base_1_0_UNPOWERED_FIT.3mf",
+          "sha256": "64e1d8b57d40d832461be310b0b710c1a35de717d97337c030727c0fac594351"
+        }
+      ]
+    },
+    {
+      "name": "base_1_1",
+      "bed_envelope_mm": [
+        180.0,
+        140.0,
+        125.0
+      ],
+      "files": [
+        {
+          "file": "base_1_1_UNPOWERED_FIT.stl",
+          "sha256": "4c347f229d37aadd3ab92ca1f6b6304fd655c4ec067cc882bbdaa67864c02f5d"
+        },
+        {
+          "file": "base_1_1_UNPOWERED_FIT.3mf",
+          "sha256": "a10c6c1ae0b5a30b53adc56643bb21b26ec9c3280afc2f2248171c84ac35f2bb"
+        }
+      ]
+    },
+    {
+      "name": "lid_0_0",
+      "bed_envelope_mm": [
+        180.0,
+        140.0,
+        3.0
+      ],
+      "files": [
+        {
+          "file": "lid_0_0_UNPOWERED_FIT.stl",
+          "sha256": "fe62a5a4ee39941e58783b3b7d00321dc97b2db3cd624dc029884ed6fe7bdb73"
+        },
+        {
+          "file": "lid_0_0_UNPOWERED_FIT.3mf",
+          "sha256": "df625ec540ab9b92a1584aec2e0dc515b9556732bb9ccb04da7f7c987e8067dd"
+        }
+      ]
+    },
+    {
+      "name": "lid_0_1",
+      "bed_envelope_mm": [
+        180.0,
+        140.0,
+        3.0
+      ],
+      "files": [
+        {
+          "file": "lid_0_1_UNPOWERED_FIT.stl",
+          "sha256": "fe62a5a4ee39941e58783b3b7d00321dc97b2db3cd624dc029884ed6fe7bdb73"
+        },
+        {
+          "file": "lid_0_1_UNPOWERED_FIT.3mf",
+          "sha256": "a9ff04a51c204361aa0cdeeefe875816315ff3e660f0f09564aa8a2d3b0e66e7"
+        }
+      ]
+    },
+    {
+      "name": "lid_1_0",
+      "bed_envelope_mm": [
+        180.0,
+        140.0,
+        3.0
+      ],
+      "files": [
+        {
+          "file": "lid_1_0_UNPOWERED_FIT.stl",
+          "sha256": "fe62a5a4ee39941e58783b3b7d00321dc97b2db3cd624dc029884ed6fe7bdb73"
+        },
+        {
+          "file": "lid_1_0_UNPOWERED_FIT.3mf",
+          "sha256": "41b3e2485b0a630b6c9acfce6f94ebbec361d6c9ffac34bd858cf9f7e22fe9bd"
+        }
+      ]
+    },
+    {
+      "name": "lid_1_1",
+      "bed_envelope_mm": [
+        180.0,
+        140.0,
+        3.0
+      ],
+      "files": [
+        {
+          "file": "lid_1_1_UNPOWERED_FIT.stl",
+          "sha256": "fe62a5a4ee39941e58783b3b7d00321dc97b2db3cd624dc029884ed6fe7bdb73"
+        },
+        {
+          "file": "lid_1_1_UNPOWERED_FIT.3mf",
+          "sha256": "593d630da60f585fd8cc6fe183e31e4042ef0cd80e9a1adefbf7d05248e8ee37"
+        }
+      ]
+    },
+    {
+      "name": "bridge_x_0",
+      "bed_envelope_mm": [
+        36.0,
+        14.0,
+        3.0
+      ],
+      "files": [
+        {
+          "file": "bridge_x_0_UNPOWERED_FIT.stl",
+          "sha256": "40df13b827a8d41347570d967eab45a6665ebe3ab5acb0fc7d5e8c42597c3ebc"
+        },
+        {
+          "file": "bridge_x_0_UNPOWERED_FIT.3mf",
+          "sha256": "960c7ffe2d53c069f5f8b29f0ce232d5a8de881fcf555c579e9228b96b379405"
+        }
+      ]
+    },
+    {
+      "name": "bridge_x_1",
+      "bed_envelope_mm": [
+        36.0,
+        14.0,
+        3.0
+      ],
+      "files": [
+        {
+          "file": "bridge_x_1_UNPOWERED_FIT.stl",
+          "sha256": "40df13b827a8d41347570d967eab45a6665ebe3ab5acb0fc7d5e8c42597c3ebc"
+        },
+        {
+          "file": "bridge_x_1_UNPOWERED_FIT.3mf",
+          "sha256": "c9f5f0f84be1cb298fde0655c408ca852cd2515326ee5b9580f7c73e5c57041c"
+        }
+      ]
+    },
+    {
+      "name": "bridge_y_0",
+      "bed_envelope_mm": [
+        14.0,
+        36.0,
+        3.0
+      ],
+      "files": [
+        {
+          "file": "bridge_y_0_UNPOWERED_FIT.stl",
+          "sha256": "b2858a3cba6f573bdc25b30f718739b1853f4979e374161d09fc4168cde0eb2f"
+        },
+        {
+          "file": "bridge_y_0_UNPOWERED_FIT.3mf",
+          "sha256": "f4e9522847ec7c6cf0296f90f3ed99b9288ac11fc310f20e786c176d6cb16042"
+        }
+      ]
+    },
+    {
+      "name": "bridge_y_1",
+      "bed_envelope_mm": [
+        14.0,
+        36.0,
+        3.0
+      ],
+      "files": [
+        {
+          "file": "bridge_y_1_UNPOWERED_FIT.stl",
+          "sha256": "b2858a3cba6f573bdc25b30f718739b1853f4979e374161d09fc4168cde0eb2f"
+        },
+        {
+          "file": "bridge_y_1_UNPOWERED_FIT.3mf",
+          "sha256": "9873749013b86fe0d8b51f60f26b3aac7ced71d9b19eb9c715fd5a3389b700c6"
+        }
+      ]
+    },
+    {
+      "name": "front_panel_0_blank",
+      "bed_envelope_mm": [
+        109.2,
+        104.2,
+        3.0000000000000115
+      ],
+      "files": [
+        {
+          "file": "front_panel_0_blank_UNPOWERED_FIT.stl",
+          "sha256": "893b163fbd93330c5b1e9123390bc002eddd65706dbb7cba4e4bea626546b9cd"
+        },
+        {
+          "file": "front_panel_0_blank_UNPOWERED_FIT.3mf",
+          "sha256": "e04a217408189432ffbcc2ae404bb9185137066a1b133fe7c3debab1425f026d"
+        }
+      ]
+    },
+    {
+      "name": "front_panel_1_blank",
+      "bed_envelope_mm": [
+        109.20000000000002,
+        104.2,
+        3.0000000000000115
+      ],
+      "files": [
+        {
+          "file": "front_panel_1_blank_UNPOWERED_FIT.stl",
+          "sha256": "2c4d7f56a92abdc3134ffbbc0b1c69e5e60a4ae6f2a3e5dfe043553a8e2629c1"
+        },
+        {
+          "file": "front_panel_1_blank_UNPOWERED_FIT.3mf",
+          "sha256": "fe734beaa3e239950f6f387e5863e95afaf0835dae997a9070f5b09e72596fdb"
+        }
+      ]
+    },
+    {
+      "name": "front_panel_2_blank",
+      "bed_envelope_mm": [
+        109.20000000000002,
+        104.2,
+        3.0000000000000115
+      ],
+      "files": [
+        {
+          "file": "front_panel_2_blank_UNPOWERED_FIT.stl",
+          "sha256": "2c4d7f56a92abdc3134ffbbc0b1c69e5e60a4ae6f2a3e5dfe043553a8e2629c1"
+        },
+        {
+          "file": "front_panel_2_blank_UNPOWERED_FIT.3mf",
+          "sha256": "5c563653a840815f0c496676c1f94f1cbe12352e284618718786cd105da7a145"
+        }
+      ]
+    },
+    {
+      "name": "rear_panel_blank",
+      "bed_envelope_mm": [
+        139.20000000000002,
+        104.20000000000002,
+        3.0000000000000115
+      ],
+      "files": [
+        {
+          "file": "rear_panel_blank_UNPOWERED_FIT.stl",
+          "sha256": "1b99230add010bc73536a61293fb44753570871f977c54c02cb2fb83b3cb8b28"
+        },
+        {
+          "file": "rear_panel_blank_UNPOWERED_FIT.3mf",
+          "sha256": "edbc50609246e7723faf82a5676ba910531496e8af26fa1b4b2d27ba509dc2b3"
+        }
+      ]
+    },
+    {
+      "name": "thermal_partition_0",
+      "bed_envelope_mm": [
+        118.0,
+        137.0,
+        3.0000000000000133
+      ],
+      "files": [
+        {
+          "file": "thermal_partition_0_UNPOWERED_FIT.stl",
+          "sha256": "f451bc25e437473d45df3eeca89d0337e7e29abc8ca38694b84fc8111b553ef0"
+        },
+        {
+          "file": "thermal_partition_0_UNPOWERED_FIT.3mf",
+          "sha256": "6b24e53eafcf54b0d98b10646a64dcbe9fbf9fa17047896d07e670985c107d82"
+        }
+      ]
+    },
+    {
+      "name": "thermal_partition_1",
+      "bed_envelope_mm": [
+        118.0,
+        137.0,
+        3.0000000000000133
+      ],
+      "files": [
+        {
+          "file": "thermal_partition_1_UNPOWERED_FIT.stl",
+          "sha256": "9418d23994e30b91b220ebbb5129165dc44dd73a3df1cd3809bc8826c99edaf7"
+        },
+        {
+          "file": "thermal_partition_1_UNPOWERED_FIT.3mf",
+          "sha256": "2a359acc3160c46fdab878aa3dbcc9afa53dc6b029c3d92811ff5ec40a8af8b8"
+        }
+      ]
+    },
+    {
+      "name": "mount_rail_0_0",
+      "bed_envelope_mm": [
+        7.0,
+        120.0,
+        4.0
+      ],
+      "files": [
+        {
+          "file": "mount_rail_0_0_UNPOWERED_FIT.stl",
+          "sha256": "4e361f5a97063c1f16b957e736c39da673327950ade01b60ac873a76d7cd8bde"
+        },
+        {
+          "file": "mount_rail_0_0_UNPOWERED_FIT.3mf",
+          "sha256": "ce12a1bd161bf164d2f88cbaa457d4910b7b5e070badb0b5de13385777dad148"
+        }
+      ]
+    },
+    {
+      "name": "mount_rail_0_1",
+      "bed_envelope_mm": [
+        7.0,
+        120.0,
+        4.0
+      ],
+      "files": [
+        {
+          "file": "mount_rail_0_1_UNPOWERED_FIT.stl",
+          "sha256": "906619945dff8a225c263780a29c63e782252bd52eb214ed2739211ac9e1c970"
+        },
+        {
+          "file": "mount_rail_0_1_UNPOWERED_FIT.3mf",
+          "sha256": "252660617a22efd5bdb930fa08bc8ed806a44c7dbadfc2861034e6d11b43f2be"
+        }
+      ]
+    },
+    {
+      "name": "mount_rail_1_0",
+      "bed_envelope_mm": [
+        7.0,
+        120.0,
+        4.0
+      ],
+      "files": [
+        {
+          "file": "mount_rail_1_0_UNPOWERED_FIT.stl",
+          "sha256": "4e361f5a97063c1f16b957e736c39da673327950ade01b60ac873a76d7cd8bde"
+        },
+        {
+          "file": "mount_rail_1_0_UNPOWERED_FIT.3mf",
+          "sha256": "3b01146ce39f757b3e194d2329a2dafd49598891fe23a527cbe65fb2a8081e59"
+        }
+      ]
+    },
+    {
+      "name": "mount_rail_1_1",
+      "bed_envelope_mm": [
+        7.0,
+        120.0,
+        4.0
+      ],
+      "files": [
+        {
+          "file": "mount_rail_1_1_UNPOWERED_FIT.stl",
+          "sha256": "78fce905333552d8550a8191594338f9071c0ad8bec2b0a2a9e24518f4f9780b"
+        },
+        {
+          "file": "mount_rail_1_1_UNPOWERED_FIT.3mf",
+          "sha256": "5df931162a1891966f3cc8438ed30ac0c0eec06147770b9474257daf6978c7bd"
+        }
+      ]
+    },
+    {
+      "name": "tray_controller",
+      "bed_envelope_mm": [
+        146.0,
+        106.0,
+        8.0
+      ],
+      "files": [
+        {
+          "file": "tray_controller_UNPOWERED_FIT.stl",
+          "sha256": "2a67b9d34f3aa8d4f82ac66bc8325a9109b7bd5a18c5dba51b8a3d402838c838"
+        },
+        {
+          "file": "tray_controller_UNPOWERED_FIT.3mf",
+          "sha256": "d4785ace6a95385f8ffe703def01afee42de6382ea3f146cfff5bf6cb893a6dc"
+        }
+      ]
+    },
+    {
+      "name": "tray_meter_adc",
+      "bed_envelope_mm": [
+        106.0,
+        86.0,
+        8.0
+      ],
+      "files": [
+        {
+          "file": "tray_meter_adc_UNPOWERED_FIT.stl",
+          "sha256": "57c291c3f55cb8fc9a874533d8ed4cdbf0639ff753a90e7da8e87b2614b65884"
+        },
+        {
+          "file": "tray_meter_adc_UNPOWERED_FIT.3mf",
+          "sha256": "ceb0182495ae4194c931710dcf71faf4528a84b99e49f059e8ab540e718d8583"
+        }
+      ]
+    },
+    {
+      "name": "tray_load_cc",
+      "bed_envelope_mm": [
+        146.0,
+        96.0,
+        8.0
+      ],
+      "files": [
+        {
+          "file": "tray_load_cc_UNPOWERED_FIT.stl",
+          "sha256": "764b3dc514d4d589cb15be40311b0fced3bd92c503d659c4cd820b33efd9dd9c"
+        },
+        {
+          "file": "tray_load_cc_UNPOWERED_FIT.3mf",
+          "sha256": "02f9c30c3259f86a198cf11c9d286fcf128c7bda5017391f09fd7f658ec40cca"
+        }
+      ]
+    }
+  ]
+}

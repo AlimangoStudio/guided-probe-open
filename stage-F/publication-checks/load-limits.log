@@ -1,0 +1,8 @@
+test_branch_threshold_tolerance_budget_stays_below_five_amps (test_load_limits.LoadLimitTests.test_branch_threshold_tolerance_budget_stays_below_five_amps) ... ok
+test_current_only_comparators_do_not_establish_the_100W_envelope (test_load_limits.LoadLimitTests.test_current_only_comparators_do_not_establish_the_100W_envelope) ... ok
+test_native_threshold_values_match_the_audited_source (test_load_limits.LoadLimitTests.test_native_threshold_values_match_the_audited_source) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK

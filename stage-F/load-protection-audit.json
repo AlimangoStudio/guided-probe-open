@@ -1,0 +1,39 @@
+{
+  "status": "BLOCKED_ELECTRICAL_RELEASE",
+  "nominal_branch_trip_A": 2.3741690408357075,
+  "nominal_total_trip_A": 4.748338081671415,
+  "illustrative_worst_case_total_trip_A": 4.920905855677326,
+  "conditional_total_budget_trip_A": 4.984782349666415,
+  "total_budget_assumptions": {
+    "reference_fraction": 0.002,
+    "resistors_fraction": 0.002,
+    "shunt_fraction": 0.02,
+    "includes_temperature_and_aging": true,
+    "exact_assembly_qualified": false
+  },
+  "illustrative_assumptions": {
+    "reference_tolerance": 0.001,
+    "threshold_resistors_tolerance": 0.001,
+    "shunt_tolerance": 0.01,
+    "comparator_max_offset_V": 0.0055
+  },
+  "nominal_input_power_at_30V_and_branch_trip_W": 142.45014245014244,
+  "global_current_cap_demonstrated": false,
+  "independent_100W_power_limit_present": false,
+  "hardware_fault_latch_harness_present": true,
+  "independent_monitor_kelvin_header_present": true,
+  "independent_monitor_prototype_present": true,
+  "development_power_parts_selected": true,
+  "missing": [
+    "Qualified total-current and 100W power limiting; monitor prototype needs validity supervision and commissioning",
+    "Physical qualification of selected shunts, lead forming and high-current connector",
+    "MOSFET DC SOA and current-sharing verification",
+    "Control-loop stability and compensation",
+    "Temperature/fan/rail-valid monitors wired into the independent loop",
+    "Fault guard, reverse/backfeed cutoff and physical qualification"
+  ],
+  "datasheet": "https://www.ti.com/lit/ds/symlink/tlv1702.pdf",
+  "fabrication_released": false,
+  "energized_operation_authorized": false,
+  "schematic_sha256": "52e4912678e470e17836fdc5786e8257ca89844ef03792a11970377c0fba7186"
+}

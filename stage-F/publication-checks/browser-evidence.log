@@ -1,0 +1,8 @@
+test_changed_source_or_incomplete_coverage_is_rejected (test_browser_evidence.BrowserEvidenceTests.test_changed_source_or_incomplete_coverage_is_rejected) ... ok
+test_matching_source_evidence_never_grants_physical_qualification (test_browser_evidence.BrowserEvidenceTests.test_matching_source_evidence_never_grants_physical_qualification) ... ok
+test_simulated_checks_cannot_be_relabelled_as_hardware_or_synchronized (test_browser_evidence.BrowserEvidenceTests.test_simulated_checks_cannot_be_relabelled_as_hardware_or_synchronized) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.034s
+
+OK

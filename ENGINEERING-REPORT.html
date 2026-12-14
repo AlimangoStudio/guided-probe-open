@@ -1,0 +1,254 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Guided Probe - Module 1</title><style>body { font-family: sans-serif; font-size: 10pt; color: #1e2933; line-height: 1.35; }
+h1 { font-size: 23pt; color: #133c50; } h2 { font-size: 16pt; color: #133c50; margin-top: 20pt; }
+h3 { font-size: 12pt; color: #18556b; margin-top: 15pt; }
+table { width: 100%; border-collapse: collapse; margin: 9pt 0; font-size: 8.4pt; }
+th { background-color: #e3edf2; color: #133c50; } td, th { border: 0.5pt solid #bdcbd1; padding: 5pt; vertical-align: top; }
+a { color: #12607e; } strong { color: #173b4a; } p { margin-bottom: 8pt; }
+</style></head><body><h1>Guided Probe Diagnostics - electrical workstation</h1>
+<p>Engineering audit and design proposal, revision B, 7 December 2026.</p>
+<p><strong>VERIFIED - current owner policy:</strong> engineering correctness, accuracy, safety, modularity, interoperability and reliability take priority. PHP 10,000-15,000 is a cost optimization target only. BOM cost is not a blocker. REFERENCE-STANDARD.md, REFERENCE-BOM.csv and ALTERNATIVE-SOURCING.csv establish the comparison basis; no specification reduction is approved.</p>
+<p><strong>Release status: NOT FOR FABRICATION.</strong> VERIFIED means supported by an inspected source or a recorded software test, not physically certified. UNVERIFIED means a proposal, estimate, manufacturer claim not independently tested, or user observation not reproduced. BLOCKED identifies a release gate. Section labels apply to every statement in that section unless a narrower label overrides them.</p>
+<h2>1. Decision and scope</h2>
+<p><strong>VERIFIED - owner requirements:</strong> One ESP32 controller; PC controls and diagnoses; no local LCD, knobs or touch controls; STOP, one LED and a beeper. Latest preference makes isolated USB data primary, with Wi-Fi/Bluetooth optional. Electrical module first; eyes and OBD modules remain out of scope. Latest scope adds an audited dual-channel 50 MHz scope target and a software-controlled signal generator. These are distinct from the precision meter and need their own acquisition/generation hardware.</p>
+<p><strong>UNVERIFIED - recommended implementation:</strong> Buy the ESP32 development board, qualified ADC modules, a programmable supply power module and a boxed isolated DC adapter. Use a PCB fabrication service carrier for sockets, protection, relays and hardware interlocks. Have PCB fabrication service assemble precision/protection circuits when reliable plug-in modules do not exist. Do not modify undocumented cheap buck boards by replacing their potentiometers. The home builder should plug boards into keyed connectors and attach a documented harness, rather than solder fine-pitch analog parts.</p>
+<p><strong>BLOCKED - manufacturing release:</strong> No part-level full schematic, routed PCB, Gerber or PCB fabrication service production quote is released by this package. It supplies an architectural schematic and circuit specification, not a completed electrical design. Missing release work is listed in section 10. Creating Gerbers with unidentified protection components would not meet the requested safety case.</p>
+<p><strong>VERIFIED - ratings requested:</strong> Supply 0-30 V, 0-5 A, maximum 150 W; load 100 W; normal meter input 30 V DC maximum; accidental charged-capacitor evaluation at 450 V, 470 uF. E = C V^2 / 2 = 47.5875 J. These are requirements, not achieved ratings. PHP 10,000-15,000 prototype and below-PHP-5,000 production costs are optimization aspirations, not engineering acceptance limits.</p>
+<h2>2. Search before design: reuse audit</h2>
+<p><strong>VERIFIED - source facts; UNVERIFIED - engineering decisions and integration feasibility.</strong> The following table records public repository/product evidence, not bench qualification. No third-party code has yet been incorporated in the new demonstrator. Licence statements are the observed upstream declarations; a full file/dependency audit and pinned revision review remain necessary before distribution.</p>
+<table>
+<thead>
+<tr>
+<th>Candidate and primary link</th>
+<th>Observed licence / source status</th>
+<th>Decision for this project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/MartinD-CZ/STM32F1-open-source-multimeter">MartinD STM32 multimeter</a></td>
+<td>Repository MIT; hardware and firmware published. Later board uses STM32F3 despite repository name.</td>
+<td><strong>Adapt.</strong> Useful range and isolated-interface reference. Replace MCU/UI and reassess analog front end; neither its original ratings nor protection transfer automatically to our carrier.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jduffy105/HydraMeter_0.4">HydraMeter 0.4</a></td>
+<td>CERN-OHL-S-2.0. <a href="https://raw.githubusercontent.com/jduffy105/HydraMeter_0.4/main/README.md">Author notes</a> identify a proof of concept, unverified board changes and assembly rework.</td>
+<td><strong>Reject as a ready-to-build board; adapt selected concepts</strong> only after review and reciprocal-hardware decision. Not a market-ready safe AFE. Accuracy and fault survival UNVERIFIED.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/CuriousScientist0/ADS1256/blob/main/LICENSE">CuriousScientist ADS1256 driver</a></td>
+<td>MIT licence inspected.</td>
+<td><strong>Adapt.</strong> Prefer an existing ADC driver over a new one after exact ESP32/core/module tests. ADC driver is not a multimeter design.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/lplanckkk/ESP32_ADS1256">lplanckkk ESP32 ADS1256</a></td>
+<td>README declares MIT but a corresponding licence file was not established in this audit.</td>
+<td><strong>Reject for direct incorporation until clarified.</strong> Useful evidence that command-driven sampling exists; no protection or instrument accuracy demonstrated.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bve/OpenOSC">OpenOSC</a>, <a href="https://github.com/bve/OpenOSC/wiki/SCPI-Reference">SCPI reference</a></td>
+<td>GPL-3.0 firmware for ZT703S/ZT706S.</td>
+<td><strong>Adapt interface / evaluate existing instrument first.</strong> Use DMM configuration, fresh reading and completion semantics; do not pretend it runs on one ESP32. Its optional ESP32 is a companion.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/fletto2/zoyi_gui">zoyi_gui</a>, <a href="https://github.com/fletto2/zoyi_gui/blob/main/LICENSE">licence</a></td>
+<td>MIT root licence inspected; desktop GUI for OpenOSC instruments.</td>
+<td><strong>Adapt.</strong> Prioritize protocol and desktop client reuse; audit its dependencies before embedding. A useful commercial-instrument starting point rather than a replacement analog front end.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/andrey-nakin/scpi-multimeter">scpi-multimeter</a></td>
+<td>GPL-3.0; hardware-independent C state machine with hardware callbacks.</td>
+<td><strong>Adapt if distributing compatible GPL firmware.</strong> Good existing parser/state-machine candidate; does not supply ADC, safety or power electronics.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/espotek-org/Labrador">EspoTek Labrador</a>, <a href="https://raw.githubusercontent.com/espotek-org/Labrador/master/README.md">licence declarations</a></td>
+<td>Desktop GPLv3; MCU code BSD-3-Clause except Atmel components; hardware CC BY-NC-SA 4.0.</td>
+<td><strong>Reject hardware copying for a commercial product without permission.</strong> Adapt permitted software only with its licence obligations. <a href="https://espotek.com/labrador/">Vendor specifies</a> two channels sharing 750 kSPS, so <strong>reject for the 50 MHz target</strong>.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/eez-open/psu-hw">EEZ H24005 hardware</a>, <a href="https://github.com/eez-open/psu-firmware">firmware</a></td>
+<td>Hardware TAPR OHL; firmware GPL-3.0; <a href="https://certification.oshwa.org/hr000001.html">OSHWA record</a> also lists documentation CC BY-SA.</td>
+<td><strong>Adapt.</strong> Strong CV/CC, enable and protection reference. Complete two-channel UI instrument is too complex to reuse unchanged; copying its circuits creates hardware licence obligations.</td>
+</tr>
+<tr>
+<td><a href="https://sigrok.org/wiki/RDTech_DPS_series">RuiDeng DPS/DPH family</a></td>
+<td>Commercial modules, no open hardware licence established. Communication variants use Modbus; noncommunication variants also exist.</td>
+<td><strong>Adapt purchased module</strong>, not its proprietary PCB. Verify exact revision, UART levels, controllable output and whether the display/controller can operate headless. <strong>Reject as-is</strong> under the no-display rule.</td>
+</tr>
+<tr>
+<td><a href="https://sigrok.org/wiki/Riden_RD6006">Riden RD family</a></td>
+<td>Commercial module; serial/TTL Modbus documented by sigrok.</td>
+<td><strong>Adapt only if headless operation is demonstrated.</strong> Larger/panel-dependent option; no assumption of link-loss shutdown or safe overshoot.</td>
+</tr>
+<tr>
+<td><a href="https://joy-it.net/en/products/JT-DPM8605">Juntek/Joy-IT DPM8605</a></td>
+<td>Commercial, not established open hardware. Vendor documents TTL and Modbus RTU and publishes protocol.</td>
+<td><strong>Adapt candidate.</strong> Verify current revision: published product has a display. Removing/ignoring the display is not a verified headless solution. Hardware isolation and independent cutoff remain ours.</td>
+</tr>
+<tr>
+<td>Generic XL4015/LM2596 potentiometer buck modules</td>
+<td>No exact qualified SKU, serial interface or reproducible open licence identified.</td>
+<td><strong>Reject</strong> as software-programmable supply foundation without a documented control interface and loop stability data. Cheap and available alone is insufficient.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/latchdevel/C_ESR_METER">C_ESR_METER</a></td>
+<td>Declares CERN-OHL-S-2.0 hardware, GPL-3.0 code, CC BY-SA docs.</td>
+<td><strong>Adapt.</strong> Through-hole pulse-method reference. Revalidate timing/protection. Do not inherit its no-predischarge claim or accuracy; port analog timing to one ESP32, not a second Arduino.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dfreitas-git/Milliohmmeter">dfreitas milliohmmeter</a>, <a href="https://github.com/dfreitas-git/Milliohmmeter/blob/main/LICENSE">licence</a></td>
+<td>MIT; ATTiny85, ADS1115, Kelvin probes.</td>
+<td><strong>Adapt.</strong> Kelvin method reference; substitute one ESP32 and add controlled stimulus, offset reversal and overvoltage protection.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Palingenesis/Tim-s-Precision-4-Wire-Low-Resistance-Meter">Tim's precision 4-wire meter</a>, <a href="https://github.com/Palingenesis/Tim-s-Precision-4-Wire-Low-Resistance-Meter/blob/main/LICENSE.txt">licence</a></td>
+<td>Noncommercial use; commercial licence requires author agreement.</td>
+<td><strong>Reject</strong> as a reusable commercial-product foundation without written permission. Not an unrestricted open-source licence.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/arachnidlabs/reload-pro">Re:load Pro</a>, <a href="https://github.com/arachnidlabs/reload-pro/blob/master/LICENSE">licence</a></td>
+<td>Root Apache-2.0 inspected; schematics/code available. Per-file notices still need audit.</td>
+<td><strong>Adapt.</strong> Best permissively licensed load starting point found. Recalculate 100 W DC SOA, heatsink and cutoff; original design is not proof of our thermal rating.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/marticasamayor/eLoad">marticasamayor eLoad</a></td>
+<td>Repository CERN-OHL-W-2.0; described as 60 W.</td>
+<td><strong>Adapt</strong> as alternate circuit reference. <strong>Reject unchanged for 100 W</strong>; changing a number in firmware does not increase MOSFET SOA or cooling.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/madires/Transistortester-Warehouse">TransistorTester warehouse</a>, <a href="https://github.com/kubi48/TransistorTester-source">source</a></td>
+<td>Multiple designs/firmware trees. Exact selected version's licence not verified.</td>
+<td><strong>Adapt later, conditional on licence audit.</strong> Component socket remains an expansion; not designed here. Cheap T7 clones cannot be assumed to carry their source or protection.</td>
+</tr>
+<tr>
+<td><a href="https://sigrok.org/wiki/Libsigrok">sigrok/libsigrok</a></td>
+<td>GPL-3.0-or-later.</td>
+<td><strong>Reuse as-is as an optional standalone lab tool; adapt for integration only with licence plan.</strong> Valuable device/protocol coverage; no automatic isolation guarantee for supported hardware.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Junkz3/wrench-board/blob/main/LICENSE">Wrench Board</a></td>
+<td>Proprietary source-available, redistribution/competing-product restrictions.</td>
+<td><strong>Reject</strong> as a code dependency. Its graph and photograph-guided workflow can inform requirements; public source does not grant unrestricted incorporation.</td>
+</tr>
+<tr>
+<td><a href="https://www.fnirsi.com/products/lcr-st1">FNIRSI LCR-ST1</a></td>
+<td>Commercial; vendor advertises ESR/LCR and record export. No open hardware licence or remote function-control protocol verified.</td>
+<td><strong>Reject as embedded V1 module.</strong> Useful benchmark; export capability is not automatic remote operation.</td>
+</tr>
+<tr>
+<td><a href="https://www.qianlitool.com/series/testing-repair/">QianLi testing tools</a></td>
+<td>Commercial catalog; no reusable schematic licence established.</td>
+<td><strong>Reject as design source</strong> without permission. Examine workflow ergonomics only; vision products stay out of this module design.</td>
+</tr>
+<tr>
+<td>MECHANIC short-killer family</td>
+<td>Exact manufacturer source, schematic licence and safe programmable interface not verified.</td>
+<td><strong>Reject</strong> high-current burn-out methods. Our short finder is low-energy resistance/voltage-gradient measurement, not destructive component heating.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>UNVERIFIED - licence impact assessment:</strong> GPL applies to covered software and distributed derivative/combined software; it does not automatically require an independently designed PCB or a separate PC application using a text protocol to become GPL. MIT/Apache typically permit commercial adaptation with notices and other stated conditions. CERN-OHL-S and TAPR impose reciprocal hardware obligations; CERN-OHL-W has a more limited reciprocity scope. Do not remove those obligations by translating a schematic into KiCad. Final distribution boundaries require a licence-specific review; no blanket claim that a subprocess avoids GPL obligations is made here.</p>
+<h2>3. Architecture and circuit specification</h2>
+<p><strong>UNVERIFIED - proposed design.</strong> See block-diagram.svg. Separate galvanic domains: HOST (laptop USB), CTRL (ESP32 and ordinary control), METER (floating analog measurement), POWER (supply/load and independent monitor). Both isolated power and isolated data are needed between domains; no shared ground, shield, heatsink, mounting screw or test/debug cable may bridge a barrier.</p>
+<h3>A. Computer connection and controller</h3>
+<p>Use one socketed ESP32 development board. A classic ESP32-WROOM development board is readily recognizable and supports Wi-Fi/Bluetooth; native USB is not required because a USB-UART bridge can sit behind the USB isolator. Exact USB bridge compatibility and ESP32 variant are UNVERIFIED until sourced. No second application MCU is required; a purchased supply module may contain its own factory controller.</p>
+<p>HOST USB -&gt; fixed full-speed isolated USB interface -&gt; USB-UART -&gt; ESP32 RX/TX. Downstream power must be truly isolated, not a shared 5 V wire. <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/adum3160.pdf">ADuM3160</a> supports low/full-speed data isolation but is not by itself an isolated power supply (<strong>VERIFIED datasheet fact</strong>). Prefer an isolation assembly fixed inside the enclosure so users cannot omit an external dongle. Do not expose the development board's bypass USB socket during use.</p>
+<h3>B. Physical STOP and independent enable chain</h3>
+<p>Normally closed STOP contacts interrupt the safety-enable circuit; wire break also disables. STOP status also reaches ESP32. An independent windowed watchdog accepts alternating heartbeat only while valid PC leases arrive; a static GPIO must not maintain output. Reset, boot, brownout, STOP, OVP, OCP, OTP, ADC failure and expired lease de-energize output. Separate hardware latch and comparator faults override firmware. Reset of a fault requires explicit PC rearm and healthy sensors, never auto-restart after reconnect.</p>
+<p>SUPPLY_ALLOW = STOP_OK AND WD_OK AND HW_LIMITS_OK AND METER_OPEN_CONFIRMED AND SUPPLY_REQUEST. METER_EXCITE_ALLOW additionally requires supply isolation open and a healthy residual-voltage monitor. Two series normally-open disconnect elements and feedback detect a welded element; do not claim two ordinary relays provide certified redundancy without a fault analysis. Mechanical relays isolate both conductors; back-to-back MOSFETs provide faster shutdown and reverse blocking. Contact DC interruption and voltage withstand ratings must match the actual fault case.</p>
+<h3>C. Meter voltage path and range switching</h3>
+<p>Separate shrouded METER HI/LO and Kelvin FORCE HI/LO terminals, all with touch-safe enclosure entry. Input protection must be before every delicate selector, mux, sense amplifier and ADC. Series energy-rated resistor strings, correctly rated fuse/holder, external clamps, discharge paths and PCB slots are a coordinated network. A TVS and a generic glass fuse are not a 47.6 J design.</p>
+<p>First circuit study: a high-impedance protected supervisory divider stays able to detect hazardous voltage while the precision path is open. It reports OVERRANGE rather than measuring 450 V to the user. Relay-selected precision paths target 30 V, 3 V, 300 mV and low-ohm amplified ranges. A proposed high-range ratio is 990 kOhm over 10 kOhm (100:1), giving 0.300 V at 30 V, before any bipolar level shifting. Use series upper resistors for individual voltage ratings and redundancy, high-input-impedance buffering and separate protected positive/negative monitoring. This ratio is a calculation, not a released circuit: 450 V would produce 4.5 V before clamping, potentially destroying the ADC; clamp current, resistor pulse ratings, single-open faults and recovery must be solved explicitly.</p>
+<p>Evaluate an inspected ADS1256 module alongside AD7124-8 and ADS1262 reference-grade alternatives; no ADC is selected by price alone. Reject an ADS1256+STM32 collection board as a bare-ADC pin replacement. <strong>VERIFIED:</strong> <a href="https://www.ti.com/product/ADS1256">TI specifies</a> 24-bit conversion and up to 30 kSPS. <strong>UNVERIFIED:</strong> effective resolution, noise and accuracy of marketplace boards. Input common-mode limits still apply in differential mode; negative voltages need proper biasing/front-end rails. Never connect probes directly to ADC module inputs. ADS1115 is an auxiliary slow-monitor candidate, not an equivalent precision/ESR ADC.</p>
+<p><strong>UNVERIFIED - revision B accuracy reconciliation:</strong> the preceding 990 kohm/10 kohm illustrative divider has only 1 Mohm input resistance and does not meet the new 10 Mohm draft reference target. A 9.9 Mohm/100 kohm nominal ratio would preserve 100:1 scaling at 10 Mohm total, but buffer bias, input protection leakage, humidity, noise, settling and voltage ratings must be recalculated. No scaled-up resistor string is released as a completed circuit.</p>
+<h3>D. Resistance, continuity, diode and capacitance</h3>
+<p>Hardware-selected, measured current excitation with separate precision shunt readback. Proposed resistance currents: 1 uA / 10 uA / 100 uA / 1 mA; diode current up to 1 mA with bounded compliance. These are preliminary engineering values; maximum applied voltage/current and part ratings remain unqualified. Firmware refuses excitation unless the independent monitor verifies a discharged, unpowered target, both source and load are disconnected, and range relays have completed break-before-make. Firmware may perform timing, calibration conversion, limits and measurement validity; diagnostic decisions remain on the PC.</p>
+<p>Measure R = delta V / measured I; record open-circuit compliance, current and overload. Continuity is a PC threshold and sound policy based on valid readings. Diode mode reverses stimulus under explicit command; a low forward drop alone is not a failed diode in circuit. Capacitance uses timed constant-current charge between bounded thresholds after discharge. C = I delta t / delta V; detect leakage and nonlinear slopes. Relay/contact leakage and parasitic capacitance limit the low end. In-circuit parallel paths prevent definitive individual capacitance/ESR identification; sometimes a lead must be lifted, outside the probe-only promise.</p>
+<h3>E. ESR and short finding</h3>
+<p>ESR uses a bipolar/pulse excitation and synchronized acquisition, with compliance constrained to avoid turning on junctions where practicable. Candidate: adapt C_ESR_METER analog method, port its timing to ESP32 peripherals, sample the step with an appropriate track/hold or faster converter. <strong>VERIFIED:</strong> <a href="https://www.ti.com/product/ADS1115">ADS1115</a> is only up to 860 SPS; it cannot directly sample a 10 us pulse accurately. <strong>BLOCKED:</strong> exact sample/hold, amplifier, frequency-equivalence and recovery design. LF398 is not selected just because it comes in DIP: <a href="https://www.ti.com/product/LF398-N">its acquisition and offset</a> require a separate error/timing analysis. A slow ADC alone must not be advertised as an ESR meter. Report the method and timing/frequency with every ESR value; pulse-derived ESR is not automatically interchangeable with a 100 kHz LCR result.</p>
+<p>Kelvin short finder: limited-compliance force current through the suspect rail; separate sense pair reads small voltage changes. Reverse or alternate current and subtract thermal offset where the circuit permits. Initial current ceilings must be conservative and per-test permitted; ordinary ohms stimulus can forward-bias fragile rails. The PC compares repeatable readings at explicitly identified points. Resistance need not fall monotonically near a short in a branched ground plane. Display uncertainty and allow an inconclusive result; do not turn noisy microvolts into a precise fault location.</p>
+<h3>F. Supply and independent sensing</h3>
+<p>Boxed isolated DC adapter with sufficient headroom -&gt; input fuse/reverse protection -&gt; qualified CV/CC programmable module -&gt; reverse-blocking cutoff -&gt; two-pole normally-open output disconnect -&gt; shunt -&gt; SOURCE terminals. No mains circuitry on the home-assembled carrier. The adapter's safe isolation must be proven separately from a marketplace listing.</p>
+<p>Normal firmware hard maxima: 30 V, 5 A, 150 W; immutable capability ceilings, not editable calibration fields. Separate analog OVP/OCP references and a comparator latch cut the output even if UART/module firmware fails. Threshold tolerances must guarantee the normal limit, not merely nominally equal 30.0 V. Device-specific overshoot and output capacitor energy remain release gates. Output OFF must isolate the source; it does not imply an externally powered DUT is at zero.</p>
+<p>Independent output voltage/current measurement uses a separate INA226 monitor and external Kelvin shunt on the POWER domain; its alert is useful but must not replace an independent comparator chain. <strong>VERIFIED:</strong> <a href="https://www.ti.com/product/INA226">INA226</a> normal common-mode range reaches 36 V. <strong>BLOCKED:</strong> it does not survive 450 V just because it is connected to a 30 V output. Protection must cover externally applied reverse/overvoltage on SOURCE and LOAD terminals too. A proposed 10 mOhm shunt drops 50 mV and dissipates 0.25 W at 5 A; choose a suitably derated four-terminal component after thermal review.</p>
+<h3>G. Electronic load and discharge</h3>
+<p>Adapt the permissive Re:load circuit topology, not an unspecified IRF module. LOAD terminals -&gt; reverse/OV protection and disconnect -&gt; linear-rated MOSFET bank with source balancing -&gt; Kelvin shunt -&gt; return. Op-amp loop regulates current from DAC setpoint. Hardware current clamp, case/heatsink sensing, independent thermal switch and loss-of-fan shutdown operate without AI. A high switching-current rating does not establish linear DC SOA. At 30 V, 100 W requires 3.33 A; simultaneous current/power/temperature limits apply at every voltage. Low-voltage minimum operating point remains UNVERIFIED. Use a separate load connector and measurement monitor; supply and external load test modes are interlocked.</p>
+<p>Low-voltage discharge: a dedicated relay/MOSFET-switched power resistor across METER HI/LO after a valid &lt;30 V admission check. Calculate resistor initial power V^2/R, pulse energy C V^2/2 and cooldown, then read residual voltage with independent and precision paths. Never display exact mathematical 0 V. Proposed completion criterion is a validated residual threshold plus uncertainty bound, dwell time and rebound test; the numerical threshold is not commissioned yet. Detached probes can falsely look like 0 V: use contact checks and explicit fixture limitations. The instrument cannot prove that the user touched the intended capacitor without verified point identity.</p>
+<p><strong>BLOCKED:</strong> Automatic discharge of the 450 V evaluation capacitor is not included in the low-voltage discharge path. Protecting against accidental contact and intentionally discharging 47.6 J are different designs. Evaluate a replaceable high-voltage guard/protection subassembly; no operating-limit increase, extra module purchase or protection design is approved by this proposal alone.</p>
+<h3>H. Clamp, calibration and expansion</h3>
+<p>Clamp input accepts the documented low-voltage output of an insulated commercial current clamp. AC-only SCT variants and AC/DC Hall clamps require different scaling/bias/burden circuits. Never leave a current-output CT secondary open under load. Do not construct an exposed mains breakout lead. Clamping an ordinary two-conductor cable generally cancels the current; use an appropriate certified access fixture. Exact clamp model/rating and sourcing remain UNVERIFIED.</p>
+<p>Startup runs memory/configuration CRC, reference/zero tests, relay feedback, watchdog/STOP checks and sensor plausibility with outputs open. External calibration is guided by the PC using known standards, open/short fixtures and stored serial-numbered coefficients; it is not magically renewed at every boot. Separate calibration coefficients from immutable safety caps. Reserve a keyed low-voltage expansion connector and enclosure space; no insulation tester, PD trigger, component socket, temperature-probe or serial-reader circuit designed here.</p>
+<h2>4. Scope and generator added by latest requirements</h2>
+<p><strong>UNVERIFIED - recommendation:</strong> support commercial SCPI scope/generator adapters first, while an eventual high-speed acquisition board is audited. One ESP32 remains the command/safety controller, not a claimed 50 MHz oscilloscope ADC. A 50 MHz sine requires more than 100 MS/s for unambiguous Nyquist sampling, with practical sampling, front-end bandwidth, anti-aliasing, triggering, memory and isolation requirements beyond that minimum. Dual-channel shared-ground scopes are not two isolated inputs. The 30 V low-frequency meter rating cannot be assigned to a 50 MHz front end.</p>
+<p><strong>UNVERIFIED - cost optimization:</strong> achieving a two-channel 50 MHz scope plus generator, 150 W supply, 100 W load and 47.6 J fault protection below PHP 5,000 production cost is unproven. This does not block engineering development. Preserve the requirements and compare full-compliance alternatives before optimizing cost. No instrument has been purchased; unresolved generator envelope and physical qualification remain engineering tasks.</p>
+<h2>5. BOM / Philippine sourcing</h2>
+<p><strong>UNVERIFIED - budgetary estimates, not quotations.</strong> See BOM.csv for quantities, search terms and second-source candidates. Marketplace listings establish advertised existence only; they do not establish current inventory, authenticity, calibration or safety. Several key protection parts are not yet qualified on online marketplace; therefore the original all-parts-on-online marketplace condition is not verified. PCB fabrication service PCBA is evaluated as the owner-requested alternative, not assumed approved at any price.</p>
+<p><strong>VERIFIED - limited listing evidence:</strong> <a href="[marketplace listing link removed]">ADS1115 listing</a> advertised PHP 195; <a href="[marketplace listing link removed]">INA226 listing</a> PHP 173; <a href="[marketplace listing link removed]">isolator listing</a> PHP 491. Prices are observed indexed advertisements, not checkout verification. <a href="[marketplace listing link removed]">ADS1256+STM32 listing</a> is the wrong assembly for a bare-ADC socket; do not buy by headline alone.</p>
+<p><strong>UNVERIFIED - actual PCB fabrication service cost:</strong> no Gerber/centroid/manufacturing BOM exists yet, so no final PCB fabrication service quote is available. Engineering continues without one. Cost analysis must separate prototype lot tooling/shipping/tax, recurring assembled PCB, purchased modules, heatsink/enclosure/harness, adapter, calibration and test labour. The earlier BOM is retained as a commodity estimate; the reference BOM and six-route sourcing matrix now govern comparisons. Its missing scope/generator and HV-guard costs are not specification waivers.</p>
+<h2>6. Software and protocol delivered</h2>
+<p><strong>VERIFIED - local software execution:</strong> 22 targeted Python tests passed on 7 December 2026. The supplied foundation provides a hardware-independent measurement interface, OpenOSC DMM command adapter, simulator, stable fresh-reading filter, append-only measurement record, original-image hash and coordinate validation. New engineering screening checks numeric evidence/units without any cost gate; tests reject cheap underpowered candidates and permit expensive conforming candidates through documentary screening only. <strong>UNVERIFIED:</strong> actual OpenOSC communication and physical operation. It has no AI backend, board recognition, live camera or hardware safety qualification. Simulated probe points are explicitly synthetic, not charger coordinates. The ESP32 demonstrator is deliberately fail-closed with no analog driver; it must never energize real outputs. See software/README.md and PROTOCOL.md.</p>
+<p><strong>UNVERIFIED - intended complete workflow:</strong> ingest original photo bytes and SHA-256, orient once and retain coordinate transform; resolve schematic identity/revision and evidence; mark verified probe points on the original; PC safety planner chooses a supported test; firmware checks limits and hardware state; acquire fresh readings; stability filter accepts only valid contact/status; store raw/calibrated values, units, time, range, excitation and evidence; deterministic checks constrain AI interpretation; next test proceeds automatically only when point identity and safety evidence are sufficient. A stable reading is not proof of the correct probe location. Inconclusive states pause rather than guess.</p>
+<h2>7. GaN charger case</h2>
+<p><strong>UNVERIFIED - owner-reported observations preserved verbatim in case.json:</strong> MECHANIC M-Power 110Pro Bumblebee, 110 W; display blinks repeatedly; two PCBs; presumed main AC-DC and secondary USB/display board; inter-board marking appears 21 V; no obvious visible damage; approx. 84 Ohm at unidentified points; J3 upper/lower readings each 1.2 Ohm; probes measured 1.3 Ohm; front PCB removed; thin probes awaited; output voltage and faulty component unknown.</p>
+<p><strong>BLOCKED - exact replay:</strong> no original photographs, verified manufacturer schematic or prior detailed probe map is available to this session. Do not infer J3 pinout, polarity, ground or fault from the name or an unrelated charger. The 1.2 Ohm readings are not distinguishable from probe resistance by simple subtraction; record them as near the lead/contact baseline, not negative resistance or proof of a short. The 84 Ohm observation cannot establish a failed rail without point identity and context.</p>
+<p><strong>UNVERIFIED - next admissible workflow:</strong> obtain original photos, map connectors and board revisions, locate the 21 V marking with coordinates, confirm which board/pins it describes and trace both sides of the isolated boundary. An unpowered, independently discharged board can then have verified fuse/rectifier/rail and diode tests selected. No powered open-primary GaN measurements are authorized by the 30 V instrument limit. A 30 V supply cannot prove the mains primary starts normally. Closed-charger low-voltage output load testing is possible only through a safe verified connector configuration; USB-C PD voltage negotiation remains a later expansion, so do not promise a 110 W charger test at a negotiated profile without it.</p>
+<h2>8. First-prototype proof gates</h2>
+<p><strong>BLOCKED - every gate below needs recorded evidence before others build.</strong> Tests must be conducted by competent personnel with rated equipment and containment, not by a novice following this document. First validate low-energy surrogates; the 47.6 J case is a controlled engineering qualification, not a home test instruction.</p>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Required evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1 Isolation</td>
+<td>Inspect all barriers and power/data/debug paths, then independent dielectric/leakage evaluation to the chosen safety standard and application. No chip-level isolation claim substitutes for an assembled-system result.</td>
+</tr>
+<tr>
+<td>G2 Default OFF</td>
+<td>Output at boot/reset/brownout/USB enumeration/firmware crash/STOP/link loss. Measure actual delay, current/voltage transient and remaining output energy.</td>
+</tr>
+<tr>
+<td>G3 Hard limits</td>
+<td>Malformed/out-of-range/NaN commands, stuck DAC, shorted power switch, failed ADC/reference and module reset; hardware overrides request and firmware failure.</td>
+</tr>
+<tr>
+<td>G4 Protection</td>
+<td>Positive/negative fault on each terminal and in every selector state; clamp/fuse coordination, resistor pulse limits, relay flashover, enclosure containment, repeated faults, subsequent calibration. Evaluate 450 V/470 uF only after design review.</td>
+</tr>
+<tr>
+<td>G5 Switching</td>
+<td>Scope-observed break-before-make, contact bounce, charge injection, one welded contact, missing relay feedback; never source into resistance mode.</td>
+</tr>
+<tr>
+<td>G6 Meter</td>
+<td>Known calibrated DC sources and resistance/diode/capacitance standards across ranges; input loading, leakage, offset, drift, uncertainty and autorange settling. Advertise only demonstrated accuracy.</td>
+</tr>
+<tr>
+<td>G7 ESR/shorts</td>
+<td>Known R-C networks, comparison instrument with stated method, fixture compensation, parallel semiconductors/caps, actual PCB short patterns, contact failures and false-positive rate.</td>
+</tr>
+<tr>
+<td>G8 Supply/load</td>
+<td>CV/CC dynamics, startup/shutdown and setpoint overshoot, capacitive/inductive DUT, backfeed, 150 W source and 100 W thermal soak at worst-case voltage and ambient; MOSFET DC SOA, fan loss and thermal trip.</td>
+</tr>
+<tr>
+<td>G9 Discharge</td>
+<td>Within approved low-voltage C/energy envelope: residual uncertainty, rebound, detached probe, failed bleeder and overheated resistor. Never declare safe solely from a zero ADC code.</td>
+</tr>
+<tr>
+<td>G10 Software</td>
+<td>Real transport drop/reorder/stale packets, only one owner, no unintended output after reconnect, unit errors, photo transforms, wrong point, model hallucinations and unsupported capabilities.</td>
+</tr>
+<tr>
+<td>G11 Case replay</td>
+<td>Verified photo points, independently confirmed readings and diagnosed component, then repair verification. No current evidence supports claiming the charger fault isolated.</td>
+</tr>
+</tbody>
+</table>
+<h2>9. What remains unverified</h2>
+<p><strong>UNVERIFIED:</strong> actual module stock/authenticity and second sourcing; every analog accuracy target; EMI with radios enabled; achievable ESR resolution; clamp model and ratings; headless programmable supply; USB assembly isolation; safety relay ratings; thermal performance; 50 MHz scope and generator feasibility; selected per-file/dependency licences; compatibility of all reused code; cost at any lot quantity.</p>
+<p><strong>BLOCKED:</strong> full component schematic, PCB layout and fabrication until protection topology and exact qualified parts pass calculation/design review; actual PCB fabrication service quote until manufacturing data exists; physical performance until a prototype is built; charger annotations until original photographs and point evidence arrive; full AI loop until perception, retrieval, validation and instrument adapters are implemented and tested. A PCB fabrication service-assembled board is not inherently safety-qualified.</p>
+<h2>10. Concrete continuation</h2>
+<p><strong>UNVERIFIED - proposed sequence:</strong> (1) Continue part-level review of pinned source designs against revision B reference criteria. (2) Complete 450 V/47.6 J input-fault calculations and independent protection review; retain 30 V operating limit. (3) Qualify exact headless 150 W power-module SKU or design a PCB fabrication service CV/CC assembly regardless of current cost. (4) Select package/pinout/isolator/relay ratings and complete the part-level KiCad sheets. (5) Run ERC, design review and protection simulation, then route PCB and DRC. (6) Prepare actual PCB fabrication service manufacturing data for a quote; optimize sourcing without reducing requirements. (7) Build and validate each block before integrated qualification. No specification deviations are approved and no purchases/fabrication submissions made.</p></body></html>

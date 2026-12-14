@@ -1,0 +1,14 @@
+{
+  "dimension_status":"PROVISIONAL_REVIEW_NOT_MEASURED_PARTS",
+  "reference_front_panel":0,
+  "window_center_x":70,
+  "window_center_z":90,
+  "window_width":30,
+  "window_height":18,
+  "encoder_centers":[[45,40],[95,40]],
+  "shaft_clearance_diameter":7.3,
+  "encoder_mounting_and_anti_rotation":"OPEN_PENDING_EXACT_PART",
+  "display_mounting":"OPEN_PENDING_EXACT_MODULE",
+  "STL_3MF_release":false,
+  "energized_release":false
+}

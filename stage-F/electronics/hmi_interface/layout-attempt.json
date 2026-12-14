@@ -1,0 +1,834 @@
+{
+  "board": "hmi_interface",
+  "placed_components": 23,
+  "pads": 82,
+  "local_connections_routed": 23,
+  "connection_tree_edges": 57,
+  "uncompleted_tree_edges": 34,
+  "KiCad_ERC_DRC_run": false,
+  "routing_status": "PARTIAL_NOT_RELEASED",
+  "fabrication_released": false,
+  "pad_records": [
+    {
+      "ref": "U1",
+      "pin": 1,
+      "x": 31.19,
+      "y": 16.49,
+      "w": 1.6,
+      "h": 1.6,
+      "net": null,
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 2,
+      "x": 31.19,
+      "y": 19.029999999999998,
+      "w": 1.6,
+      "h": 1.6,
+      "net": null,
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 3,
+      "x": 31.19,
+      "y": 21.57,
+      "w": 1.6,
+      "h": 1.6,
+      "net": null,
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 4,
+      "x": 31.19,
+      "y": 24.11,
+      "w": 1.6,
+      "h": 1.6,
+      "net": null,
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 5,
+      "x": 31.19,
+      "y": 26.65,
+      "w": 1.6,
+      "h": 1.6,
+      "net": null,
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 6,
+      "x": 31.19,
+      "y": 29.189999999999998,
+      "w": 1.6,
+      "h": 1.6,
+      "net": null,
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 7,
+      "x": 31.19,
+      "y": 31.729999999999997,
+      "w": 1.6,
+      "h": 1.6,
+      "net": null,
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 8,
+      "x": 31.19,
+      "y": 34.269999999999996,
+      "w": 1.6,
+      "h": 1.6,
+      "net": null,
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 9,
+      "x": 31.19,
+      "y": 36.81,
+      "w": 1.6,
+      "h": 1.6,
+      "net": "CTRL_3V3",
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 10,
+      "x": 31.19,
+      "y": 39.349999999999994,
+      "w": 1.6,
+      "h": 1.6,
+      "net": "CTRL_0",
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 11,
+      "x": 31.19,
+      "y": 41.89,
+      "w": 1.6,
+      "h": 1.6,
+      "net": null,
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 12,
+      "x": 31.19,
+      "y": 44.43,
+      "w": 1.6,
+      "h": 1.6,
+      "net": "HMI_SCL",
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 13,
+      "x": 31.19,
+      "y": 46.97,
+      "w": 1.6,
+      "h": 1.6,
+      "net": "HMI_SDA",
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 14,
+      "x": 31.19,
+      "y": 49.510000000000005,
+      "w": 1.6,
+      "h": 1.6,
+      "net": null,
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 15,
+      "x": 38.81,
+      "y": 49.510000000000005,
+      "w": 1.6,
+      "h": 1.6,
+      "net": "CTRL_0",
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 16,
+      "x": 38.81,
+      "y": 46.97,
+      "w": 1.6,
+      "h": 1.6,
+      "net": "CTRL_0",
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 17,
+      "x": 38.81,
+      "y": 44.43,
+      "w": 1.6,
+      "h": 1.6,
+      "net": "CTRL_0",
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 18,
+      "x": 38.81,
+      "y": 41.89,
+      "w": 1.6,
+      "h": 1.6,
+      "net": "HMI_RESET",
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 19,
+      "x": 38.81,
+      "y": 39.35,
+      "w": 1.6,
+      "h": 1.6,
+      "net": null,
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 20,
+      "x": 38.81,
+      "y": 36.81,
+      "w": 1.6,
+      "h": 1.6,
+      "net": null,
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 21,
+      "x": 38.81,
+      "y": 34.27,
+      "w": 1.6,
+      "h": 1.6,
+      "net": "ENC1_A",
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 22,
+      "x": 38.81,
+      "y": 31.73,
+      "w": 1.6,
+      "h": 1.6,
+      "net": "ENC1_B",
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 23,
+      "x": 38.81,
+      "y": 29.19,
+      "w": 1.6,
+      "h": 1.6,
+      "net": "ENC1_SW",
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 24,
+      "x": 38.81,
+      "y": 26.650000000000002,
+      "w": 1.6,
+      "h": 1.6,
+      "net": "ENC2_A",
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 25,
+      "x": 38.81,
+      "y": 24.110000000000003,
+      "w": 1.6,
+      "h": 1.6,
+      "net": "ENC2_B",
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 26,
+      "x": 38.81,
+      "y": 21.57,
+      "w": 1.6,
+      "h": 1.6,
+      "net": "ENC2_SW",
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 27,
+      "x": 38.81,
+      "y": 19.03,
+      "w": 1.6,
+      "h": 1.6,
+      "net": null,
+      "through": true
+    },
+    {
+      "ref": "U1",
+      "pin": 28,
+      "x": 38.81,
+      "y": 16.49,
+      "w": 1.6,
+      "h": 1.6,
+      "net": null,
+      "through": true
+    },
+    {
+      "ref": "J1",
+      "pin": 1,
+      "x": 8,
+      "y": 12.0,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "CTRL_3V3",
+      "through": true
+    },
+    {
+      "ref": "J1",
+      "pin": 2,
+      "x": 8,
+      "y": 14.54,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "CTRL_0",
+      "through": true
+    },
+    {
+      "ref": "J1",
+      "pin": 3,
+      "x": 8,
+      "y": 17.08,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "HMI_SDA",
+      "through": true
+    },
+    {
+      "ref": "J1",
+      "pin": 4,
+      "x": 8,
+      "y": 19.62,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "HMI_SCL",
+      "through": true
+    },
+    {
+      "ref": "J2",
+      "pin": 1,
+      "x": 65,
+      "y": 12.0,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "CTRL_0",
+      "through": true
+    },
+    {
+      "ref": "J2",
+      "pin": 2,
+      "x": 65,
+      "y": 14.54,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "CTRL_3V3",
+      "through": true
+    },
+    {
+      "ref": "J2",
+      "pin": 3,
+      "x": 65,
+      "y": 17.08,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "HMI_SCL",
+      "through": true
+    },
+    {
+      "ref": "J2",
+      "pin": 4,
+      "x": 65,
+      "y": 19.62,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "HMI_SDA",
+      "through": true
+    },
+    {
+      "ref": "J3",
+      "pin": 1,
+      "x": 10,
+      "y": 41.0,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "ENC1_A",
+      "through": true
+    },
+    {
+      "ref": "J3",
+      "pin": 2,
+      "x": 10,
+      "y": 43.54,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "CTRL_0",
+      "through": true
+    },
+    {
+      "ref": "J3",
+      "pin": 3,
+      "x": 10,
+      "y": 46.08,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "ENC1_B",
+      "through": true
+    },
+    {
+      "ref": "J3",
+      "pin": 4,
+      "x": 10,
+      "y": 48.62,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "ENC1_SW",
+      "through": true
+    },
+    {
+      "ref": "J3",
+      "pin": 5,
+      "x": 10,
+      "y": 51.16,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "CTRL_0",
+      "through": true
+    },
+    {
+      "ref": "J4",
+      "pin": 1,
+      "x": 65,
+      "y": 41.0,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "ENC2_A",
+      "through": true
+    },
+    {
+      "ref": "J4",
+      "pin": 2,
+      "x": 65,
+      "y": 43.54,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "CTRL_0",
+      "through": true
+    },
+    {
+      "ref": "J4",
+      "pin": 3,
+      "x": 65,
+      "y": 46.08,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "ENC2_B",
+      "through": true
+    },
+    {
+      "ref": "J4",
+      "pin": 4,
+      "x": 65,
+      "y": 48.62,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "ENC2_SW",
+      "through": true
+    },
+    {
+      "ref": "J4",
+      "pin": 5,
+      "x": 65,
+      "y": 51.16,
+      "w": 1.8,
+      "h": 1.8,
+      "net": "CTRL_0",
+      "through": true
+    },
+    {
+      "ref": "R1",
+      "pin": 1,
+      "x": 23.05,
+      "y": 8,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "HMI_SDA",
+      "through": false
+    },
+    {
+      "ref": "R1",
+      "pin": 2,
+      "x": 24.95,
+      "y": 8,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "R2",
+      "pin": 1,
+      "x": 23.05,
+      "y": 14,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "HMI_SCL",
+      "through": false
+    },
+    {
+      "ref": "R2",
+      "pin": 2,
+      "x": 24.95,
+      "y": 14,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "R3",
+      "pin": 1,
+      "x": 44.05,
+      "y": 8,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "HMI_RESET",
+      "through": false
+    },
+    {
+      "ref": "R3",
+      "pin": 2,
+      "x": 45.95,
+      "y": 8,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "C1",
+      "pin": 1,
+      "x": 54.05,
+      "y": 8,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "HMI_RESET",
+      "through": false
+    },
+    {
+      "ref": "C1",
+      "pin": 2,
+      "x": 55.95,
+      "y": 8,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "C2",
+      "pin": 1,
+      "x": 44.05,
+      "y": 23,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "C2",
+      "pin": 2,
+      "x": 45.95,
+      "y": 23,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "C3",
+      "pin": 1,
+      "x": 44.05,
+      "y": 29,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "C3",
+      "pin": 2,
+      "x": 45.95,
+      "y": 29,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "R4",
+      "pin": 1,
+      "x": 17.05,
+      "y": 30,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "ENC1_A",
+      "through": false
+    },
+    {
+      "ref": "R4",
+      "pin": 2,
+      "x": 18.95,
+      "y": 30,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "C4",
+      "pin": 1,
+      "x": 22.05,
+      "y": 30,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "ENC1_A",
+      "through": false
+    },
+    {
+      "ref": "C4",
+      "pin": 2,
+      "x": 23.95,
+      "y": 30,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "R5",
+      "pin": 1,
+      "x": 17.05,
+      "y": 36,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "ENC1_B",
+      "through": false
+    },
+    {
+      "ref": "R5",
+      "pin": 2,
+      "x": 18.95,
+      "y": 36,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "C5",
+      "pin": 1,
+      "x": 22.05,
+      "y": 36,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "ENC1_B",
+      "through": false
+    },
+    {
+      "ref": "C5",
+      "pin": 2,
+      "x": 23.95,
+      "y": 36,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "R6",
+      "pin": 1,
+      "x": 17.05,
+      "y": 42,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "ENC1_SW",
+      "through": false
+    },
+    {
+      "ref": "R6",
+      "pin": 2,
+      "x": 18.95,
+      "y": 42,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "C6",
+      "pin": 1,
+      "x": 22.05,
+      "y": 42,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "ENC1_SW",
+      "through": false
+    },
+    {
+      "ref": "C6",
+      "pin": 2,
+      "x": 23.95,
+      "y": 42,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "R7",
+      "pin": 1,
+      "x": 53.05,
+      "y": 30,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "ENC2_A",
+      "through": false
+    },
+    {
+      "ref": "R7",
+      "pin": 2,
+      "x": 54.95,
+      "y": 30,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "C7",
+      "pin": 1,
+      "x": 58.05,
+      "y": 30,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "ENC2_A",
+      "through": false
+    },
+    {
+      "ref": "C7",
+      "pin": 2,
+      "x": 59.95,
+      "y": 30,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "R8",
+      "pin": 1,
+      "x": 53.05,
+      "y": 36,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "ENC2_B",
+      "through": false
+    },
+    {
+      "ref": "R8",
+      "pin": 2,
+      "x": 54.95,
+      "y": 36,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "C8",
+      "pin": 1,
+      "x": 58.05,
+      "y": 36,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "ENC2_B",
+      "through": false
+    },
+    {
+      "ref": "C8",
+      "pin": 2,
+      "x": 59.95,
+      "y": 36,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_0",
+      "through": false
+    },
+    {
+      "ref": "R9",
+      "pin": 1,
+      "x": 53.05,
+      "y": 42,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "ENC2_SW",
+      "through": false
+    },
+    {
+      "ref": "R9",
+      "pin": 2,
+      "x": 54.95,
+      "y": 42,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_3V3",
+      "through": false
+    },
+    {
+      "ref": "C9",
+      "pin": 1,
+      "x": 58.05,
+      "y": 42,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "ENC2_SW",
+      "through": false
+    },
+    {
+      "ref": "C9",
+      "pin": 2,
+      "x": 59.95,
+      "y": 42,
+      "w": 1.15,
+      "h": 1.5,
+      "net": "CTRL_0",
+      "through": false
+    }
+  ],
+  "purpose": "CONTROL_SIDE_HMI_ONLY_NO_DUT_OR_SAFETY_SIGNAL"
+}

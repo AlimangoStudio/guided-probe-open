@@ -1,0 +1,36 @@
+{
+  "status": "VERIFIED_ARITHMETIC_WITH_UNVERIFIED_DESIGN_ASSUMPTIONS",
+  "fault": {
+    "voltage_V": 450,
+    "capacitance_F": 0.00047,
+    "stored_energy_J": 47.5875,
+    "low_impedance_ohm_assumed": 1,
+    "prospective_initial_current_A": 450,
+    "note": "1 ohm is a sensitivity example, not a measured source impedance or fuse test. TVS pulse watts alone cannot qualify this fault."
+  },
+  "HV_bleeder_study_NOT_IMPLEMENTED_OR_AUTHORIZED": {
+    "resistance_ohm": 100000,
+    "initial_W": 2.025,
+    "time_constant_s": 47.0,
+    "ideal_time_to_50mV_s": 427.9340532469628,
+    "per_resistor_if_five_equal_series": {
+      "voltage_V": 90.0,
+      "initial_W": 0.40499999999999997,
+      "absorbed_J": 9.5175
+    },
+    "status": "UNVERIFIED_PULSE_RATINGS_LEAKAGE_CONTACT_AND_REBOUND; NOT A V1 DISCHARGE RATING"
+  },
+  "cooling": {
+    "load_plus_source_losses_W": 116.66666666666667,
+    "air_density_kg_m3_assumed": 1.165,
+    "specific_heat_J_kgK_assumed": 1006,
+    "air_temperature_rise_K_assumed": 15,
+    "ideal_airflow_CFM": 14.061705115041748,
+    "status": "IDEAL_ENERGY_BALANCE_ONLY; fan system curve, recirculation, pressure losses and stalled-fan cutoff unqualified"
+  },
+  "release": {
+    "electrical": false,
+    "thermal": false,
+    "450V_survival": false
+  }
+}

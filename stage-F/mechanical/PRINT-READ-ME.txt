@@ -1,0 +1,1 @@
+UNPOWERED ERGONOMIC MOCKUP ONLY. Use inert dummy knobs and a printed status-screen card. Do not install wiring, powered electronics, hot parts or an energized DUT. Shaft/window dimensions are provisional; this is not a purchased-component fit approval or a fire-rated enclosure. The two- and four-knob layouts remain alternatives pending usability review.

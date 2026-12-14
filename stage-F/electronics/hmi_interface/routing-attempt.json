@@ -1,0 +1,10 @@
+{
+  "required_tree_edges": 57,
+  "routed_tree_edges": 57,
+  "failed_pads": [],
+  "grid_mm": 0.25,
+  "trace_width_mm": 0.2,
+  "native_DRC_required": true,
+  "precision_return_review_complete": false,
+  "fabrication_released": false
+}

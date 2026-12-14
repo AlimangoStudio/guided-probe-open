@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "reference_revision": "B",
+  "policy": "Only an explicit recorded owner decision can approve a deviation; the software cannot approve one.",
+  "approved_deviations": [],
+  "proposed_deviations": [],
+  "procurement_authorized": false,
+  "cost_is_engineering_blocker": false
+}

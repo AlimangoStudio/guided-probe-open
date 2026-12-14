@@ -1,0 +1,65 @@
+(footprint "R3_R0805"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "R3"
+		(at 0 -2.5 0)
+		(layer "F.SilkS")
+		(uuid "be3137e3-505b-4a62-a5b3-162e74562c55")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "10k allow"
+		(at 0 2.5 0)
+		(layer "F.Fab")
+		(uuid "9260d4ef-5d66-4e2c-b2f5-96a7a6e0303b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2291ab24-7898-46ab-b665-732bf0aba6d1")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "316ba8bc-e69e-46a9-8766-4b48a446bb04")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "1" smd rect
+		(at -0.95 0)
+		(size 1.15 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "0b1d936f-35d1-4ca9-b7f5-871cd4f7125e")
+	)
+	(pad "2" smd rect
+		(at 0.95 0)
+		(size 1.15 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "ac7e5c03-f9a0-4a77-8346-e5f886590564")
+	)
+	(embedded_fonts no)
+)

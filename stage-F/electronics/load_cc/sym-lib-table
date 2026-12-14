@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "GP") (type "KiCad") (uri "${KIPRJMOD}/GP.kicad_sym") (options "") (descr "Development symbols; hardware unqualified")))

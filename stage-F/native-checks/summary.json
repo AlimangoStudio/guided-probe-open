@@ -1,0 +1,24 @@
+[
+  {
+    "board": "controller",
+    "check": "erc",
+    "exit_code": 0,
+    "violations": 0,
+    "unconnected": 0,
+    "schematic_parity": 0,
+    "input_sha256": "01ee5a4179ff8c2370bb4b8e48bbebc303d5e9b88898cfcf52feef7743d4807c",
+    "fabrication_released": false,
+    "component_body_RF_and_system_safety_review_complete": false
+  },
+  {
+    "board": "controller",
+    "check": "drc",
+    "exit_code": 0,
+    "violations": 0,
+    "unconnected": 0,
+    "schematic_parity": 0,
+    "input_sha256": "0e36216154c2baa21b4cf8a5a86d4be745ad2d559492b4e8f03855ec9a2fac12",
+    "fabrication_released": false,
+    "component_body_RF_and_system_safety_review_complete": false
+  }
+]

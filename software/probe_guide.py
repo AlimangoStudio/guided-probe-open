@@ -37,25 +37,108 @@ UNIT_WORDS = {'OHM': 'Ω', 'KOHM': 'kΩ', 'MOHM': 'MΩ', 'V': 'V', 'MV': 'mV'}
 
 # Fixed beginner wording. The provider never writes these.
 METER_GUIDE = {
-    'continuity': {
-        'dial': 'Turn the round dial to the beep mark: a small arrow touching a bar with curved sound lines next to it, like ▶|•))). '
-                'On many meters it shares a spot with the Ω sign; press SELECT or FUNC until the sound lines show on the screen.',
-        'check_meter': 'Test the meter first: touch the two metal tips together. It should beep and show a number close to 0.'},
-    'resistance': {
-        'dial': 'Turn the round dial to the Ω sign (it looks like an upside-down horseshoe). If there are several Ω positions, pick the highest number, for example 20M or 2M.',
-        'check_meter': 'Test the meter first: touch the two metal tips together. It should show a number close to 0.'},
-    'diode': {
-        'dial': 'Turn the round dial to the diode mark: a triangle arrow pointing at a bar, like ▶|.',
-        'check_meter': 'Test the meter first: touch the two metal tips together. It should show a number close to 0.'},
-    'dc_volts': {
-        'dial': 'Turn the round dial to V with a straight line and dashes next to it (DC volts, V⎓). If there are several numbers, pick the highest one, for example 600 or 1000.',
-        'check_meter': 'Do not test the tips together on this setting; just measure.'},
+    'continuity': {'check_meter': 'Test the meter first: touch the two metal tips together. It should beep and show a number close to 0.'},
+    'resistance': {'check_meter': 'Test the meter first: touch the two metal tips together. It should show a number close to 0.'},
+    'diode': {'check_meter': 'Test the meter first: touch the two metal tips together. It should show a number close to 0.'},
+    'dc_volts': {'check_meter': 'Do not test the tips together on this setting; just measure.'},
 }
+
+# The starter meter face (manual range, 20 knob positions, OFF at the top, clockwise). ONE place decides where the
+# knob goes: meter_position(). id -> (text printed there, group, colour of the group). guide.js draws the angles and
+# must use the same ids and printed text. A second face would be a second table plus its own meter_position rule.
+POSITIONS = OrderedDict([
+    ('off', ('OFF', 'OFF', 'orange')), ('vac600', ('V~ 600', 'V~', 'white')), ('vac200', ('V~ 200', 'V~', 'white')),
+    ('hfe', ('hFE', 'hFE', 'white')), ('bat', ('1.5V', 'battery', 'white')),
+    ('adc2m', ('A⎓ 2m', 'A⎓', 'orange')), ('adc20m', ('A⎓ 20m', 'A⎓', 'orange')), ('adc200m', ('A⎓ 200m', 'A⎓', 'orange')),
+    ('a10', ('10A', 'A⎓', 'orange')), ('diode', ('▶| •)))', 'Ω', 'green')),
+    ('ohm200', ('Ω 200', 'Ω', 'green')), ('ohm2k', ('Ω 2k', 'Ω', 'green')), ('ohm20k', ('Ω 20k', 'Ω', 'green')),
+    ('ohm200k', ('Ω 200k', 'Ω', 'green')), ('ohm2m', ('Ω 2M', 'Ω', 'green')),
+    ('vdc200m', ('V⎓ 200m', 'V⎓', 'white')), ('vdc2', ('V⎓ 2', 'V⎓', 'white')), ('vdc20', ('V⎓ 20', 'V⎓', 'white')),
+    ('vdc200', ('V⎓ 200', 'V⎓', 'white')), ('vdc600', ('V⎓ 600', 'V⎓', 'white'))])
+OHM_POSITIONS = (('ohm200', 200.0), ('ohm2k', 2e3), ('ohm20k', 2e4), ('ohm200k', 2e5), ('ohm2m', 2e6))
+OTHER_METER = {
+    'dc_volts': 'DC volts, 600 V range or higher',
+    'continuity': 'the diode and beep setting (continuity)',
+    'diode': 'the diode and beep setting (continuity)',
+}
+
+
+def meter_position(kind, *, expected_min=0.0, ol_is_pass=False):
+    """The knob position id for a check. Resistance: smallest range >= 10 x the minimum pass value, capped at 2M,
+    and not below 20k when OL is a pass (a "should be high" check)."""
+    if kind == 'dc_volts':
+        return 'vdc600'
+    if kind in ('continuity', 'diode'):
+        return 'diode'
+    if kind != 'resistance':
+        raise ValueError('Unknown check kind')
+    need = max(float(expected_min) * 10, 2e4 if ol_is_pass else 0.0)
+    for pid, ohms in OHM_POSITIONS:
+        if ohms >= need:
+            return pid
+    return OHM_POSITIONS[-1][0]
+
+
+def lookalike_groups(pos):
+    """Groups of other positions that print the same number (V⎓ 200, V~ 200, Ω 200)."""
+    words = POSITIONS[pos][0].split(' ')
+    if len(words) < 2:
+        return []
+    out = []
+    for pid, (name, group, _c) in POSITIONS.items():
+        w = name.split(' ')
+        if pid != pos and len(w) > 1 and w[-1] == words[-1] and group != POSITIONS[pos][1] and group not in out:
+            out.append(group)
+    return out
+
+
+def knob_words(pos):
+    name, group, colour = POSITIONS[pos]
+    extra = ' (the diode and beep mark)' if pos == 'diode' else ''
+    return f'Turn the knob to {name}{extra} in the {colour} {group} group.'
+
+
+def look_alike_warning(pos):
+    groups = lookalike_groups(pos)
+    return f'Not the {POSITIONS[pos][0].split(" ")[-1]} on the ' + ' or '.join(groups) + ' side.' if groups else ''
+
+
+def other_meter_words(kind, pos):
+    what = 'Ω, ' + POSITIONS[pos][0][2:] + ' range' if kind == 'resistance' else OTHER_METER[kind]
+    return f'Different meter? Use the same setting: {what} and the probe points shown on the photo.'
+
+
+def lcd_example(c, pos):
+    """A GOOD reading for this check, drawn on the screen. Returns (text, 'left' | 'right')."""
+    if c is None or c.kind == 'dc_volts':
+        return '0.00', 'right'
+    if c.kind == 'continuity':
+        return '0.4', 'right'
+    if c.kind == 'diode':
+        return '.550', 'right'
+    if c.ol_is_pass:
+        return '1 .', 'left'
+    lo, hi = c.base_range()
+    val = (lo + hi) / 2
+    ohms = dict(OHM_POSITIONS)[pos]
+    scale, dec = {200.0: (1, 1), 2e3: (1e3, 3), 2e4: (1e3, 2), 2e5: (1e3, 1), 2e6: (1e6, 3)}[ohms]
+    return ('1 .', 'left') if val >= ohms else (f'{val / scale:.{dec}f}', 'right')
+
+
+def meter_step_data(kind, expected_min=0.0, ol_is_pass=False, check=None):
+    """What the page needs to draw this step: position id, screen example, tile. The page never guesses."""
+    pos = meter_position(kind, expected_min=expected_min, ol_is_pass=ol_is_pass)
+    text, align = lcd_example(check, pos)
+    _n, group, colour = POSITIONS[pos]
+    return {'meter_position': pos, 'lcd': {'text': text, 'align': align},
+            'tile': {'text': POSITIONS[pos][0], 'group': group, 'colour': colour}}
+
+
 SOCKETS = {
-    'red': 'Push the RED lead into the hole marked V Ω (it may also say mA). Never use the hole marked 10A or A.',
-    'black': 'Push the BLACK lead into the hole marked COM.',
+    'red': 'Push the RED lead into the middle hole marked VΩmA. Never use the 10A hole on the left.',
+    'black': 'Push the BLACK lead into the right hole marked COM.',
 }
-SCREEN_OL = 'If the screen shows OL, or a single 1 on the left, it means "over the limit": the meter sees no connection, or more than it can measure. Choose "Screen shows OL" in that case.'
+SCREEN_OL = 'On this meter a single 1 at the left of the screen (nothing else) means "over the limit": the meter sees no connection, or more than it can measure. Choose "Screen shows OL" in that case.'
 
 SAFETY_SCREEN = [
     'Unplug the charger from the wall now, and keep it unplugged for this whole session. Never plug in a charger that is open.',
@@ -120,7 +203,9 @@ class Check:
 
     def public(self):
         data = asdict(self)
-        data['meter_guide'] = meter_words(self.kind)
+        base_min = self.expected_min * KINDS[self.kind]['units'][self.expected_unit]
+        data['meter_guide'] = meter_words(self.kind, expected_min=base_min, ol_is_pass=self.ol_is_pass)
+        data.update(meter_step_data(self.kind, base_min, self.ol_is_pass, self))
         data['expected_words'] = expected_words(self)
         return data
 
@@ -133,9 +218,11 @@ UNIT_HINT = {
 }
 
 
-def meter_words(kind):
-    return {'dial': METER_GUIDE[kind]['dial'], 'check_meter': METER_GUIDE[kind]['check_meter'],
-            'red_socket': SOCKETS['red'], 'black_socket': SOCKETS['black'], 'screen': SCREEN_OL, 'unit_hint': UNIT_HINT[kind]}
+def meter_words(kind, *, expected_min=0.0, ol_is_pass=False):
+    pos = meter_position(kind, expected_min=expected_min, ol_is_pass=ol_is_pass)
+    return {'dial': knob_words(pos), 'warning': look_alike_warning(pos), 'other_meter': other_meter_words(kind, pos),
+            'check_meter': METER_GUIDE[kind]['check_meter'], 'red_socket': SOCKETS['red'], 'black_socket': SOCKETS['black'],
+            'screen': SCREEN_OL, 'unit_hint': UNIT_HINT[kind]}
 
 
 def _num(v):
@@ -705,11 +792,11 @@ class GuideSession:
             return None
         key = self.session.current
         if key == DISCHARGE_ID:
-            words = meter_words('dc_volts')
+            words = meter_words('dc_volts'); more = meter_step_data('dc_volts')
             return {'id': key, 'kind': 'dc_volts', 'title': DISCHARGE['title'], 'part': DISCHARGE['part'], 'why': DISCHARGE['why'],
                     'red': asdict(self.capacitor['red']), 'black': asdict(self.capacitor['black']), 'meter_guide': words,
                     'expected_words': 'Less than 5 V (a minus sign in front is fine). If it shows more, stop and wait.',
-                    'units': ['V', 'MV'], 'can_skip': False}
+                    'units': ['V', 'MV'], 'can_skip': False} | more
         c = self.proposals[key]['check']
         return c.public() | {'units': list(KINDS[c.kind]['units']) if c.kind != 'continuity' else ['OHM'], 'can_skip': True}
 

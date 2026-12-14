@@ -16,15 +16,26 @@ assert.deepEqual({...p(300, 150)}, {x: 0.5, y: 0.5});
 assert.deepEqual({...p(900, -20)}, {x: 1, y: 0}, 'Taps outside the photo clamp to its edge');
 assert.equal(vm.runInContext('normPoint({left:0,top:0,width:0,height:10},1,1)', context), null, 'A hidden image gives no point');
 assert.deepEqual({...vm.runInContext('markerPos({x:0.25,y:0.5})', context)}, {left: '25.00%', top: '50.00%'});
-for (const kind of ['continuity', 'resistance', 'diode', 'dc_volts']) {
-  const svg = vm.runInContext(`dialSvg(${JSON.stringify(kind)})`, context);
+const IDS = ['off','vac600','vac200','hfe','bat','adc2m','adc20m','adc200m','a10','diode','ohm200','ohm2k','ohm20k','ohm200k','ohm2m','vdc200m','vdc2','vdc20','vdc200','vdc600'];
+const PRINTED = {vac600: 'V~ 600', vdc200: 'V⎓ 200', ohm200k: 'Ω 200k', diode: '▶| •)))', adc200m: 'A⎓ 200m', off: 'OFF', a10: '10A'};
+IDS.forEach((id, i) => {
+  const svg = vm.runInContext(`dialSvg(${JSON.stringify(id)}, {text: "0.00", align: "right"})`, context);
+  assert.equal(vm.runInContext(`knobAngle(${JSON.stringify(id)})`, context), i * 18, `${id}: 18 degrees per position, clockwise from OFF`);
   assert.match(svg, /^<svg[^>]*role="img"/);
-  assert.match(svg, /COM \(black\)/); assert.match(svg, /VΩ \(red\)/);
-  assert.match(svg, new RegExp(`set to ${kind}`));
+  assert.match(svg, new RegExp(`data-position="${id}" data-angle="${i * 18}"`));
+  assert.match(svg, new RegExp(`transform="rotate\\(${i * 18} 180 300\\)"`), 'The pointer is rotated to the exact position');
+  assert.equal((svg.match(/class="knob-label on"/g) || []).length, 1, 'Exactly one label is highlighted');
+  assert.match(svg, new RegExp(`class="knob-label on" data-pos="${id}"`), 'The highlighted label is the target');
+  assert.equal((svg.match(/class="knob-label" [^>]*opacity="0.4"/g) || []).length, 19, 'Every other label is dimmed');
+  if (PRINTED[id]) assert.ok(svg.includes(`>${PRINTED[id]}</text>`), 'The printed text is drawn character for character');
+  assert.match(svg, />10A<\/text>/); assert.match(svg, />VΩmA<\/text>/); assert.match(svg, />COM<\/text>/);
+  assert.match(svg, /not this one/); assert.match(svg, /stroke="#e53935"/);
   assert.doesNotMatch(svg, /<script|on\w+=/i);
-}
-const a = vm.runInContext('dialSvg("diode")', context), b = vm.runInContext('dialSvg("continuity")', context);
-assert.notEqual(a, b, 'Each check type points the dial somewhere else');
+});
+assert.ok(vm.runInContext('dialSvg("vdc600", {text: "1 .", align: "left"})', context).includes('text-anchor="start" font-size="58"'), 'Over-limit shows at the far left');
+assert.ok(vm.runInContext('dialSvg("diode", {text: ".550", align: "right"})', context).includes('>.550</text>'));
+assert.equal(vm.runInContext('dialSvg("nope", null)', context), '', 'An unknown position draws nothing');
+assert.match(vm.runInContext('tileHtml({text: "V⎓ 200", colour: "white", group: "V⎓"})', context), /V⎓ 200[\s\S]*white V⎓ group/);
 
 // An action error must survive the next status poll (the poll carries no error).
 const els = new Map();

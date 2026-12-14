@@ -7,7 +7,7 @@ from unittest import mock
 from PIL import Image
 from workstation import Rejected, ProbePlan, Point, Reading, record_measurement, overlay_svg
 from probe_guide import (GuideSession, FakeProvider, OpenAIProvider, PoweredCheck, validate_check, validate_response,
-                         RESPONSE_SCHEMA, PROMPT, OPENAI_DEFAULT_MODEL, OPENAI_URL, DISCHARGE_ID, provider_image)
+                         RESPONSE_SCHEMA, PROMPT, POSITIONS, meter_position, knob_words, look_alike_warning, lcd_example, meter_words, OPENAI_DEFAULT_MODEL, OPENAI_URL, DISCHARGE_ID, provider_image)
 from demo_board import draw_charger_board
 
 HERE = Path(__file__).resolve().parent
@@ -21,6 +21,74 @@ def good():
 
 def other_photo():
     out = BytesIO(); Image.new('RGB', (320, 200), (90, 30, 30)).save(out, format='PNG'); return out.getvalue()
+
+
+EXPECTED_IDS = ['off', 'vac600', 'vac200', 'hfe', 'bat', 'adc2m', 'adc20m', 'adc200m', 'a10', 'diode', 'ohm200', 'ohm2k', 'ohm20k',
+                'ohm200k', 'ohm2m', 'vdc200m', 'vdc2', 'vdc20', 'vdc200', 'vdc600']  # same list as KNOB in visual/guide.js
+
+
+class MeterPositionTests(unittest.TestCase):
+    def test_the_starter_face_has_twenty_positions_in_clockwise_order(self):
+        self.assertEqual(list(POSITIONS), EXPECTED_IDS)
+
+    def test_position_rule_per_check_kind(self):
+        self.assertEqual(meter_position('dc_volts'), 'vdc600')
+        self.assertEqual(meter_position('continuity'), 'diode')
+        self.assertEqual(meter_position('diode'), 'diode')
+        # smallest range >= 10 x the minimum pass value, capped at 2M
+        self.assertEqual(meter_position('resistance', expected_min=0), 'ohm200')
+        self.assertEqual(meter_position('resistance', expected_min=15), 'ohm200')
+        self.assertEqual(meter_position('resistance', expected_min=100), 'ohm2k')
+        self.assertEqual(meter_position('resistance', expected_min=4700), 'ohm200k')
+        self.assertEqual(meter_position('resistance', expected_min=9e6), 'ohm2m')
+        # a "should be high" check never goes below 20k
+        self.assertEqual(meter_position('resistance', expected_min=100, ol_is_pass=True), 'ohm20k')
+        self.assertEqual(meter_position('resistance', expected_min=50000, ol_is_pass=True), 'ohm2m')
+        with self.assertRaises(ValueError): meter_position('amps')
+
+    def test_every_instruction_carries_group_symbol_and_colour(self):
+        for pos, (name, group, colour) in POSITIONS.items():
+            words = knob_words(pos)
+            self.assertIn(f'Turn the knob to {name}', words)
+            self.assertIn(f'{colour} {group} group', words)
+
+    def test_look_alike_positions_get_the_warning(self):
+        self.assertEqual(look_alike_warning('vdc200'), 'Not the 200 on the V~ or Ω side.')
+        self.assertIn('V⎓', look_alike_warning('vac600')); self.assertIn('Ω', look_alike_warning('vac200'))
+        self.assertIn('A⎓', look_alike_warning('vdc200m'))
+        for pos in POSITIONS:
+            same = [p for p, (n, g, _c) in POSITIONS.items() if p != pos and len(n.split(' ')) > 1 and n.split(' ')[-1] == POSITIONS[pos][0].split(' ')[-1]
+                    and g != POSITIONS[pos][1]]
+            self.assertEqual(bool(look_alike_warning(pos)), bool(same) and len(POSITIONS[pos][0].split(' ')) > 1, pos)
+        self.assertEqual(look_alike_warning('ohm2k'), ''); self.assertEqual(look_alike_warning('diode'), '')
+
+    def test_words_say_over_limit_is_a_single_one(self):
+        self.assertIn('single 1 at the left', meter_words('diode')['screen'])
+        self.assertIn('COM', meter_words('diode')['black_socket']); self.assertIn('VΩmA', meter_words('diode')['red_socket'])
+        self.assertIn('Different meter? Use the same setting: DC volts, 600 V range or higher', meter_words('dc_volts')['other_meter'])
+
+    def test_every_step_sent_to_the_page_has_a_valid_position_and_matching_words(self):
+        tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup)
+        g = GuideSession(tmp.name, FakeProvider(FIXTURE), demo_photo=draw_charger_board())
+        g.acknowledge_safety(); g.import_photo(g.demo_photo, 'demo.png'); g.give_consent(g.photo_sha256); g.propose()
+        steps = [c.public() for c in (p['check'] for p in g.proposals.values())]
+        for key in list(g.proposals): g.decide(key, 'CONFIRMED')
+        g.decide(DISCHARGE_ID, 'CONFIRMED'); g.begin()
+        cur = g.state()['current']; self.assertEqual(cur['id'], DISCHARGE_ID); steps.append(cur)
+        self.assertEqual(cur['meter_position'], 'vdc600'); self.assertEqual(cur['lcd'], {'text': '0.00', 'align': 'right'})
+        for st in steps:
+            self.assertIn(st['meter_position'], POSITIONS)
+            name, group, colour = POSITIONS[st['meter_position']]
+            self.assertEqual(st['tile'], {'text': name, 'group': group, 'colour': colour})
+            self.assertTrue(st['meter_guide']['dial'].startswith(f'Turn the knob to {name}'))
+            self.assertIn(st['lcd']['align'], ('left', 'right')); self.assertTrue(st['lcd']['text'])
+        kinds = {s['kind']: s['meter_position'] for s in steps if s['kind'] != 'resistance'}
+        self.assertEqual(kinds['continuity'], 'diode')
+
+    def test_screen_examples(self):
+        c = validate_check(good())
+        self.assertEqual(lcd_example(None, 'vdc600'), ('0.00', 'right'))
+        self.assertEqual(lcd_example(c, 'diode')[1], 'right')
 
 
 class ValidatorTests(unittest.TestCase):

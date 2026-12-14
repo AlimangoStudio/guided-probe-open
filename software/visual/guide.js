@@ -132,6 +132,10 @@ function drawOverview(list){
   });
   applyZoom([]);
 }
+const isTap=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y)<8&&b.t-a.t<400;
+let hintDone=false;
+function canToggleZoom(){return !!(S&&(S.current||suspectList(S).length)&&!placing);}
+function toggleZoom(){if(!canToggleZoom())return;zoomOff=!zoomOff;hintDone=true;render(S);}
 // While reading, zoom the photo onto the two probe points so a beginner can see exactly where they are.
 let zoomOff=false;
 function zoomFor(red,black){
@@ -145,6 +149,11 @@ function applyZoom(pairs){
   const red=pairs.find(p=>p[0]==='red'),black=pairs.find(p=>p[0]==='black');
   let z=null;
   if(!zoomOff){if(sus.length)z=suspectZoom(sus[Math.min(suspectSel,sus.length-1)]);else if(reading)z=zoomFor(red&&red[1],black&&black[1]);}
+  const can=reading||sus.length>0,hint=$('zoom-hint'),aim=zoomOff?'Zoom in on '+(sus.length?'the suspect part':'the probe points'):'Show the whole board';
+  frame.className=can?(zoomOff?'zoomable out':'zoomable'):'';
+  if(frame.setAttribute){if(can){frame.setAttribute('role','button');frame.setAttribute('tabindex','0');frame.setAttribute('aria-label',aim+' (tap the picture)');}
+    else{frame.removeAttribute('role');frame.removeAttribute('tabindex');frame.removeAttribute('aria-label');}}
+  if(hint){hint.hidden=!(can&&!hintDone&&!placing);hint.textContent=zoomOff?'Tap the picture to zoom in':'Tap the picture to zoom out';}
   if(btn){btn.hidden=!(reading||sus.length>0);btn.textContent=zoomOff?(sus.length?'Zoom in on the suspect part':'Zoom in on the probe points'):'Show the whole board';}
   if(!z||z.k<=1.05){frame.style.transform='';frame.style.transformOrigin='';for(const m of kids)m.style.transform='';return;}
   frame.style.transformOrigin=`${z.mx*100}% ${z.my*100}%`;
@@ -313,7 +322,19 @@ function wire(){
   $('ol').onclick=()=>act({action:'reading',step_id:S.current.id,overload:true}).catch(report);
   $('skip').onclick=()=>act({action:'skip',step_id:S.current.id}).catch(report);
   const frame=$('frame');
-  $('zoom-toggle').onclick=()=>{zoomOff=!zoomOff;if(S)render(S);};
+  $('zoom-toggle').onclick=toggleZoom;
+  // One tap on the photo zooms out / in (the button stays as a fallback). Only a real tap: under 8 px and 400 ms, one finger,
+  // not while placing a marker, and not on a numbered marker or a suspect letter (those zoom to themselves).
+  let down=null,fingers=0;
+  frame.addEventListener('pointerdown',e=>{fingers++;down=fingers>1?null:{x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,placing:!!placing};});
+  frame.addEventListener('pointercancel',()=>{fingers=Math.max(0,fingers-1);down=null;});
+  frame.addEventListener('pointerup',e=>{
+    fingers=Math.max(0,fingers-1);const d=down;down=null;
+    if(!d||d.placing||placing||e.pointerId!==d.id||!isTap(d,{x:e.clientX,y:e.clientY,t:Date.now()}))return;
+    if(e.target&&e.target.closest&&e.target.closest('.marker.ov, .marker.ring'))return;
+    toggleZoom();
+  });
+  frame.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&canToggleZoom()){e.preventDefault();toggleZoom();}});
   frame.addEventListener('pointerdown',e=>{
     if(!placing||!S)return;const p=normPoint($('board-img').getBoundingClientRect(),e.clientX,e.clientY);if(!p)return;e.preventDefault();
     const which=placing;placing=which==='red'?'black':null;

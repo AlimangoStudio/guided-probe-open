@@ -60,7 +60,7 @@ assert.equal(vm.runInContext('bannerText({last: null, current: {n: 1}})', contex
 const els = new Map(), calls = [];
 const fake = () => ({textContent: '', innerHTML: '', hidden: false, disabled: false, value: '', dataset: {}, style: {}, className: '',
   replaceChildren() {}, appendChild(c) { (this.kids = this.kids || []).push(c); }, append() {}, getBoundingClientRect: () => ({left: 0, top: 0, width: 1, height: 1}),
-  addEventListener(type, fn) { this['on_' + type] = fn; }, scrollIntoView(o) { calls.push(['scroll', o]); }, focus(o) { calls.push(['focus', o]); }});
+  addEventListener(type, fn) { this['on_' + type] = fn; (this.listeners = this.listeners || {})[type] = [...((this.listeners || {})[type] || []), fn]; }, scrollIntoView(o) { calls.push(['scroll', o]); }, focus(o) { calls.push(['focus', o]); }});
 const state = {status: 'PHOTO_READY', error: null, mode_note: '', safety: [], safety_ok: true, demo_photo: false, photo: {sha256: 'a'},
   provider: null, proposing: false, checks: [], dropped: [], capacitor: {red: null, black: null, decision: 'PENDING', none_on_board: false},
   history: [], current: null, summary: null, results: [], overview: [], last: null};
@@ -149,6 +149,34 @@ assert.match(qbox.children[0].textContent, /Did the meter beep/); fetches.length
 assert.ok(String(fetches[0]).includes('"question":"beep"') && String(fetches[0]).includes('"choice":"yes"'));
 ctx2.q3 = reading(step(2, 'fuse'), null); vm.runInContext('render(q3)', ctx2);
 assert.equal(qbox.hidden, true); assert.equal(rowBox.hidden, false, 'No question: the number row is back');
+// One tap on the photo toggles zoom; a drag, a slow press, two fingers, a tap while placing, or a tap on a marker does not.
+assert.equal(vm.runInContext('isTap({x: 0, y: 0, t: 0}, {x: 3, y: 3, t: 399})', ctx2), true);
+assert.equal(vm.runInContext('isTap({x: 0, y: 0, t: 0}, {x: 8, y: 0, t: 100})', ctx2), false, '8 px or more is a drag');
+assert.equal(vm.runInContext('isTap({x: 0, y: 0, t: 0}, {x: 1, y: 0, t: 400})', ctx2), false, '400 ms or more is a press');
+vm.runInContext('render(s2)', ctx2);
+const fr = els.get('frame'), fire = (type, ev) => (fr.listeners[type] || []).forEach(f => f({preventDefault() {}, pointerId: 1, target: {}, ...ev}));
+const zoomOff = () => vm.runInContext('zoomOff', ctx2);
+vm.runInContext('zoomOff = false', ctx2);
+fire('pointerdown', {clientX: 10, clientY: 10}); fire('pointerup', {clientX: 12, clientY: 11});
+assert.equal(zoomOff(), true, 'A tap zooms out to the whole board');
+fire('pointerdown', {clientX: 10, clientY: 10}); fire('pointerup', {clientX: 12, clientY: 11});
+assert.equal(zoomOff(), false, 'A second tap zooms back in');
+fire('pointerdown', {clientX: 10, clientY: 10}); fire('pointerup', {clientX: 60, clientY: 10});
+assert.equal(zoomOff(), false, 'A drag does not toggle');
+fire('pointerdown', {clientX: 10, clientY: 10}); fire('pointerdown', {clientX: 40, clientY: 10, pointerId: 2}); fire('pointerup', {clientX: 10, clientY: 10}); fire('pointerup', {clientX: 40, clientY: 10, pointerId: 2});
+assert.equal(zoomOff(), false, 'A pinch (two fingers) does not toggle');
+fire('pointerdown', {clientX: 10, clientY: 10, target: {closest: () => ({})}}); fire('pointerup', {clientX: 10, clientY: 10, target: {closest: () => ({})}});
+assert.equal(zoomOff(), false, 'A tap on a numbered marker or suspect letter keeps its own action');
+vm.runInContext("placing = 'red'; editing = 'manual'", ctx2);
+fire('pointerdown', {clientX: 10, clientY: 10}); fire('pointerup', {clientX: 10, clientY: 10});
+assert.equal(zoomOff(), false, 'A tap while placing a marker places it and does not zoom');
+vm.runInContext('placing = null; editing = null', ctx2);
+fire('keydown', {key: 'Enter'}); assert.equal(zoomOff(), true, 'Enter on the focused photo toggles');
+fire('keydown', {key: ' '}); assert.equal(zoomOff(), false, 'Space does too');
+assert.equal(fr.className, 'zoomable'); assert.match(els.get('zoom-hint').textContent, /Tap the picture to zoom/);
+assert.equal(els.get('zoom-hint').hidden, true, 'The hint goes away after the first toggle');
+vm.runInContext('zoomOff = true; render(s2)', ctx2); assert.equal(fr.className, 'zoomable out', 'Zoom-in cursor when the whole board shows');
+vm.runInContext('zoomOff = false', ctx2);
 vm.runInContext('act({action: "reading"})', ctx2).then(ok => {
   assert.equal(ok, false);
   vm.runInContext('render(state)', ctx2); // a poll arrives with error null

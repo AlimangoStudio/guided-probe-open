@@ -150,11 +150,11 @@ SAFETY_SCREEN = [
 
 DISCHARGE_ID = 'discharge'
 DISCHARGE = {
-    'title': 'Make sure the big capacitor is empty',
+    'title': 'Measure the big capacitor to check it is empty',
     'part': 'the big capacitor',
-    'why': 'Measuring the voltage on the big capacitor first shows whether it still holds a charge that could shock you.',
+    'why': 'You do not empty the capacitor yourself: it drains on its own once the board is unplugged, and this measurement proves it has, so the board is safe to touch.',
     'pass': 'Good: the capacitor is empty enough. You can go on to the checks.',
-    'fail': 'STOP. The capacitor still holds a charge. Do not touch the board. Leave it unplugged for 10 more minutes, then measure again.',
+    'fail': 'STOP. The capacitor still holds a charge. Do not touch the board. Leave it unplugged for 10 more minutes, then measure again: it drains by itself. Never short its legs with a screwdriver or a wire.',
 }
 
 FORBIDDEN_TEXT = re.compile(
@@ -795,7 +795,7 @@ class GuideSession:
             words = meter_words('dc_volts'); more = meter_step_data('dc_volts')
             return {'id': key, 'kind': 'dc_volts', 'title': DISCHARGE['title'], 'part': DISCHARGE['part'], 'why': DISCHARGE['why'],
                     'red': asdict(self.capacitor['red']), 'black': asdict(self.capacitor['black']), 'meter_guide': words,
-                    'expected_words': 'Less than 5 V (a minus sign in front is fine). If it shows more, stop and wait.',
+                    'expected_words': 'Less than 5 V (a minus sign in front is fine). If it shows more, touch nothing, wait 10 minutes and measure again: it drains by itself.',
                     'units': ['V', 'MV'], 'can_skip': False} | more
         c = self.proposals[key]['check']
         return c.public() | {'units': list(KINDS[c.kind]['units']) if c.kind != 'continuity' else ['OHM'], 'can_skip': True}

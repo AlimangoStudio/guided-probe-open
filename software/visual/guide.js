@@ -163,7 +163,7 @@ function renderReading(s){
   if($('dial').dataset.key!==key){$('dial').innerHTML=dialSvg(c.meter_position,c.lcd);$('dial-tile').innerHTML=tileHtml(c.tile);$('dial').dataset.key=key;}
   $('dial-line').textContent=c.meter_guide.dial;$('dial-warn').textContent=c.meter_guide.warning;$('dial-other').textContent=c.meter_guide.other_meter;
   $('setup-list').replaceChildren(...[c.meter_guide.red_socket,c.meter_guide.black_socket,c.meter_guide.check_meter,c.meter_guide.unit_hint].map(t=>el('li',t)));
-  $('probe-where').textContent=`Put the RED probe on the ${c.red.label}. Put the BLACK probe on the ${c.black.label}. Hold them still and read the screen.`;
+  $('probe-where').textContent=`How to do this check:\n1. Turn the knob to the yellow position shown on the meter above.\n2. Plug the leads in as drawn: red in the middle hole, black in the right hole.\n3. Touch the RED probe tip to the ${c.red.label}.\n4. Touch the BLACK probe tip to the ${c.black.label}.\n5. Hold both still for two seconds, read the meter screen, and type the number below.`;
   $('expect').textContent='The meter should show: '+c.expected_words;$('ol-help').textContent=c.meter_guide.screen;
   const unit=$('unit');if(unit.dataset.for!==c.id){unit.replaceChildren(...c.units.map(u=>{const o=el('option',UNIT_LABEL[u]);o.value=u;return o;}));unit.dataset.for=c.id;$('value').value='';}
   $('skip').hidden=!c.can_skip;

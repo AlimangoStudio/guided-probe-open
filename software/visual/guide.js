@@ -12,49 +12,52 @@ function normPoint(rect,clientX,clientY){
 }
 function markerPos(p){return {left:(p.x*100).toFixed(2)+'%',top:(p.y*100).toFixed(2)+'%'};}
 // The starter meter face: manual range, 20 positions 18 degrees apart, OFF at the top, clockwise.
-// Ids and printed text must match POSITIONS in probe_guide.py: Python decides the position, the page only draws it.
-const KNOB=[['off','OFF','orange'],['vac600','V~ 600','white'],['vac200','V~ 200','white'],['hfe','hFE','white'],['bat','1.5V','white'],
-  ['adc2m','A⎓ 2m','orange'],['adc20m','A⎓ 20m','orange'],['adc200m','A⎓ 200m','orange'],['a10','10A','orange'],['diode','▶| •)))','green'],
-  ['ohm200','Ω 200','green'],['ohm2k','Ω 2k','green'],['ohm20k','Ω 20k','green'],['ohm200k','Ω 200k','green'],['ohm2m','Ω 2M','green'],
-  ['vdc200m','V⎓ 200m','white'],['vdc2','V⎓ 2','white'],['vdc20','V⎓ 20','white'],['vdc200','V⎓ 200','white'],['vdc600','V⎓ 600','white']];
-const COLOUR={white:'#f4f4f4',green:'#5fdc7e',orange:'#ffa726'};
-const BANDS=[['V~',10,44,'white'],['A⎓',82,150,'orange'],['Ω',156,260,'green'],['V⎓',262,350,'white']];
-const BAND_GROUP={vac600:'V~',vac200:'V~',adc2m:'A⎓',adc20m:'A⎓',adc200m:'A⎓',a10:'A⎓',diode:'Ω',ohm200:'Ω',ohm2k:'Ω',ohm20k:'Ω',ohm200k:'Ω',ohm2m:'Ω',
+// Ids must match POSITIONS in probe_guide.py: Python decides the position, the page only draws it.
+// The short text is what is printed beside each ring segment; the group symbol is printed once per group.
+const KNOB=[['off','OFF','orange'],['vac600','600','white'],['vac200','200','white'],['hfe','hFE','white'],['bat','1.5V','white'],
+  ['adc2m','2m','orange'],['adc20m','20m','orange'],['adc200m','200m','orange'],['a10','10A','orange'],['diode','▶| •)))','green'],
+  ['ohm200','200','green'],['ohm2k','2k','green'],['ohm20k','20k','green'],['ohm200k','200k','green'],['ohm2m','2M','green'],
+  ['vdc200m','200m','white'],['vdc2','2','white'],['vdc20','20','white'],['vdc200','200','white'],['vdc600','600','white']];
+const COLOUR={white:'#f4f4f4',green:'#5fdc7e',orange:'#ffa726'},TARGET='#ffd400';
+const GROUP_OF={vac600:'V~',vac200:'V~',adc2m:'A⎓',adc20m:'A⎓',adc200m:'A⎓',a10:'A⎓',diode:'Ω',ohm200:'Ω',ohm2k:'Ω',ohm20k:'Ω',ohm200k:'Ω',ohm2m:'Ω',
   vdc200m:'V⎓',vdc2:'V⎓',vdc20:'V⎓',vdc200:'V⎓',vdc600:'V⎓'};
-const CX=180,CY=300;
+const GROUP_SYMBOLS=[['V⎓',6,172,'white'],['V~',354,172,'white'],['Ω',6,448,'green'],['A⎓',354,448,'orange']];
+const CX=180,CY=310,KNOB_R=80,RING_R=94;
 function knobAngle(id){const i=KNOB.findIndex(k=>k[0]===id);return i<0?null:i*18;}
-const polar=(deg,r)=>{const a=deg*Math.PI/180;return [(CX+r*Math.sin(a)).toFixed(1),(CY-r*Math.cos(a)).toFixed(1)];};
-function arcPath(d1,d2,r){const [x1,y1]=polar(d1,r),[x2,y2]=polar(d2,r);return `M${x1} ${y1} A${r} ${r} 0 ${d2-d1>180?1:0} 1 ${x2} ${y2}`;}
+const polar=(deg,r)=>{const a=deg*Math.PI/180;return [+(CX+r*Math.sin(a)).toFixed(1),+(CY-r*Math.cos(a)).toFixed(1)];};
+function arcPath(d1,d2,r){const [x1,y1]=polar(d1,r),[x2,y2]=polar(d2,r);return `M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}`;}
 function knobLabel(k,i,on){
-  const [id,text,col]=k,deg=i*18,right=deg<=180,fs=on?15:12.5,rIn=on?72:68,w=on?text.length*9+16:0;
-  const rot=right?deg-90:deg+90,x=right?rIn:-rIn,anchor=right?'start':'end';
-  const badge=on?`<rect x="${right?x-8:x-w+8}" y="-14" width="${w}" height="28" rx="7" fill="#101820" stroke="#ffd166" stroke-width="3"/>`:'';
-  return `<g class="knob-label${on?' on':''}" data-pos="${id}" opacity="${on?1:0.4}" transform="translate(${CX} ${CY}) rotate(${rot})">${badge}`+
-    `<text x="${x}" y="${on?6:4.5}" text-anchor="${anchor}" font-size="${fs}" font-weight="${on?800:600}" fill="${COLOUR[col]}" font-family="system-ui,sans-serif" xml:space="preserve">${text}</text></g>`;
+  const [id,text,col]=k,deg=i*18,sin=Math.sin(deg*Math.PI/180),fs=on?19:16,w=on?text.length*11.5+18:0,pad=on?9:4;
+  const [px,py]=polar(deg,on?130:118);
+  const anchor=sin>0.25?'start':sin<-0.25?'end':'middle',tx=anchor==='start'?px+pad:anchor==='end'?px-pad:px;
+  const bx=anchor==='start'?tx-9:anchor==='end'?tx-w+9:tx-w/2;
+  const badge=on?`<rect x="${bx.toFixed(1)}" y="${py-14}" width="${w}" height="28" rx="8" fill="#101820" stroke="${TARGET}" stroke-width="3.5"/>`:'';
+  return `<g class="knob-label${on?' on':''}" data-pos="${id}" opacity="${on?1:0.45}">${badge}`+
+    `<text x="${tx.toFixed(1)}" y="${py}" text-anchor="${anchor}" dominant-baseline="central" font-size="${fs}" font-weight="${on?800:700}" fill="${COLOUR[col]}" font-family="system-ui,sans-serif" xml:space="preserve">${text}</text></g>`;
 }
 function dialSvg(pos,lcd){
   const ang=knobAngle(pos);if(ang===null)return '';
-  const target=KNOB[ang/18][1],on=BAND_GROUP[pos];
-  const bands=BANDS.map(([g,d1,d2,c])=>`<path d="${arcPath(d1,d2,150)}" stroke="${COLOUR[c]}" stroke-width="6" fill="none" stroke-linecap="round" opacity="${g===on?1:0.4}"/>`).join('');
-  const names=[['V~',27,'white'],['A⎓',117,'orange'],['Ω',208,'green'],['V⎓',306,'white']].map(([g,d,c])=>{const [x,y]=polar(d,171);
-    return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="800" fill="${COLOUR[c]}" opacity="${g===on?1:0.4}">${g}</text>`;}).join('');
-  const labels=KNOB.map((k,i)=>k[0]===pos?'':knobLabel(k,i,false)).join('')+knobLabel(KNOB[ang/18],ang/18,true);
+  const target=KNOB[ang/18],on=GROUP_OF[pos];
+  const ring=KNOB.map((k,i)=>`<path class="${k[0]===pos?'segment on':'segment'}" data-pos="${k[0]}" d="${arcPath(i*18-8,i*18+8,RING_R)}" stroke="${k[0]===pos?TARGET:COLOUR[k[2]]}" stroke-width="24" fill="none" opacity="${k[0]===pos?1:0.7}"/>`).join('');
+  const names=GROUP_SYMBOLS.map(([g,x,y,c])=>`<text class="group-symbol" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="800" fill="${COLOUR[c]}" opacity="${g===on?1:0.45}">${g}</text>`).join('');
+  const labels=KNOB.map((k,i)=>k[0]===pos?'':knobLabel(k,i,false)).join('')+knobLabel(target,ang/18,true);
   const left=lcd&&lcd.align==='left',lt=lcd?String(lcd.text).replace(/&/g,'&amp;').replace(/</g,'&lt;'):'';
   const screen=lcd?`<text x="${left?58:236}" y="96" text-anchor="${left?'start':'end'}" font-size="58" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="#22301f" xml:space="preserve">${lt}</text>`:'';
-  const ridges=Array.from({length:24},(_,i)=>{const [x1,y1]=polar(i*15,52),[x2,y2]=polar(i*15,58);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6d7479" stroke-width="3"/>`;}).join('');
   const sock=(x,label,fill,ring)=>`<circle cx="${x}" cy="520" r="20" fill="${fill}" stroke="${ring}" stroke-width="4"/><circle cx="${x}" cy="520" r="7" fill="#000"/><text x="${x}" y="484" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f4f4">${label}</text>`;
-  return `<svg class="meter-face" viewBox="0 0 360 640" role="img" data-position="${pos}" data-angle="${ang}" aria-label="Meter face: knob turned to ${target}, red lead in VΩmA, black lead in COM, not the 10A hole">`+
-   `<rect x="2" y="2" width="356" height="636" rx="34" fill="#f0a400"/><rect x="14" y="14" width="332" height="612" rx="26" fill="#14181c"/>`+
+  return `<svg class="meter-face" viewBox="-30 0 420 640" role="img" data-position="${pos}" data-angle="${ang}" aria-label="Meter face: knob turned to ${target[1]} in the ${GROUP_OF[pos]||'OFF'} group, red lead in VΩmA, black lead in COM, not the 10A hole">`+
+   `<rect x="-28" y="2" width="416" height="636" rx="34" fill="#f0a400"/><rect x="-16" y="14" width="392" height="612" rx="26" fill="#14181c"/>`+
    `<rect x="40" y="26" width="212" height="100" rx="8" fill="#c9d4b8" stroke="#050607" stroke-width="5"/>${screen}`+
    `<rect x="268" y="40" width="64" height="34" rx="8" fill="#39424a" stroke="#6d7479"/><text x="300" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#f4f4f4">HOLD</text>`+
    `<rect x="276" y="100" width="48" height="26" rx="5" fill="#0a0c0e" stroke="#6d7479"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${286+i*7.5}" cy="113" r="2" fill="#6d7479"/>`).join('')}<text x="300" y="140" text-anchor="middle" font-size="10" fill="#a9b4bb">hFE</text>`+
-   bands+names+labels+
-   `<circle cx="${CX}" cy="${CY}" r="58" fill="#8d959b" stroke="#2b3135" stroke-width="4"/>${ridges}<circle cx="${CX}" cy="${CY}" r="44" fill="#a8b0b5"/>`+
-   `<g class="pointer" transform="rotate(${ang} ${CX} ${CY})"><rect x="${CX-6}" y="${CY-52}" width="12" height="46" rx="4" fill="#15191c"/>`+
-   `<path d="M${CX} ${CY-66} L${CX-13} ${CY-50} L${CX+13} ${CY-50} Z" fill="#ffd166" stroke="#15191c" stroke-width="2"/></g>`+
+   ring+names+labels+
+   `<circle cx="${CX}" cy="${CY}" r="${KNOB_R}" fill="#c9ced2" stroke="#7c848a" stroke-width="3"/><circle cx="${CX}" cy="${CY}" r="${KNOB_R-10}" fill="none" stroke="#aab1b6" stroke-width="2"/>`+
+   `<g class="pointer" transform="rotate(${ang} ${CX} ${CY})"><rect x="${CX-9}" y="${CY-70}" width="18" height="140" rx="6" fill="#15191c"/>`+
+   `<path d="M${CX} ${CY-100} L${CX-12} ${CY-66} L${CX+12} ${CY-66} Z" fill="#15191c" stroke="#ffffff" stroke-width="2"/>`+
+   `<line x1="${CX}" y1="${CY-8}" x2="${CX}" y2="${CY-62}" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></g>`+
+   `<circle cx="${CX}" cy="${CY}" r="9" fill="#8d959b" stroke="#15191c" stroke-width="2"/>`+
    sock(70,'10A','#2a2f33','#8d959b')+sock(CX,'VΩmA','#2a2f33','#e53935')+sock(290,'COM','#2a2f33','#f4f4f4')+
    `<path d="M${CX} 540 C${CX} 590 150 596 150 632" stroke="#e53935" stroke-width="9" fill="none" stroke-linecap="round"/>`+
-   `<path d="M290 540 C290 590 260 596 260 632" stroke="#050607" stroke-width="9" fill="none" stroke-linecap="round" stroke-opacity="1"/><path d="M290 540 C290 590 260 596 260 632" stroke="#f4f4f4" stroke-width="1.5" fill="none" stroke-dasharray="1 8"/>`+
+   `<path d="M290 540 C290 590 260 596 260 632" stroke="#050607" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M290 540 C290 590 260 596 260 632" stroke="#f4f4f4" stroke-width="1.5" fill="none" stroke-dasharray="1 8"/>`+
    `<g class="not-this"><path d="M60 510 L80 530 M80 510 L60 530" stroke="#ff5252" stroke-width="5" stroke-linecap="round"/><text x="70" y="562" text-anchor="middle" font-size="12" font-weight="700" fill="#ff8a80">not this one</text></g>`+
    `<text x="${CX-34}" y="580" text-anchor="end" font-size="12" font-weight="700" fill="#ff8a80">RED</text><text x="232" y="580" font-size="12" font-weight="700" fill="#f4f4f4">BLACK</text></svg>`;
 }

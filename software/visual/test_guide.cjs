@@ -17,17 +17,24 @@ assert.deepEqual({...p(900, -20)}, {x: 1, y: 0}, 'Taps outside the photo clamp t
 assert.equal(vm.runInContext('normPoint({left:0,top:0,width:0,height:10},1,1)', context), null, 'A hidden image gives no point');
 assert.deepEqual({...vm.runInContext('markerPos({x:0.25,y:0.5})', context)}, {left: '25.00%', top: '50.00%'});
 const IDS = ['off','vac600','vac200','hfe','bat','adc2m','adc20m','adc200m','a10','diode','ohm200','ohm2k','ohm20k','ohm200k','ohm2m','vdc200m','vdc2','vdc20','vdc200','vdc600'];
-const PRINTED = {vac600: 'V~ 600', vdc200: 'V⎓ 200', ohm200k: 'Ω 200k', diode: '▶| •)))', adc200m: 'A⎓ 200m', off: 'OFF', a10: '10A'};
+const SHORT = {off: 'OFF', vac600: '600', vdc200: '200', ohm200k: '200k', diode: '▶| •)))', adc200m: '200m', a10: '10A', vdc200m: '200m', ohm2m: '2M'};
 IDS.forEach((id, i) => {
   const svg = vm.runInContext(`dialSvg(${JSON.stringify(id)}, {text: "0.00", align: "right"})`, context);
   assert.equal(vm.runInContext(`knobAngle(${JSON.stringify(id)})`, context), i * 18, `${id}: 18 degrees per position, clockwise from OFF`);
   assert.match(svg, /^<svg[^>]*role="img"/);
   assert.match(svg, new RegExp(`data-position="${id}" data-angle="${i * 18}"`));
-  assert.match(svg, new RegExp(`transform="rotate\\(${i * 18} 180 300\\)"`), 'The pointer is rotated to the exact position');
+  assert.match(svg, new RegExp(`transform="rotate\\(${i * 18} 180 310\\)"`), 'The pointer is rotated to the exact position');
   assert.equal((svg.match(/class="knob-label on"/g) || []).length, 1, 'Exactly one label is highlighted');
   assert.match(svg, new RegExp(`class="knob-label on" data-pos="${id}"`), 'The highlighted label is the target');
-  assert.equal((svg.match(/class="knob-label" [^>]*opacity="0.4"/g) || []).length, 19, 'Every other label is dimmed');
-  if (PRINTED[id]) assert.ok(svg.includes(`>${PRINTED[id]}</text>`), 'The printed text is drawn character for character');
+  assert.equal((svg.match(/class="knob-label" [^>]*opacity="0.45"/g) || []).length, 19, 'Every other label is dimmed');
+  assert.equal((svg.match(/class="segment on"/g) || []).length, 1, 'Exactly one yellow ring segment');
+  assert.match(svg, new RegExp(`class="segment on" data-pos="${id}"[^>]*stroke="#ffd400"`), 'The yellow segment is the target');
+  assert.equal((svg.match(/class="segment"/g) || []).length, 19);
+  const labels = svg.match(/<g class="knob-label[\s\S]*?<\/g>/g).join('');
+  assert.doesNotMatch(labels, /rotate|transform/, 'Labels are written horizontally');
+  if (SHORT[id]) assert.ok(svg.includes(`>${SHORT[id]}</text>`), 'The printed text is drawn');
+  assert.equal((svg.match(/class="group-symbol"/g) || []).length, 4);
+  for (const g of ['V⎓', 'V~', 'Ω', 'A⎓']) assert.ok(svg.includes(`>${g}</text>`), g);
   assert.match(svg, />10A<\/text>/); assert.match(svg, />VΩmA<\/text>/); assert.match(svg, />COM<\/text>/);
   assert.match(svg, /not this one/); assert.match(svg, /stroke="#e53935"/);
   assert.doesNotMatch(svg, /<script|on\w+=/i);

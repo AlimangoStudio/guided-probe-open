@@ -41,8 +41,9 @@ class MeterPositionTests(unittest.TestCase):
         self.assertEqual(meter_position('resistance', expected_min=100), 'ohm2k')
         self.assertEqual(meter_position('resistance', expected_min=4700), 'ohm200k')
         self.assertEqual(meter_position('resistance', expected_min=9e6), 'ohm2m')
-        # a "should be high" check never goes below 20k
-        self.assertEqual(meter_position('resistance', expected_min=100, ol_is_pass=True), 'ohm20k')
+        # a "should be high" check never goes below 200k
+        self.assertEqual(meter_position('resistance', expected_min=100, ol_is_pass=True), 'ohm200k')
+        self.assertEqual(meter_position('resistance', expected_min=0, ol_is_pass=True), 'ohm200k')
         self.assertEqual(meter_position('resistance', expected_min=50000, ol_is_pass=True), 'ohm2m')
         with self.assertRaises(ValueError): meter_position('amps')
 

@@ -65,14 +65,14 @@ OTHER_METER = {
 
 def meter_position(kind, *, expected_min=0.0, ol_is_pass=False):
     """The knob position id for a check. Resistance: smallest range >= 10 x the minimum pass value, capped at 2M,
-    and not below 20k when OL is a pass (a "should be high" check)."""
+    and not below 200k when OL is a pass (a "should be high" check)."""
     if kind == 'dc_volts':
         return 'vdc600'
     if kind in ('continuity', 'diode'):
         return 'diode'
     if kind != 'resistance':
         raise ValueError('Unknown check kind')
-    need = max(float(expected_min) * 10, 2e4 if ol_is_pass else 0.0)
+    need = max(float(expected_min) * 10, 2e5 if ol_is_pass else 0.0)
     for pid, ohms in OHM_POSITIONS:
         if ohms >= need:
             return pid

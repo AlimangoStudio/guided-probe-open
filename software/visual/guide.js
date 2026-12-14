@@ -100,10 +100,193 @@ async function act(body){
   const r=await fetch('/action',{method:'POST',headers:{'X-Session-Token':token,'Content-Type':'application/json'},body:JSON.stringify(body)});
   const s=await r.json();lastErr=r.ok?'':(s.error||'That did not work');render(s);return r.ok;
 }
-async function sendPhoto(f){
+async function sendPhoto(f,source){
   if(!f)return;
-  const r=await fetch('/photo',{method:'POST',headers:{'X-Session-Token':token,'X-Photo-Name':encodeURIComponent(f.name||'photo'),'Content-Type':f.type||'application/octet-stream'},body:f});
+  const r=await fetch('/photo',{method:'POST',headers:{'X-Session-Token':token,'X-Photo-Name':encodeURIComponent(f.name||'photo'),'X-Photo-Source':source||'FILE_UPLOAD','Content-Type':f.type||'application/octet-stream'},body:f});
   editing=null;placing=null;render(await r.json());
+}
+
+
+// ---- camera: the ONLY place that touches getUserMedia ----
+// Any camera the computer sees is just a source. A later source (an Android camera app) plugs in behind the same few calls:
+// sources() -> [{id,label}], start(id) -> stream, takeStill(video) -> {blob,...}, stop(). Video only: audio is never requested.
+const FOCUS_BLUR_MAX=60;        // Laplacian variance of a 640 px grey copy: below this the photo is blurry
+const STILL_MIN_LONG_SIDE=1600; // pixels on the long side: below this the photo is small for reading part markings
+const GREY_LONG_SIDE=640;
+const CAMERA_KEY='gp.camera';
+const CAMERA_PROBLEMS={
+  none:'No camera found. Plug in a webcam, then press "Use the camera" again, or choose a file below.',
+  blocked:'The browser blocked the camera. Click the camera icon in the address bar, choose Allow, then press "Use the camera" again.',
+  busy:'The camera is busy in another program. Close that program (a video call or camera app), then press "Use the camera" again.',
+  unplugged:'The camera was unplugged. Plug it back in, then press "Use the camera" again.',
+  other:'The camera could not start. Press "Use the camera" again, or choose a file below.'};
+function cameraProblem(err){
+  const n=err&&err.name;
+  if(n==='NotAllowedError'||n==='SecurityError')return 'blocked';
+  if(n==='NotFoundError'||n==='DevicesNotFoundError'||n==='OverconstrainedError')return 'none';
+  if(n==='NotReadableError'||n==='TrackStartError'||n==='AbortError')return 'busy';
+  return 'other';
+}
+function laplacianVariance(grey,w,h){
+  if(w<3||h<3)return 0;let n=0,sum=0,sq=0;
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,l=grey[i-1]+grey[i+1]+grey[i-w]+grey[i+w]-4*grey[i];sum+=l;sq+=l*l;n++;}
+  const mean=sum/n;return sq/n-mean*mean;
+}
+function judgeStill(width,height,variance){
+  const blurry=variance<FOCUS_BLUR_MAX,small=Math.max(width,height)<STILL_MIN_LONG_SIDE,say=[];
+  if(blurry)say.push('The photo is blurry. Hold the camera still, move it a little further from the board, and add light.');
+  if(small)say.push(`The photo is small (${width} x ${height}). Use a camera that gives at least ${STILL_MIN_LONG_SIDE} pixels on the long side, or move the board closer so it fills the picture.`);
+  return {blurry,small,ok:!blurry&&!small,advice:say.join(' ')};
+}
+function fmtClock(sec){const m=Math.floor(sec/60),s=Math.floor(sec%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function createCamera(env){
+  let stream=null,current=null;
+  const store={get(){try{return env.storage?env.storage.getItem(CAMERA_KEY):null;}catch(e){return null;}},set(v){try{if(env.storage)env.storage.setItem(CAMERA_KEY,v);}catch(e){}}};
+  const stop=()=>{if(stream)for(const t of stream.getTracks())t.stop();stream=null;};
+  return {
+    available:()=>!!(env.mediaDevices&&env.mediaDevices.getUserMedia),
+    remembered:()=>store.get(),
+    current:()=>current,
+    async sources(){
+      if(!env.mediaDevices||!env.mediaDevices.enumerateDevices)return [];
+      return (await env.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput').map((d,i)=>({id:d.deviceId,label:d.label||('Camera '+(i+1))}));
+    },
+    async start(id){
+      stop();const video={width:{ideal:4096},height:{ideal:2160}};
+      const ask=async v=>env.mediaDevices.getUserMedia({audio:false,video:v});
+      try{stream=await ask(id?{...video,deviceId:{exact:id}}:video);}
+      catch(e){if(id&&(e.name==='OverconstrainedError'||e.name==='NotFoundError'))stream=await ask(video);else throw e;} // a remembered camera may be gone
+      const t=stream.getVideoTracks()[0],st=t.getSettings?t.getSettings():{};
+      current=st.deviceId||id||null;if(current)store.set(current);
+      if(t.addEventListener)t.addEventListener('ended',()=>{if(env.onEnded)env.onEnded();});
+      return stream;
+    },
+    stop,
+    stream:()=>stream,
+    // The still at the highest resolution the device gives: ImageCapture first, else the video frame at its NATIVE size (never the CSS size).
+    async takeStill(video){
+      const track=stream&&stream.getVideoTracks()[0];
+      if(env.ImageCapture&&track){try{const blob=await new env.ImageCapture(track).takePhoto();if(blob&&blob.size)return {blob,method:'ImageCapture'};}catch(e){}}
+      const w=video.videoWidth,h=video.videoHeight;if(!w||!h)throw Object.assign(new Error('The camera has no picture yet'),{name:'NotReadableError'});
+      const c=env.makeCanvas(w,h);c.getContext('2d').drawImage(video,0,0,w,h);
+      return {blob:await env.canvasToBlob(c,'image/jpeg',0.95),method:'canvas',width:w,height:h};
+    },
+    // Pixel size and focus score of a still (variance of a Laplacian on a downscaled grey copy).
+    async inspect(blob){
+      const d=await env.decode(blob,GREY_LONG_SIDE);
+      return {width:d.width,height:d.height,variance:laplacianVariance(d.grey,d.w,d.h)};
+    },
+  };
+}
+function createRecorder(env){
+  let rec=null,chunks=[],started=0,info=null,finish=null;
+  const pick=()=>{const M=env.MediaRecorder;if(!M||!M.isTypeSupported)return undefined;return ['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(t=>M.isTypeSupported(t));};
+  return {
+    supported:()=>!!env.MediaRecorder,
+    active:()=>!!rec,
+    info:()=>info,
+    elapsed:()=>rec?(env.now()-started)/1000:0,
+    start(stream,meta){
+      const mime=pick();rec=new env.MediaRecorder(stream,mime?{mimeType:mime}:undefined);chunks=[];started=env.now();info=meta;
+      rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+      rec.onstop=()=>{const r=rec;rec=null;const f=finish;finish=null;if(f)f({blob:new env.Blob(chunks,{type:(r&&r.mimeType)||mime||'video/webm'}),seconds:(env.now()-started)/1000,info});};
+      rec.start(1000);
+    },
+    stop(){return new Promise(res=>{if(!rec){res(null);return;}finish=res;rec.stop();});},
+    discard(){if(rec){finish=null;rec.onstop=null;try{rec.stop();}catch(e){}rec=null;}},
+  };
+}
+function browserEnv(){
+  return {mediaDevices:navigator.mediaDevices,ImageCapture:window.ImageCapture,MediaRecorder:window.MediaRecorder,Blob:window.Blob,now:()=>Date.now(),
+    storage:(()=>{try{return window.localStorage;}catch(e){return null;}})(),
+    makeCanvas:(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;},
+    canvasToBlob:(c,type,q)=>new Promise(res=>c.toBlob(res,type,q)),
+    onEnded:()=>cameraEnded(),
+    async decode(blob,longSide){
+      const bmp=await createImageBitmap(blob),k=Math.min(1,longSide/Math.max(bmp.width,bmp.height)),w=Math.max(1,Math.round(bmp.width*k)),h=Math.max(1,Math.round(bmp.height*k));
+      const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(bmp,0,0,w,h);
+      const px=x.getImageData(0,0,w,h).data,grey=new Float32Array(w*h);
+      for(let i=0;i<w*h;i++)grey[i]=0.299*px[i*4]+0.587*px[i*4+1]+0.114*px[i*4+2];
+      const out={width:bmp.width,height:bmp.height,grey,w,h};if(bmp.close)bmp.close();return out;
+    }};
+}
+let camera=null,recorder=null,liveOn=false,recTimer=null;
+const cam=()=>camera||(camera=createCamera(typeof window!=='undefined'?browserEnv():{}));
+const rec=()=>recorder||(recorder=createRecorder(typeof window!=='undefined'?browserEnv():{}));
+function camProblem(kind,where){const id=where==='live'?'live-problem':'cam-problem',p=$(id);p.textContent=kind?CAMERA_PROBLEMS[kind]:'';p.hidden=!kind;p.dataset.kind=kind||'';}
+function cameraEnded(){ // the device went away mid-use
+  if(rec().active())stopRecording();
+  cam().stop();$('cam-live').hidden=true;$('cam-review').hidden=true;camProblem('unplugged','photo');
+  if(liveOn){liveOn=false;showLive();camProblem('unplugged','live');}
+}
+async function listSources(){
+  const sel=$('cam-select'),list=await cam().sources();
+  sel.replaceChildren(...list.map(x=>{const o=el('option',x.label);o.value=x.id;return o;}));
+  sel.value=cam().current()||(list[0]&&list[0].id)||'';sel.hidden=list.length<2;
+}
+async function openCamera(id){
+  camProblem(null,'photo');
+  try{
+    const stream=await cam().start(id||cam().remembered());
+    $('cam-video').srcObject=stream;$('cam-live').hidden=false;$('cam-review').hidden=true;$('cam-open').hidden=true;
+    await listSources();
+  }catch(e){camProblem(cameraProblem(e),'photo');$('cam-live').hidden=true;$('cam-open').hidden=false;}
+}
+let stillBlob=null,stillUrl=null;
+async function takeStill(){
+  try{
+    const r=await cam().takeStill($('cam-video'));stillBlob=r.blob;
+    if(stillUrl&&URL.revokeObjectURL)URL.revokeObjectURL(stillUrl);stillUrl=URL.createObjectURL(r.blob);$('cam-still').src=stillUrl;
+    $('cam-live').hidden=true;$('cam-review').hidden=false;$('cam-advice').textContent='Checking the photo…';
+    const info=await cam().inspect(r.blob),j=judgeStill(info.width,info.height,info.variance);
+    $('cam-advice').textContent=j.ok?`Looks sharp enough (${info.width} x ${info.height}).`:j.advice+' You can still use it.';
+    $('cam-advice').className=j.ok?'muted':'amber-text';
+  }catch(e){camProblem(cameraProblem(e),'photo');}
+}
+async function useStill(){
+  if(!stillBlob)return;const f=new File([stillBlob],'camera-still.jpg',{type:stillBlob.type||'image/jpeg'});
+  cam().stop();$('cam-review').hidden=true;$('cam-open').hidden=false;stillBlob=null;
+  await sendPhoto(f,'CAMERA_STILL');
+}
+function takeAgain(){stillBlob=null;$('cam-review').hidden=true;$('cam-live').hidden=false;}
+// Live view in the board frame (reading and result steps): the photo is swapped for the camera, no markers on it.
+function showLive(){
+  $('frame-clip').hidden=liveOn;$('live-video').hidden=!liveOn;$('live-note').hidden=!liveOn;$('rec-btn').hidden=!liveOn;
+  $('live-toggle').textContent=liveOn?'Back to the photo':'Live camera';if(!liveOn)camProblem(null,'live');
+}
+async function toggleLive(){
+  if(liveOn){if(rec().active())await stopRecording();liveOn=false;cam().stop();$('live-video').srcObject=null;showLive();if(S)render(S);return;}
+  camProblem(null,'live');
+  try{const stream=await cam().start(cam().remembered());$('live-video').srcObject=stream;liveOn=true;showLive();}
+  catch(e){camProblem(cameraProblem(e),'live');}
+}
+function tickRec(){
+  if(!rec().active()){recTimer=null;return;}
+  $('rec-indicator').textContent='● Recording '+fmtClock(rec().elapsed());recTimer=setTimeout(tickRec,1000);
+}
+function startRecording(){
+  const st=cam().stream();if(!st||!rec().supported())return;
+  rec().start(st,{check:S&&S.current?S.current.n:null,attempt:S?S.attempt:1});
+  $('rec-btn').textContent='Stop';$('rec-indicator').hidden=false;$('rec-indicator').textContent='● Recording 00:00';tickRec();
+}
+async function stopRecording(){
+  const out=await rec().stop();$('rec-btn').textContent='Record';$('rec-indicator').hidden=true;
+  if(!out)return;
+  const cap=((S&&S.max_recording_mb)||200)*1048576;
+  if(out.blob.size>cap){lastErr=`That recording is bigger than ${cap/1048576} MB. Record a shorter clip.`;if(S)render(S);return;}
+  const r=await fetch('/recording',{method:'POST',headers:{'X-Session-Token':token,'Content-Type':out.blob.type||'video/webm','X-Duration':String(Math.round(out.seconds)),'X-Check':out.info&&out.info.check?String(out.info.check):''},body:out.blob});
+  const s=await r.json();lastErr=r.ok?'':(s.error||'The recording could not be saved');render(s);
+}
+function leavePage(){if(recorder)recorder.discard();if(camera)camera.stop();} // leaving the page: stop recording and let go of the camera
+function renderLive(s){
+  const can=!!(s.current||suspectList(s).length);
+  $('live-toggle').hidden=!can||!cam().available();
+  if(liveOn&&!can){liveOn=false;cam().stop();showLive();}
+  if(!liveOn&&s.status==='READING'&&cam().stream&&cam().stream())cam().stop(); // the photo step is over: release the camera
+  // a recording stops by itself when the checks end or a new attempt starts
+  if(rec().active()&&(!['READING','SUMMARY'].includes(s.status)||(rec().info()&&rec().info().attempt!==s.attempt)))stopRecording();
+  const vids=s.videos||[],box=$('videos');box.hidden=!vids.length;
+  box.replaceChildren(...vids.map(v=>el('div',`Video ${v.n}: ${v.check?'check '+v.check:'result screen'}, attempt ${v.attempt}, ${Math.floor(v.seconds/60)}:${String(v.seconds%60).padStart(2,'0')}`,'video-row')));
 }
 
 // ---- view ----
@@ -153,8 +336,8 @@ function applyZoom(pairs){
   frame.className=can?(zoomOff?'zoomable out':'zoomable'):'';
   if(frame.setAttribute){if(can){frame.setAttribute('role','button');frame.setAttribute('tabindex','0');frame.setAttribute('aria-label',aim+' (tap the picture)');}
     else{frame.removeAttribute('role');frame.removeAttribute('tabindex');frame.removeAttribute('aria-label');}}
-  if(hint){hint.hidden=!(can&&!hintDone&&!placing);hint.textContent=zoomOff?'Tap the picture to zoom in':'Tap the picture to zoom out';}
-  if(btn){btn.hidden=!(reading||sus.length>0);btn.textContent=zoomOff?(sus.length?'Zoom in on the suspect part':'Zoom in on the probe points'):'Show the whole board';}
+  if(hint){hint.hidden=!(can&&!hintDone&&!placing)||liveOn;hint.textContent=zoomOff?'Tap the picture to zoom in':'Tap the picture to zoom out';}
+  if(btn){btn.hidden=!(reading||sus.length>0)||liveOn;btn.textContent=zoomOff?(sus.length?'Zoom in on the suspect part':'Zoom in on the probe points'):'Show the whole board';}
   if(!z||z.k<=1.05){frame.style.transform='';frame.style.transformOrigin='';for(const m of kids)m.style.transform='';return;}
   frame.style.transformOrigin=`${z.mx*100}% ${z.my*100}%`;
   frame.style.transform=`translate(${(0.5-z.mx)*100}%,${(0.5-z.my)*100}%) scale(${z.k})`;
@@ -208,7 +391,7 @@ function render(s){
   show('board',hasPhoto);
   const img=$('board-img'),src=s.status==='READING'&&zoomOff?'/overlay.svg?'+s.current?.id+(s.history?.length||0):'/photo.png?'+(s.photo?.sha256||'');
   if(hasPhoto&&img.dataset.src!==src){img.src=src;img.dataset.src=src;}
-  $('hash').textContent=hasPhoto?`Photo SHA-256 ${s.photo.sha256}. Markers are bound to this photo; a new photo clears them.`:'';
+  $('hash').textContent=hasPhoto?`Photo SHA-256 ${s.photo.sha256}. Source: ${s.photo.source==='CAMERA_STILL'?'camera still':'file'}. Markers are bound to this photo; a new photo clears them.`:'';
   const editingStage=hasPhoto&&['PHOTO_READY','CONFIRM'].includes(s.status);
   show('ai',editingStage&&!!s.provider&&!s.checks.some(c=>c.source!=='PLACED_BY_USER'));
   if(s.provider&&s.provider.name==='SAVED_GUIDE')$('consent-text').textContent='The checks for this photo come from a guide prepared earlier for this board. Nothing leaves this computer. The marker positions can still be wrong: confirm each one.';else if(s.provider)$('consent-text').textContent=`To suggest checks, this photo is sent to the AI provider (${s.provider.name==='OPENAI'?'OpenAI':'demo fixture, nothing leaves this computer'}). Only the photo and a fixed instruction are sent: no name, no file name, no location data. The answer is only a suggestion and can be wrong.`;
@@ -217,7 +400,7 @@ function render(s){
   $('main').dataset.status=s.status;show('step-bar',s.status==='READING'&&!!s.current);
   show('reading',s.status==='READING');renderReading(s);
   show('summary',s.status==='SUMMARY');renderSummary(s);
-  show('results',!!(s.results&&s.results.length));renderResults(s);
+  show('results',!!(s.results&&s.results.length));renderResults(s);renderLive(s);
   if(s.current&&zoomOff&&s.overview&&s.overview.length)drawOverview(s.overview);else if(suspectList(s).length)drawSuspects(s);else drawMarkers(activePairs());
   if($('suspect-chips')&&!suspectList(s).length)$('suspect-chips').replaceChildren();
   $('placing').textContent=placing?`Tap the photo where the ${placing.toUpperCase()} probe goes.`:'';
@@ -325,6 +508,11 @@ function wire(){
   $('start-over').onclick=()=>{zoomOff=false;suspectSel=0;act({action:'restart'}).catch(report);};
   $('again').onclick=()=>{zoomOff=false;suspectSel=0;act({action:'restart'}).catch(report);};
   $('safety-ok').onclick=()=>act({action:'safety_ack'});
+  $('cam-open').onclick=()=>openCamera();$('cam-take').onclick=takeStill;$('cam-use').onclick=()=>useStill().catch(report);$('cam-again').onclick=takeAgain;
+  $('cam-select').onchange=()=>openCamera($('cam-select').value);
+  $('live-toggle').onclick=()=>toggleLive().catch(report);$('live-video').addEventListener('click',()=>toggleLive().catch(report));
+  $('rec-btn').onclick=()=>{if(rec().active())stopRecording().catch(report);else startRecording();};
+  if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('pagehide',leavePage);
   $('take-photo').onchange=e=>sendPhoto(e.target.files[0]).catch(report);
   $('choose-photo').onchange=e=>sendPhoto(e.target.files[0]).catch(report);
   $('demo-photo').onclick=()=>{editing=null;placing=null;act({action:'use_demo_photo'}).catch(report);};

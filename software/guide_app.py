@@ -33,7 +33,7 @@ def make_server(guide, port=8766):
             if isinstance(data, str): data = data.encode()
             self.send_response(code); self.send_header('Content-Type', ctype); self.send_header('Content-Length', str(len(data)))
             self.send_header('Cache-Control', 'no-store'); self.send_header('X-Content-Type-Options', 'nosniff')
-            self.send_header('Content-Security-Policy', "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'")
+            self.send_header('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'")
             self.send_header('Permissions-Policy', 'camera=(self), microphone=()')
             self.end_headers(); self.wfile.write(data)
 
@@ -65,13 +65,22 @@ def make_server(guide, port=8766):
                 return self.send(403, b'Request rejected', 'text/plain')
             try:
                 count = int(self.headers.get('Content-Length', '0'))
+                if self.path == '/recording':
+                    from probe_guide import MAX_RECORDING_BYTES
+                    if count > MAX_RECORDING_BYTES:
+                        guide.save_recording(None, count, 0, 'video/webm')  # raises the plain-words refusal before reading anything
+                    self.connection.settimeout(30)
+                    check = self.headers.get('X-Check')
+                    guide.save_recording(self.rfile, count, float(self.headers.get('X-Duration', '0')), (self.headers.get('Content-Type') or '').split(';')[0],
+                                         int(check) if check and check.isdigit() else None)
+                    return self.state()
                 if self.path == '/photo':
                     from photos import MAX_BYTES
                     from urllib.parse import unquote
                     if not 0 < count <= MAX_BYTES: raise ValueError('Photo exceeds import size limit')
                     self.connection.settimeout(10); data = self.rfile.read(count)
                     if len(data) != count: raise ValueError('Truncated original photo')
-                    guide.import_photo(data, unquote(self.headers.get('X-Photo-Name', 'original')))
+                    guide.import_photo(data, unquote(self.headers.get('X-Photo-Name', 'original')), self.headers.get('X-Photo-Source', 'FILE_UPLOAD'))
                     return self.state()
                 if self.path != '/action': return self.send(404, b'Not found', 'text/plain')
                 if not 0 < count <= MAX_ACTION or self.headers.get('Content-Type') != 'application/json':

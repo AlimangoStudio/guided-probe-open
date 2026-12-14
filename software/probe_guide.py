@@ -162,6 +162,8 @@ SAFETY_SCREEN = [
 ]
 
 DISCHARGE_ID = 'discharge'
+MAX_RECORDING_BYTES = 200 * 2**20
+RECORDING_TYPES = {'video/webm': '.webm', 'video/mp4': '.mp4'}
 LONE_ONE = re.compile(r'\s*-?1\s*[.,]?\s*')  # a bare 1 (or 1. / 1 . / -1): over the limit, or the number one?
 
 DISCHARGE = {
@@ -604,7 +606,7 @@ class GuideSession:
         self.consent_for = None; self.proposals = OrderedDict(); self.dropped = []; self.session = None
         self.capacitor = {'red': None, 'black': None, 'decision': 'PENDING', 'source': None}
         self.no_capacitor = False; self.verdicts = {}; self.discharge_wait = False; self.proposing = False
-        self.order = []; self.last = None; self.pending = None; self.answers = {}; self.attempt_no = 1; self.attempts = []
+        self.order = []; self.last = None; self.pending = None; self.answers = {}; self.attempt_no = 1; self.attempts = []; self.videos = []
 
     def acknowledge_safety(self):
         with self.lock:
@@ -612,12 +614,12 @@ class GuideSession:
             if self.status == 'SAFETY':
                 self.status = 'PHOTO'
 
-    def import_photo(self, data, filename='original'):
+    def import_photo(self, data, filename='original', source='FILE_UPLOAD'):
         from photos import store_original, decode_original
         with self.lock:
             if not self.safety_ok:
                 raise Rejected('Read the safety screen first')
-            path, manifest = store_original(data, self.out / 'photos', filename)
+            path, manifest = store_original(data, self.out / 'photos', filename, source)
             self._reset_photo()  # markers belong to the previous photo's hash: drop them all
             self.photo_path = path; self.manifest = manifest; self.view = decode_original(path.read_bytes())
             self.status = 'PHOTO_READY'
@@ -780,6 +782,42 @@ class GuideSession:
             session.begin_typed()
             self.session = session; self.status = 'READING'; self.verdicts = {}
             self.order = [st.id for st in steps]; self.last = None; self.pending = None; self.answers = {}; self.discharge_wait = False  # step numbers: position in this list + 1, fixed for the session
+
+    def save_recording(self, reader, length, seconds, mime, check_n=None):
+        """Save a screen recording of the live camera view into the session output folder. The file name is built here
+        from the attempt and check number (nothing from the client reaches the path), the size is capped, and the
+        content must look like a webm or mp4 video. It never leaves this computer."""
+        with self.lock:
+            if self.session is None or self.status not in ('READING', 'SUMMARY'):
+                raise Rejected('Start the checks before recording')
+            if mime not in RECORDING_TYPES:
+                raise Rejected('Only a webm or mp4 video can be saved')
+            if not isinstance(length, int) or length <= 0:
+                raise Rejected('The recording is empty')
+            if length > MAX_RECORDING_BYTES:
+                raise Rejected(f'That recording is bigger than {MAX_RECORDING_BYTES // 2**20} MB. Record a shorter clip.')
+            if check_n is not None and (not isinstance(check_n, int) or not 1 <= check_n <= len(self.order)):
+                raise Rejected('Unknown check number')
+            if not isinstance(seconds, (int, float)) or isinstance(seconds, bool) or not 0 <= seconds < 24 * 3600:
+                raise Rejected('Unknown recording length')
+            k = len(self.videos) + 1
+            name = f"video-{k:02d}-attempt{self.attempt_no}-{'check' + str(check_n) if check_n else 'result'}{RECORDING_TYPES[mime]}"
+            folder = (self.out / 'videos'); folder.mkdir(parents=True, exist_ok=True)
+            part = folder / (name + '.part'); got = 0
+            try:
+                with open(part, 'wb') as fh:
+                    while got < length:
+                        chunk = reader.read(min(1 << 20, length - got))
+                        if not chunk:
+                            raise Rejected('The recording was cut short')
+                        if got == 0 and not (chunk[:4] == b'\x1a\x45\xdf\xa3' or chunk[4:8] == b'ftyp'):
+                            raise Rejected('That is not a webm or mp4 video')
+                        fh.write(chunk); got += len(chunk)
+                part.replace(folder / name)
+            finally:
+                part.unlink(missing_ok=True)
+            self.videos.append({'n': k, 'file': name, 'attempt': self.attempt_no, 'check': check_n, 'seconds': int(seconds)})
+            return self.videos[-1]
 
     def restart(self):
         """Do the checks again: keep the photo, guide and markers, start the next attempt at check 1."""
@@ -1068,7 +1106,8 @@ class GuideSession:
             history = list(self.session.history) if self.session else []
             return {'status': self.status, 'error': self.error, 'safety': SAFETY_SCREEN, 'safety_ok': self.safety_ok,
                     'mode': 'MANUAL', 'mode_note': 'Manual mode: you read the meter and type the result. Later the same steps can be read automatically from connected instruments.',
-                    'photo': self.manifest and {'sha256': self.photo_sha256, 'width': self.view.width, 'height': self.view.height},
+                    'photo': self.manifest and {'sha256': self.photo_sha256, 'width': self.view.width, 'height': self.view.height,
+                                                'source': self.manifest.get('capture_source', 'FILE_UPLOAD')},
                     'provider': None if self.provider is None else {'name': self.provider.name, 'available': getattr(self.provider, 'available', True)},
                     'consent': self.consent_for is not None and self.consent_for == self.photo_sha256, 'proposing': self.proposing,
                     'demo_photo': self.demo_photo is not None,
@@ -1077,6 +1116,6 @@ class GuideSession:
                                   'decision': cap['decision'], 'source': cap['source'], 'none_on_board': self.no_capacitor,
                                   'verdict': self.verdicts.get(DISCHARGE_ID)},
                     'discharge_wait': self.discharge_wait, 'current': self.current_step(), 'history': history,
-                    'attempt': self.attempt_no, 'attempts': self.attempts_view(), 'results': self.results(), 'overview': self.overview(), 'last': self.last, 'question': self._question(),
+                    'videos': list(self.videos), 'max_recording_mb': MAX_RECORDING_BYTES // 2**20, 'attempt': self.attempt_no, 'attempts': self.attempts_view(), 'results': self.results(), 'overview': self.overview(), 'last': self.last, 'question': self._question(),
                     'summary': self.summary() if self.status == 'SUMMARY' else None,
                     'manual_templates': {k: {'title': v['title'], 'dial': v['dial']} for k, v in MANUAL_TEMPLATES.items()}}

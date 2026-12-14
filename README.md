@@ -47,6 +47,25 @@ Manual mode for beginners: take a photo of an opened, **unplugged** board, and t
 ![Two failed checks, whole board](docs/screenshots/13-photo-guide-two-suspects-1440.png)
 *Two failed checks on the demo board: A and B ringed, each result row says "see A on the photo". The numbered results list is the record a later analysis will read.*
 
+### Camera (live preview, still photo, recording)
+
+The guide always runs on the computer's screen. Any camera that computer can see (built-in, USB webcam, or a phone presented as a webcam) is only a camera. In step 1 "Use the camera" shows a live preview (with a selector when there are several cameras; the last choice is remembered), "Take photo" takes a still at the highest resolution the device gives, and "Use this photo" sends it through the same upload and validation as a chosen file, with the source recorded as `CAMERA_STILL` in the photo identity. The file picker stays as the fallback. After a still, a focus score and the pixel size are checked and a blurry or small photo gets a plain-words tip (you can still use it).
+
+![Live camera preview on the photo step](docs/screenshots/22-camera-live-preview-1440.png)
+*The photo step with the live preview. These screenshots use a browser's built-in fake camera test pattern, never a real room or person.*
+
+![A still with the blur warning](docs/screenshots/23-camera-still-blur-warning-1440.png)
+
+While reading or on the result screen, "Live camera" swaps the board photo for the live view (the numbered points stay on the photo). "Record" saves a video-only clip (no microphone is ever requested) into the session output folder, named with the attempt and check number (up to 200 MB), and lists it under the results. Recording stops by itself when the checks end, a new attempt starts, or the page is left.
+
+![Live view while recording](docs/screenshots/24-camera-live-recording-1440.png)
+
+Each camera problem has its own plain message and the file picker always works: no camera found, permission blocked, camera busy in another program, camera unplugged.
+
+![Permission blocked](docs/screenshots/26-camera-blocked-1440.png)
+
+Everything stays on `127.0.0.1`. The picture stays on this computer; in automatic mode only the still you choose is sent to the AI provider, as stated at consent. Recordings are never sent. The camera code sits behind one small source interface in `visual/guide.js` (`sources()`, `start(id)`, `takeStill()`), so another camera source can plug in later.
+
 How it works:
 
 1. A fixed safety screen comes first: unplug it and keep it unplugged, remove any battery, do not touch the big capacitor's legs. The first check is always a DC voltage reading across the big capacitor, and nothing else unlocks until it reads under 5 V. It is the only voltage reading in this version.

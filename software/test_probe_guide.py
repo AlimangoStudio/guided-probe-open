@@ -417,6 +417,93 @@ class AttemptTests(unittest.TestCase):
         with self.assertRaises(Rejected): g.restart()
 
 
+WEBM = b'\x1a\x45\xdf\xa3' + b'\x00' * 2000
+
+
+class CameraServerTests(unittest.TestCase):
+    """Camera stills use the normal photo path with a recorded source; recordings are saved locally with a server-built name."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
+        self.g = GuideSession(self.tmp.name, FakeProvider(FIXTURE), demo_photo=draw_charger_board())
+        self.g.acknowledge_safety()
+
+    def started(self):
+        self.g.import_photo(self.g.demo_photo, 'demo.png'); self.g.give_consent(self.g.photo_sha256); self.g.propose()
+        for key in list(self.g.proposals): self.g.decide(key, 'CONFIRMED')
+        self.g.decide(DISCHARGE_ID, 'CONFIRMED'); self.g.begin()
+
+    def test_a_camera_still_goes_through_the_same_import_with_its_source_recorded(self):
+        png = self.g.demo_photo
+        self.g.import_photo(png, 'camera.jpg', 'CAMERA_STILL')
+        self.assertEqual(self.g.state()['photo']['source'], 'CAMERA_STILL'); self.assertEqual(self.g.manifest['capture_source'], 'CAMERA_STILL')
+        saved = json.loads(next((Path(self.tmp.name) / 'photos').glob('*.json')).read_text(encoding='utf-8')); self.assertEqual(saved['capture_source'], 'CAMERA_STILL')
+        self.g.import_photo(other_photo(), 'x.png'); self.assertEqual(self.g.state()['photo']['source'], 'FILE_UPLOAD')
+        with self.assertRaises(Rejected): self.g.import_photo(png, 'x.png', 'TELEPATHY')
+        with self.assertRaises(Rejected): self.g.import_photo(b'not an image', 'camera.jpg', 'CAMERA_STILL')  # same validation as a picked file
+
+    def test_a_recording_is_named_with_attempt_and_check_and_listed(self):
+        from io import BytesIO
+        self.started()
+        v = self.g.save_recording(BytesIO(WEBM), len(WEBM), 34.4, 'video/webm', 2)
+        self.assertEqual((v['file'], v['seconds'], v['attempt'], v['check'], v['n']), ('video-01-attempt1-check2.webm', 34, 1, 2, 1))
+        self.assertEqual((Path(self.tmp.name) / 'videos' / v['file']).read_bytes(), WEBM)
+        self.g.restart(); v2 = self.g.save_recording(BytesIO(b'\x00\x00\x00\x18ftypmp42' + b'\x00' * 50), 62, 3, 'video/mp4;codecs=avc1'.split(';')[0], None)
+        self.assertEqual(v2['file'], 'video-02-attempt2-result.mp4')
+        self.assertEqual([x['file'] for x in self.g.state()['videos']], [v['file'], v2['file']])
+        self.assertEqual(self.g.state()['max_recording_mb'], 200)
+        self.assertEqual([p.name for p in (Path(self.tmp.name) / 'videos').iterdir() if p.suffix == '.part'], [])
+
+    def test_the_size_cap_is_enforced_with_a_clear_message(self):
+        from io import BytesIO
+        self.started()
+        with mock.patch('probe_guide.MAX_RECORDING_BYTES', 1000):
+            with self.assertRaisesRegex(Rejected, 'bigger than'): self.g.save_recording(BytesIO(WEBM), len(WEBM), 5, 'video/webm', 1)
+        self.assertEqual(self.g.state()['videos'], [])
+        self.assertFalse(any((Path(self.tmp.name) / 'videos').glob('*'))) if (Path(self.tmp.name) / 'videos').exists() else None
+
+    def test_nothing_from_the_client_reaches_the_path_and_bad_input_is_refused(self):
+        from io import BytesIO
+        self.started()
+        for kw in ({'mime': 'video/../../x'}, {'mime': 'text/html'}, {'check_n': 99}, {'check_n': '../x'}, {'seconds': -1}, {'seconds': 'ten'}):
+            args = {'seconds': 5, 'mime': 'video/webm', 'check_n': 1} | kw
+            with self.assertRaises(Rejected, msg=str(kw)): self.g.save_recording(BytesIO(WEBM), len(WEBM), args['seconds'], args['mime'], args['check_n'])
+        with self.assertRaises(Rejected): self.g.save_recording(BytesIO(b'GIF89a' + b'\x00' * 100), 106, 5, 'video/webm', 1)  # not a video
+        with self.assertRaises(Rejected): self.g.save_recording(BytesIO(WEBM[:100]), len(WEBM), 5, 'video/webm', 1)  # cut short
+        with self.assertRaises(Rejected): self.g.save_recording(BytesIO(b''), 0, 5, 'video/webm', 1)
+        names = [p.name for p in (Path(self.tmp.name) / 'videos').iterdir()] if (Path(self.tmp.name) / 'videos').exists() else []
+        self.assertEqual(names, [])  # nothing was left behind, and nothing outside the folder
+        self.assertEqual(sorted(p.name for p in Path(self.tmp.name).parent.glob('video-*')), [])
+
+    def test_recording_needs_a_started_session(self):
+        from io import BytesIO
+        with self.assertRaises(Rejected): self.g.save_recording(BytesIO(WEBM), len(WEBM), 5, 'video/webm', 1)
+
+    def test_the_http_route_saves_and_refuses_over_the_cap(self):
+        from guide_app import make_server, demo_guide
+        guide = demo_guide(self.tmp.name + '/h'); guide.acknowledge_safety(); guide.import_photo(guide.demo_photo, 'd.png')
+        guide.give_consent(guide.photo_sha256); guide.propose()
+        for key in list(guide.proposals): guide.decide(key, 'CONFIRMED')
+        guide.decide(DISCHARGE_ID, 'CONFIRMED'); guide.begin()
+        server = make_server(guide, 0); th = threading.Thread(target=server.serve_forever, daemon=True); th.start()
+        self.addCleanup(lambda: (server.shutdown(), server.server_close(), th.join()))
+        base = f'http://127.0.0.1:{server.server_port}'
+        with urllib.request.urlopen(base) as r: token = r.read().decode().split('name="session-token" content="')[1].split('"')[0]
+        def post(body, ctype='video/webm;codecs=vp8', check='1'):
+            req = urllib.request.Request(base + '/recording', data=body, method='POST', headers={'Content-Type': ctype, 'X-Session-Token': token,
+                                         'Origin': base, 'X-Duration': '12.6', 'X-Check': check})
+            try:
+                with urllib.request.urlopen(req) as r: return r.status, json.loads(r.read())
+            except urllib.error.HTTPError as e:
+                d = e.read(); e.close(); return e.code, json.loads(d)
+        code, state = post(WEBM); self.assertEqual(code, 200); self.assertEqual(state['videos'][0]['file'], 'video-01-attempt1-check1.webm'); self.assertEqual(state['videos'][0]['seconds'], 12)
+        with mock.patch('probe_guide.MAX_RECORDING_BYTES', 500):
+            code, state = post(WEBM); self.assertEqual(code, 409); self.assertIn('bigger than', state['error'])
+        code, _ = post(WEBM, ctype='text/plain'); self.assertEqual(code, 409)
+        req = urllib.request.Request(base + '/recording', data=WEBM, method='POST', headers={'Content-Type': 'video/webm', 'Origin': base, 'X-Session-Token': 'wrong'})
+        with self.assertRaises(urllib.error.HTTPError) as cm: urllib.request.urlopen(req)
+        self.assertEqual(cm.exception.code, 403); cm.exception.close()
+
+
 class ValidatorTests(unittest.TestCase):
     def test_fixture_is_valid(self):
         checks, dropped, cap = validate_response(json.loads(FIXTURE.read_text(encoding='utf-8')))

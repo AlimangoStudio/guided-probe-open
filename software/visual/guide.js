@@ -418,14 +418,17 @@ function renderResults(s){
   if(earlier.length){const h=el('div',null,'res-row res-head');h.append(el('b','','res-n'),el('span','','res-title'),
     ...earlier.map((a,i)=>el('span',ordinal(a.attempt),'res-prev'+(i<earlier.length-1?' old':''))),el('span','now','res-val'));out.push(h);}
   for(const r of rows){
-    const d=el('div',null,'res-row '+r.status+(r.ok===true?' ok':r.ok===false?' bad':'')+(r.differs?' differs':''));
+    const one=r.id==='discharge';  // check 1: never a green pass, and a high reading is STOP, not "not sure"
+    const d=el('div',null,'res-row '+r.status+(r.ok===true&&!one?' ok':r.ok===false?' bad':'')+(r.differs&&!one?' differs':''));
     const prev=earlier.map((a,i)=>{const p=a.results.find(x=>x.id===r.id),done=p&&p.ok!==null&&p.ok!==undefined;
-      return el('span',done?(p.shown||(p.overload?'OL':fmtValue(p.value,p.unit))):'–','res-prev'+(done?(p.ok?' ok':' bad'):'')+(i<earlier.length-1?' old':''));});
+      return el('span',done?(p.shown||(p.overload?'OL':fmtValue(p.value,p.unit))):'–','res-prev'+(done?(p.ok?(r.id==='discharge'?'':' ok'):' bad'):'')+(i<earlier.length-1?' old':''));});
     d.append(el('b',String(r.n),'res-n'),el('span',r.title,'res-title'),...prev,
       el('span',resultText(r)+(r.suspect?` · see ${r.suspect} on the photo`:'')+(r.same_as_last===true?' ✓ same':''),'res-val'));
     if(r.same_as_last===true&&d.lastChild&&d.lastChild.setAttribute)d.lastChild.setAttribute('title','Same as last time');
     if(r.suspect){d.onclick=()=>{suspectSel=suspectList(S).findIndex(x=>x.letter===r.suspect);zoomOff=false;render(S);};d.className+=' pick';}
-    if(r.verdict_differs&&r.ok===false)d.appendChild(el('div','Not sure yet: readings differ. Measure this one once more.','res-why amber'));
+    if(one&&r.ok===false)d.appendChild(el('div','STOP. Do not touch the board. Measure check 1 again in 10 minutes.','res-why'));
+    else if(one){}
+    else if(r.verdict_differs&&r.ok===false)d.appendChild(el('div','Not sure yet: readings differ. Measure this one once more.','res-why amber'));
     else if(r.differs)d.appendChild(el('div','Readings differ: measure this one once more.','res-why amber'));
     else if(!r.suspect&&r.ok===false&&r.words)d.appendChild(el('div','Not OK: '+r.words,'res-why'));
     out.push(d);

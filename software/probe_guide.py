@@ -182,7 +182,7 @@ DISCHARGE = {
     'instruction': 'Measure DC volts between the two points you marked.',
     # {v} is the number the person typed. This says what was measured and where, never that the board is clear.
     'pass': 'The meter read {v} V DC between the two points you marked. This does not prove the board is safe. Keep your fingers off the metal.',
-    'fail': 'STOP. The meter shows a charge is still there. Do not touch the board. Leave it unplugged for 10 more minutes, then measure again: it drains by itself. Never short its legs with a screwdriver or a wire.',
+    'fail': 'STOP. The meter shows a charge is still there. Do not touch the board. Leave it unplugged for 10 more minutes, then measure again: it drains by itself. Never short anything on the board with a screwdriver or a wire.',
 }
 STORED_CHARGE_LIMIT_V = 5.0
 LOCKED_WORDS = 'Check 1 (the DC volts left on the board) must read under 5 V in this attempt first. The other checks stay locked until then.'

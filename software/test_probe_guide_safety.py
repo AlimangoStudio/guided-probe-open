@@ -1,6 +1,7 @@
 """Photo guide safety gates (PR 1 review). Synthetic fixtures only: no real board, no camera, no network.
 
-Every test here was written against the old API and fails on ea6c1c4 (see the PR comment for the recorded output).
+Written against the old API before the fix and run on ea6c1c4 (recorded output in the PR comment): all fail there
+except two guards for behaviour that already held (bad check-1 readings stay locked; a new session starts empty).
 Passing tests show that the gates hold for these synthetic cases. They say nothing about real-world safety.
 """
 from pathlib import Path
@@ -118,7 +119,9 @@ class StoredChargeGateTests(unittest.TestCase):
     def test_restart_after_a_no_capacitor_attempt_needs_the_reading_again(self):
         g = demo(self.tmp.name)
         g.set_no_capacitor(True); g.move(DISCHARGE_ID, 'red', .05, .45); g.move(DISCHARGE_ID, 'black', .05, .6)
-        confirm_all(g); g.begin(); g.submit(DISCHARGE_ID, '0.2')
+        confirm_all(g); g.begin()
+        self.assertEqual(current_id(g), DISCHARGE_ID)
+        g.submit(DISCHARGE_ID, '0.2')
         g.restart()
         self.assertEqual(current_id(g), DISCHARGE_ID)
         with self.assertRaises(Rejected): g.submit('fuse', '0.3', beep='yes')
@@ -241,7 +244,10 @@ class SimulatedLabelTests(unittest.TestCase):
 BANNED = re.compile(r"\bsafe\b|\bsafely\b|\bsafe to touch\b|\bproves?\b|\bproven\b|\bproof\b|\bempty\b|\bharmless\b|"
                     r"\bno charge\b|\bok to touch\b|\byou can go on\b|\bcleared\b|\bdischarged\b", re.I)
 # Exact phrases that may contain a banned word. Each says the opposite of clearance, or is not about the board.
-ALLOWED = ('does not prove the board is safe', 'not safe', 'unsafe', 'The recording is empty')
+ALLOWED = ('does not prove the board is safe', 'not safe', 'unsafe', 'The recording is empty',
+           'Photo exceeds the 20 MiB import limit or is empty', 'Empty instrument identity',
+           # session_engine.state(), used by the other workstation page: it says a skipped test is NOT assumed safe
+           'prevents dependent tests from being assumed safe')
 
 
 def banned_hits(text, where):
@@ -271,7 +277,8 @@ class WordingTests(unittest.TestCase):
 
     def test_no_clearance_words_in_source_text(self):
         hits = []
-        for name in ('probe_guide.py', 'guide_app.py', 'demo_board.py'):
+        # every module whose strings (including Rejected errors) can reach the guide page or its files
+        for name in ('probe_guide.py', 'guide_app.py', 'demo_board.py', 'photos.py', 'session_engine.py', 'workstation.py', 'planning.py', 'learning.py'):
             for s in python_strings(HERE / name): hits += banned_hits(s, name)
         html = (HERE / 'visual/guide.html').read_text(encoding='utf-8')
         hits += banned_hits(re.sub(r'<style>.*?</style>', '', html, flags=re.S), 'guide.html')
@@ -353,11 +360,19 @@ class DirectRequestTests(unittest.TestCase):
         self.ready()
         self.post({'action': 'no_capacitor', 'value': True})
         code, state = self.post({'action': 'begin'})
-        if code == 200:
-            self.assertEqual(state['current']['id'], DISCHARGE_ID)
-        code, state = self.post({'action': 'reading', 'step_id': 'fuse', 'text': '0.2'})
-        self.assertEqual(code, 409)
-        self.assertFalse(any(r['ok'] for r in state['results'] if r['id'] != DISCHARGE_ID))
+        self.assertEqual(code, 409)  # the claim alone starts nothing: check 1 needs two points
+        self.post({'action': 'move', 'check_id': DISCHARGE_ID, 'which': 'red', 'x': .05, 'y': .45})
+        self.post({'action': 'move', 'check_id': DISCHARGE_ID, 'which': 'black', 'x': .05, 'y': .6})
+        self.post({'action': 'decide', 'check_id': DISCHARGE_ID, 'decision': 'CONFIRMED'})
+        code, state = self.post({'action': 'begin'})
+        self.assertEqual((code, state['current']['id']), (200, DISCHARGE_ID))
+        for body in ({'action': 'reading', 'step_id': 'fuse', 'text': '0.2'}, {'action': 'retype', 'step_id': 'fuse'},
+                     {'action': 'skip', 'step_id': 'fuse'}, {'action': 'skip', 'step_id': DISCHARGE_ID},
+                     {'action': 'reading', 'step_id': DISCHARGE_ID, 'text': ''}, {'action': 'reading', 'step_id': DISCHARGE_ID, 'text': 'ok'},
+                     {'action': 'reading', 'step_id': DISCHARGE_ID, 'text': '300', 'unit': 'MV'}):
+            code, state = self.post(body)
+            self.assertEqual(code, 409, body); self.assertEqual(state['current']['id'], DISCHARGE_ID, body)
+        self.assertFalse(any(r['ok'] for r in state['results']))
 
     def test_saved_guide_for_another_photo_does_not_start_by_itself(self):
         from guide_app import make_server

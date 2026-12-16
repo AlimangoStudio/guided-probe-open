@@ -185,6 +185,16 @@ DISCHARGE = {
     'fail': 'STOP. The meter shows a charge is still there. Do not touch the board. Leave it unplugged for 10 more minutes, then measure again: it drains by itself. Never short anything on the board with a screwdriver or a wire.',
 }
 STORED_CHARGE_LIMIT_V = 5.0
+
+
+def tone(step_id, ok):
+    """How the page colours a result. Check 1 under 5 V is a caution (amber), never a green pass: it only unlocks
+    the next checks. A failed check 1 is STOP (red)."""
+    if ok is None:
+        return None
+    if step_id == DISCHARGE_ID:
+        return 'caution' if ok else 'stop'
+    return 'ok' if ok else 'bad'
 LOCKED_WORDS = 'Check 1 (the DC volts left on the board) must read under 5 V in this attempt first. The other checks stay locked until then.'
 SIMULATED_WORDS = 'SIMULATED DEMO: drawn board and fixed answers, not a real measurement.'
 
@@ -674,6 +684,7 @@ class GuideSession:
         self.capacitor = {'red': None, 'black': None, 'decision': 'PENDING', 'source': None, 'bound': None}
         self.no_capacitor = False; self.verdicts = {}; self.discharge_wait = False; self.proposing = False
         self.order = []; self.last = None; self.pending = None; self.answers = {}; self.attempt_no = 1; self.attempts = []; self.videos = []
+        self.next_attempt = False  # True between "do the checks again" and the next Start: the attempt history is kept
 
     def acknowledge_safety(self):
         with self.lock:
@@ -840,8 +851,10 @@ class GuideSession:
             confirmed = [p['check'] for p in self.proposals.values() if p['decision'] == 'CONFIRMED']
             if not confirmed:
                 raise Rejected('Confirm at least one check')
-            self.attempt_no = 1; self.attempts = []
+            if not self.next_attempt:
+                self.attempt_no = 1; self.attempts = []
             self._start_attempt()
+            self.next_attempt = False
 
     def _check_gates(self):
         """The one gate before any attempt starts (begin, do the checks again, start over). Runs on whatever state this
@@ -944,9 +957,11 @@ class GuideSession:
             return self.videos[-1]
 
     def restart(self):
-        """Do the checks again: keep the photo, guide and markers, start the next attempt at check 1 (the stored-charge
-        reading is needed again). The same gate as begin() runs first; if it fails, the readings stop and the person
-        is back at the markers, and nothing of this attempt is carried over."""
+        """Do the checks again: keep the photo, guide and markers and go back to the markers for the next attempt.
+        Owner decision 2026-12-16: check 1's two points are looked at and confirmed again every time, even when nothing
+        changed, so its Yes goes back to PENDING and nothing can be read until a new Yes and Start. The other checks keep
+        their Yes (unless the photo or their markers changed). The same gate as begin() runs first; if it fails, the
+        person is back at the markers and nothing of this attempt is carried over."""
         with self.lock:
             if self.session is None or self.status not in ('READING', 'SUMMARY'):
                 raise Rejected('There is nothing to do again yet')
@@ -958,11 +973,13 @@ class GuideSession:
                 raise
             self.attempts.append({'attempt': self.attempt_no, 'results': self.results(), 'finished': self.status == 'SUMMARY'})
             self.attempt_no += 1
-            self._start_attempt()
+            self.capacitor.update(decision='PENDING', bound=None)
+            self.session = None; self.status = 'CONFIRM'; self.pending = None; self.last = None; self.verdicts = {}
+            self.answers = {}; self.order = []; self.discharge_wait = False; self.next_attempt = True
 
     def attempts_view(self):
         if self.session is None:
-            return []
+            return [dict(a) for a in self.attempts]  # between attempts: the finished ones only
         return [dict(a) for a in self.attempts] + [{'attempt': self.attempt_no, 'results': self.results(), 'finished': self.status == 'SUMMARY'}]
 
     # A typed reading is settled in steps. Nothing reaches the session (so nothing advances) until every question is
@@ -1059,7 +1076,7 @@ class GuideSession:
         else:
             c = self.proposals[step_id]['check']
             self.verdicts[step_id] = {'ok': ok, 'words': self._sim(c.if_pass if ok else c.if_fail)}
-        self.last = {'n': self.step_number(step_id), 'id': step_id, 'ok': ok, 'words': self.verdicts[step_id]['words']}
+        self.last = {'n': self.step_number(step_id), 'id': step_id, 'ok': ok, 'words': self.verdicts[step_id]['words'], 'tone': tone(step_id, ok)}
         if self.session.status == 'COMPLETE':
             self.status = 'SUMMARY'
         return entry
@@ -1080,7 +1097,7 @@ class GuideSession:
                 raise Rejected(LOCKED_WORDS)
             self.pending = None
             self.session.skip_typed(step_id); self.verdicts[step_id] = {'ok': None, 'words': self._sim('Skipped.')}
-            self.last = {'n': self.step_number(step_id), 'id': step_id, 'ok': None, 'words': self.verdicts[step_id]['words']}
+            self.last = {'n': self.step_number(step_id), 'id': step_id, 'ok': None, 'words': self.verdicts[step_id]['words'], 'tone': None}
             if self.session.status == 'COMPLETE':
                 self.status = 'SUMMARY'
 
@@ -1180,7 +1197,7 @@ class GuideSession:
             row = {'n': i + 1, 'id': key, 'title': self._step_points(key)[0], 'value': None, 'unit': None, 'overload': False,
                    'ok': None, 'source': None, 'words': None, 'suspect': None, 'shown': None, 'typed': None, 'display_unit': None, 'beep': None, 'lone_one': None, 'unit_source': None,
                    'differs': False, 'verdict_differs': False, 'same_as_last': None, 'status': 'current' if key == cur else 'waiting',
-                   'simulated': self.simulated}
+                   'simulated': self.simulated, 'tone': None}
             if v is not None and v['ok'] is None:
                 row['status'] = 'skipped'; row['words'] = v['words']
             elif v is not None and h is not None:
@@ -1191,6 +1208,7 @@ class GuideSession:
                            lone_one=a.get('lone_one'), unit_source=a.get('unit_source'))
                 row['shown'] = (('OL, ' if row['overload'] else '') + ('beep' if row['beep'] else 'no beep')) if cont else (
                     'OL' if row['overload'] else f"{a.get('typed')} {UNIT_WORDS[a['display_unit']]}" if a.get('display_unit') else None)
+                row['tone'] = tone(key, v['ok'])
                 if key != cur:
                     row['status'] = 'done'
             rows.append(row)

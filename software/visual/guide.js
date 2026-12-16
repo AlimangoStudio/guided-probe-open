@@ -89,6 +89,10 @@ function resultText(r){
   return (r.shown||(r.overload?'OL':fmtValue(r.value,r.unit)))+' · '+okWord(r.id,r.ok);
 }
 // Check 1 (stored charge) never says "OK": a low reading only unlocks the next checks, it does not clear the board.
+// Colour of a result, from the server's tone. Check 1: 'caution' (amber) when under 5 V, 'stop' (red) otherwise;
+// never the green 'ok' class. Without a tone (older state) the same rule is applied here.
+function toneOf(r){if(!r||r.ok===null||r.ok===undefined)return null;const t=r.tone||(r.id==='discharge'?(r.ok?'caution':'stop'):(r.ok?'ok':'bad'));return r.id==='discharge'&&t==='ok'?'caution':t;}
+function toneClass(r){const t=toneOf(r);return t==='ok'?' ok':t==='caution'?' caution':(t==='bad'||t==='stop')?' bad':'';}
 function okWord(id,ok){return id==='discharge'?(ok?'under 5 V':'5 V or more'):(ok?'OK':'Not OK');}
 function bannerText(s){
   const l=s&&s.last;if(!l)return '';
@@ -419,12 +423,12 @@ function renderResults(s){
     ...earlier.map((a,i)=>el('span',ordinal(a.attempt),'res-prev'+(i<earlier.length-1?' old':''))),el('span','now','res-val'));out.push(h);}
   for(const r of rows){
     const one=r.id==='discharge';  // check 1: never a green pass, and a high reading is STOP, not "not sure"
-    const d=el('div',null,'res-row '+r.status+(r.ok===true&&!one?' ok':r.ok===false?' bad':'')+(r.differs&&!one?' differs':''));
+    const d=el('div',null,'res-row '+r.status+toneClass(r)+(r.differs&&!one?' differs':''));
     const prev=earlier.map((a,i)=>{const p=a.results.find(x=>x.id===r.id),done=p&&p.ok!==null&&p.ok!==undefined;
       return el('span',done?(p.shown||(p.overload?'OL':fmtValue(p.value,p.unit))):'–','res-prev'+(done?(p.ok?(r.id==='discharge'?'':' ok'):' bad'):'')+(i<earlier.length-1?' old':''));});
     d.append(el('b',String(r.n),'res-n'),el('span',r.title,'res-title'),...prev,
-      el('span',resultText(r)+(r.suspect?` · see ${r.suspect} on the photo`:'')+(r.same_as_last===true?' ✓ same':''),'res-val'));
-    if(r.same_as_last===true&&d.lastChild&&d.lastChild.setAttribute)d.lastChild.setAttribute('title','Same as last time');
+      el('span',resultText(r)+(r.suspect?` · see ${r.suspect} on the photo`:'')+(r.same_as_last===true&&!one?' ✓ same':''),'res-val'));
+    if(r.same_as_last===true&&!one&&d.lastChild&&d.lastChild.setAttribute)d.lastChild.setAttribute('title','Same as last time');
     if(r.suspect){d.onclick=()=>{suspectSel=suspectList(S).findIndex(x=>x.letter===r.suspect);zoomOff=false;render(S);};d.className+=' pick';}
     if(one&&r.ok===false)d.appendChild(el('div','STOP. Do not touch the board. Measure check 1 again in 10 minutes.','res-why'));
     else if(one){}
@@ -438,6 +442,7 @@ function renderResults(s){
 function renderConfirm(s){
   const cap=s.capacitor,box=$('cap-card');box.replaceChildren();
   box.appendChild(el('h3','Check 1, always first: '+(cap.title||'the DC volts left on the board')));
+  if(s.attempt>1&&cap.decision!=='CONFIRMED')box.appendChild(el('p',`Attempt ${s.attempt}: look at the two check 1 points again and press Yes. This is asked before every attempt.`,'amber-text'));
   if(cap.none_on_board)box.appendChild(el('p','You said you see no big cylinder capacitor. Check 1 still measures DC volts, across the wall input, and the other checks stay locked until it reads under 5 V.'));
   if(cap.red&&cap.black){box.appendChild(el('p',`Does the RED marker sit on the ${cap.red.label} and the BLACK marker on the ${cap.black.label}?`));
     const row=el('div',null,'row');row.append(btn(cap.decision==='CONFIRMED'?'Yes ✓':'Yes',()=>act({action:'decide',check_id:'discharge',decision:'CONFIRMED'})),btn('Move it',()=>startMove('discharge')),btn('Show',()=>{editing='discharge';render(S);}));box.appendChild(row);}
@@ -454,7 +459,7 @@ function renderConfirm(s){
     card.appendChild(row);card.onclick=e=>{if(e.target.tagName!=='BUTTON'){editing=c.id;render(S);}};return card;}));
   $('dropped').textContent=s.dropped.length?`${s.dropped.length} suggestion(s) were removed because they needed power or were not valid.`:'';
   const ready=s.checks.some(c=>c.decision==='CONFIRMED')&&!s.checks.some(c=>c.decision==='PENDING')&&cap.decision==='CONFIRMED';  // the server enforces the same rule
-  $('begin').disabled=!ready;
+  $('begin').disabled=!ready;$('begin').textContent=s.attempt>1?`Start attempt ${s.attempt}`:'Start the checks';
 }
 function startMove(id){editing=id;placing='red';if(id==='manual')manualDraft={red:null,black:null};render(S);}
 function renderReading(s){
@@ -472,7 +477,7 @@ function renderReading(s){
   renderQuestion(s,c);
   $('skip').hidden=!c.can_skip;
   $('discharge-wait').hidden=!s.discharge_wait;
-  const l=s.last,bn=$('advance-banner');bn.textContent=bannerText(s);bn.hidden=!l;bn.className='banner'+(l?(l.ok===true?(l.id==='discharge'?'':' ok'):l.ok===false?' bad':''):'');  // check 1 under 5 V is not shown as a green pass
+  const l=s.last,bn=$('advance-banner');bn.textContent=bannerText(s);bn.hidden=!l;bn.className='banner'+toneClass(l);  // check 1 under 5 V is amber, never a green pass
 }
 // A new check: unmissable. Banner is already set; bring the top of the step into view, flash the title, focus the number field.
 let unitTouched=false;

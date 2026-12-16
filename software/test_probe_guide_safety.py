@@ -122,7 +122,7 @@ class StoredChargeGateTests(unittest.TestCase):
         confirm_all(g); g.begin()
         self.assertEqual(current_id(g), DISCHARGE_ID)
         g.submit(DISCHARGE_ID, '0.2')
-        g.restart()
+        g.restart(); g.decide(DISCHARGE_ID, 'CONFIRMED'); g.begin()  # check 1's points get a new Yes every attempt
         self.assertEqual(current_id(g), DISCHARGE_ID)
         with self.assertRaises(Rejected): g.submit('fuse', '0.3', beep='yes')
 
@@ -239,6 +239,56 @@ class SimulatedLabelTests(unittest.TestCase):
     def test_saved_real_board_guide_is_not_labelled_simulated(self):
         g = GuideSession(self.tmp.name, SavedGuideProvider(FIXTURE), demo_photo=png(1200, 800))
         self.assertIs(g.state().get('simulated'), False)
+
+
+class ReconfirmEveryAttemptTests(unittest.TestCase):
+    """Owner decision 2026-12-16: the two check-1 points are looked at and confirmed again before every attempt."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
+
+    def finish(self, g):
+        g.submit(DISCHARGE_ID, '0.3')
+        while g.status == 'READING':
+            cur = g.state()['current']
+            if cur['kind'] == 'continuity': g.submit(cur['id'], '0.4', beep='yes')
+            elif cur['kind'] == 'diode': g.submit(cur['id'], '.550')
+            else: g.submit(cur['id'], None, None, overload=True)
+
+    def test_do_the_checks_again_needs_a_new_yes_for_check_1(self):
+        g = demo(self.tmp.name); confirm_all(g); g.begin(); self.finish(g)
+        g.restart()
+        self.assertEqual(g.capacitor['decision'], 'PENDING')
+        self.assertNotEqual(g.state()['status'], 'READING')
+        with self.assertRaises(Rejected): g.submit(DISCHARGE_ID, '0.3')
+        self.assertTrue(all(p['decision'] == 'CONFIRMED' for p in g.proposals.values()))  # other checks keep their Yes
+        with self.assertRaises(Rejected): g.begin()  # nothing starts until check 1's points get a new Yes
+        g.decide(DISCHARGE_ID, 'CONFIRMED'); g.begin()
+        s = g.state()
+        self.assertEqual((s['attempt'], s['current']['id']), (2, DISCHARGE_ID))
+        self.assertEqual([a['attempt'] for a in s['attempts']], [1, 2])  # attempt history is kept
+
+    def test_start_over_mid_attempt_needs_a_new_yes_too(self):
+        g = demo(self.tmp.name); confirm_all(g); g.begin(); g.submit(DISCHARGE_ID, '0.3')
+        g.restart()
+        self.assertEqual(g.capacitor['decision'], 'PENDING')
+        with self.assertRaises(Rejected): g.submit('fuse', '0.3', beep='yes')
+
+
+class CheckOneLookTests(unittest.TestCase):
+    """Check 1 under 5 V is shown as a caution, never as a green pass."""
+
+    def test_check_1_tone_is_caution_or_stop_never_ok(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            g = demo(tmp); confirm_all(g); g.begin()
+            g.submit(DISCHARGE_ID, '48')
+            self.assertEqual((g.state()['results'][0].get('tone'), (g.last or {}).get('tone')), ('stop', 'stop'))
+            g.submit(DISCHARGE_ID, '0.3')
+            s = g.state()
+            self.assertEqual((s['results'][0].get('tone'), s['last'].get('tone')), ('caution', 'caution'))
+            self.assertEqual(s['results'][1].get('tone'), None)  # the fuse is still waiting
+            g.submit('fuse', '0.4', beep='yes')
+            self.assertEqual(g.state()['results'][1].get('tone'), 'ok')
 
 
 BANNED = re.compile(r"\bsafe\b|\bsafely\b|\bsafe to touch\b|\bproves?\b|\bproven\b|\bproof\b|\bempty\b|\bharmless\b|"
@@ -373,6 +423,20 @@ class DirectRequestTests(unittest.TestCase):
             code, state = self.post(body)
             self.assertEqual(code, 409, body); self.assertEqual(state['current']['id'], DISCHARGE_ID, body)
         self.assertFalse(any(r['ok'] for r in state['results']))
+
+    def test_do_the_checks_again_by_direct_request_needs_a_new_yes(self):
+        self.ready(); self.post({'action': 'decide', 'check_id': DISCHARGE_ID, 'decision': 'CONFIRMED'})
+        self.assertEqual(self.post({'action': 'begin'})[0], 200)
+        self.post({'action': 'reading', 'step_id': DISCHARGE_ID, 'text': '0.3'})
+        code, state = self.post({'action': 'restart'})
+        self.assertEqual(code, 200); self.assertEqual(state['capacitor']['decision'], 'PENDING')
+        code, state = self.post({'action': 'reading', 'step_id': DISCHARGE_ID, 'text': '0.3'})
+        self.assertEqual(code, 409)
+        code, state = self.post({'action': 'begin'})
+        self.assertEqual(code, 409)
+        self.post({'action': 'decide', 'check_id': DISCHARGE_ID, 'decision': 'CONFIRMED'})
+        code, state = self.post({'action': 'begin'})
+        self.assertEqual((code, state['attempt'], state['current']['id']), (200, 2, DISCHARGE_ID))
 
     def test_saved_guide_for_another_photo_does_not_start_by_itself(self):
         from guide_app import make_server

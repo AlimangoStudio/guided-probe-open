@@ -119,7 +119,7 @@ class NumberedChecksTests(unittest.TestCase):
         self.assertTrue(rows['bridge']['overload']); self.assertIs(rows['bridge']['ok'], False); self.assertTrue(rows['bridge']['words'])
         self.assertEqual((rows['bulk-cap']['status'], rows['bulk-cap']['value'], rows['bulk-cap']['ok']), ('current', None, None))
         self.assertEqual(rows['output']['status'], 'waiting')
-        self.assertEqual(set(rows['fuse']), {'n', 'id', 'title', 'value', 'unit', 'overload', 'ok', 'source', 'words', 'status', 'suspect', 'shown', 'typed', 'display_unit', 'beep', 'lone_one', 'unit_source', 'differs', 'verdict_differs', 'same_as_last', 'simulated'})
+        self.assertEqual(set(rows['fuse']), {'n', 'id', 'title', 'value', 'unit', 'overload', 'ok', 'source', 'words', 'status', 'suspect', 'shown', 'typed', 'display_unit', 'beep', 'lone_one', 'unit_source', 'differs', 'verdict_differs', 'same_as_last', 'simulated', 'tone'})
 
     def test_skipped_row_and_failed_capacitor_do_not_advance(self):
         self.g.submit(DISCHARGE_ID, '12', 'V')
@@ -127,7 +127,7 @@ class NumberedChecksTests(unittest.TestCase):
         self.assertEqual((s['results'][0]['status'], s['results'][0]['ok']), ('current', False))
         self.assertEqual((s['last']['n'], s['last']['ok']), (1, False))
         self.g.submit(DISCHARGE_ID, '0.1', 'V'); self.g.skip('fuse')
-        s = self.g.state(); self.assertEqual(s['results'][1]['status'], 'skipped'); self.assertEqual(s['last'], {'n': 2, 'id': 'fuse', 'ok': None, 'words': 'SIMULATED: Skipped.'})
+        s = self.g.state(); self.assertEqual(s['results'][1]['status'], 'skipped'); self.assertEqual(s['last'], {'n': 2, 'id': 'fuse', 'ok': None, 'words': 'SIMULATED: Skipped.', 'tone': None})
 
     def test_last_result_carries_the_banner_words(self):
         self.assertIsNone(self.g.state()['last'])
@@ -337,6 +337,10 @@ class AttemptTests(unittest.TestCase):
         for key in list(self.g.proposals): self.g.decide(key, 'CONFIRMED')
         self.g.decide(DISCHARGE_ID, 'CONFIRMED'); self.g.begin()
 
+    def again(self):
+        """Do the checks again: check 1's two points get a new Yes every attempt (owner decision 2026-12-16), then Start."""
+        self.g.restart(); self.g.decide(DISCHARGE_ID, 'CONFIRMED'); self.g.begin()
+
     def run_attempt(self, override=None):
         self.g.submit(DISCHARGE_ID, '0.02')
         for key, (text, beep) in GOOD.items():
@@ -359,6 +363,9 @@ class AttemptTests(unittest.TestCase):
         cap = dict(self.g.capacitor); self.run_attempt()
         self.g.restart()
         self.assertEqual({k: (p['check'].red, p['check'].black, p['decision']) for k, p in self.g.proposals.items()}, before)
+        self.assertEqual((self.g.capacitor['red'], self.g.capacitor['black'], self.g.capacitor['decision']), (cap['red'], cap['black'], 'PENDING'))
+        self.assertEqual(self.g.state()['status'], 'CONFIRM')
+        self.g.decide(DISCHARGE_ID, 'CONFIRMED'); self.g.begin()
         self.assertEqual(self.g.capacitor, cap)
         s = self.g.state(); self.assertEqual(s['status'], 'READING'); self.assertEqual((s['current']['id'], s['current']['n']), (DISCHARGE_ID, 1))
         self.assertEqual([r['n'] for r in s['results']], [1, 2, 3, 4, 5, 6]); self.assertTrue(all(r['ok'] is None for r in s['results']))
@@ -367,15 +374,15 @@ class AttemptTests(unittest.TestCase):
         self.assertEqual(s['attempt'], 2)
 
     def test_attempts_are_in_state_current_last(self):
-        self.g.submit(DISCHARGE_ID, '0.02'); self.g.restart()  # leaves attempt 1 unfinished
-        self.run_attempt(); self.g.restart()
+        self.g.submit(DISCHARGE_ID, '0.02'); self.again()  # leaves attempt 1 unfinished
+        self.run_attempt(); self.again()
         a = self.g.state()['attempts']
         self.assertEqual([(x['attempt'], x['finished']) for x in a], [(1, False), (2, True), (3, False)])
         self.assertEqual(a[1]['results'][1]['shown'], 'beep'); self.assertEqual(len(a[2]['results']), 6)
         self.assertEqual(set(a[1]['results'][0]), set(self.g.state()['results'][0]))  # same shape as state.results
 
     def test_attempt_number_is_on_every_record_on_disk(self):
-        self.run_attempt(); self.g.restart(); self.g.submit(DISCHARGE_ID, '0.02')
+        self.run_attempt(); self.again(); self.g.submit(DISCHARGE_ID, '0.02')
         rows = [json.loads(x) for x in (Path(self.tmp.name) / 'guide-readings.jsonl').read_text(encoding='utf-8').splitlines()]
         self.assertEqual([r['execution']['attempt'] for r in rows], [1] * 6 + [2])
         side = [json.loads(x) for x in (Path(self.tmp.name) / 'guide-answers.jsonl').read_text(encoding='utf-8').splitlines()]
@@ -383,20 +390,20 @@ class AttemptTests(unittest.TestCase):
 
     def test_agreement_shows_same_as_last_time(self):
         self.run_attempt(); self.assertTrue(all(r['same_as_last'] is None for r in self.g.state()['results']))  # nothing to compare yet
-        self.g.restart(); self.run_attempt()
+        self.again(); self.run_attempt()
         rows = self.g.state()['results']
         self.assertTrue(all(r['same_as_last'] is True and not r['differs'] for r in rows))
         self.assertEqual(self.g.state()['summary']['attempt_line'], 'Attempt 2: 6 of 6 readings match attempt 1.')
         self.assertEqual(self.g.state()['summary']['differing'], [])
 
     def test_a_reading_that_changes_size_is_flagged_but_still_a_suspect_when_the_verdict_agrees(self):
-        self.run_attempt({'bridge': 'OL'}); self.g.restart(); self.run_attempt({'bridge': '5'})  # fail both times, but OL vs 5 mV... still fail
+        self.run_attempt({'bridge': 'OL'}); self.again(); self.run_attempt({'bridge': '5'})  # fail both times, but OL vs 5 mV... still fail
         r = self.rows()['bridge']
         self.assertTrue(r['differs']); self.assertFalse(r['verdict_differs']); self.assertIs(r['ok'], False)
         su = self.g.state()['summary']['suspects']; self.assertEqual([x['id'] for x in su], ['bridge'])
 
     def test_disagreeing_verdicts_flag_the_row_and_remove_the_suspect_ring(self):
-        self.run_attempt(); self.g.restart(); self.run_attempt({'bridge': 'OL'})  # passed, then failed
+        self.run_attempt(); self.again(); self.run_attempt({'bridge': 'OL'})  # passed, then failed
         r = self.rows()['bridge']; self.assertTrue(r['differs'] and r['verdict_differs']); self.assertIs(r['same_as_last'], False)
         m = self.g.state()['summary']
         self.assertEqual(m['suspects'], []); self.assertEqual([u['id'] for u in m['unsure']], ['bridge'])
@@ -407,7 +414,7 @@ class AttemptTests(unittest.TestCase):
         self.assertTrue(next(f for f in m['failed'] if f['id'] == 'bridge')['unsure'])
 
     def test_a_check_that_fails_every_time_is_a_confident_suspect(self):
-        self.run_attempt({'bridge': 'OL'}); self.g.restart(); self.run_attempt({'bridge': 'OL'})
+        self.run_attempt({'bridge': 'OL'}); self.again(); self.run_attempt({'bridge': 'OL'})
         m = self.g.state()['summary']; self.assertEqual([s['id'] for s in m['suspects']], ['bridge']); self.assertEqual(m['unsure'], [])
         self.assertIs(self.rows()['bridge']['same_as_last'], True)
 
@@ -447,7 +454,8 @@ class CameraServerTests(unittest.TestCase):
         v = self.g.save_recording(BytesIO(WEBM), len(WEBM), 34.4, 'video/webm', 2)
         self.assertEqual((v['file'], v['seconds'], v['attempt'], v['check'], v['n']), ('video-01-attempt1-check2-simulated.webm', 34, 1, 2, 1))  # the demo board is simulated
         self.assertEqual((Path(self.tmp.name) / 'videos' / v['file']).read_bytes(), WEBM)
-        self.g.restart(); v2 = self.g.save_recording(BytesIO(b'\x00\x00\x00\x18ftypmp42' + b'\x00' * 50), 62, 3, 'video/mp4;codecs=avc1'.split(';')[0], None)
+        self.g.restart(); self.g.decide(DISCHARGE_ID, 'CONFIRMED'); self.g.begin()
+        v2 = self.g.save_recording(BytesIO(b'\x00\x00\x00\x18ftypmp42' + b'\x00' * 50), 62, 3, 'video/mp4;codecs=avc1'.split(';')[0], None)
         self.assertEqual(v2['file'], 'video-02-attempt2-result-simulated.mp4')
         self.assertEqual([x['file'] for x in self.g.state()['videos']], [v['file'], v2['file']])
         self.assertEqual(self.g.state()['max_recording_mb'], 200)

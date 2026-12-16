@@ -59,6 +59,16 @@ assert.equal(vm.runInContext('bannerText({last: null, current: {n: 1}})', contex
 assert.equal(vm.runInContext('bannerText({last: {n: 1, id: "discharge", ok: true, words: "The meter read 0.3 V DC."}, current: {n: 2}})', context), 'Check 1: under 5 V. The meter read 0.3 V DC. Now check 2.');
 assert.equal(vm.runInContext('bannerText({last: {n: 1, id: "discharge", ok: false, words: "STOP."}, current: {n: 1}})', context), 'Check 1: 5 V or more. STOP.');
 assert.equal(vm.runInContext('resultText({id: "discharge", status: "done", ok: true, shown: "0.3 V"})', context), '0.3 V · under 5 V');
+// Check 1 never gets the green class: amber caution under 5 V, red STOP otherwise; other checks keep green/red.
+assert.equal(vm.runInContext('toneClass({id: "discharge", ok: true, tone: "caution"})', context), ' caution');
+assert.equal(vm.runInContext('toneClass({id: "discharge", ok: true})', context), ' caution', 'no tone from the server: same rule');
+assert.equal(vm.runInContext('toneClass({id: "discharge", ok: true, tone: "ok"})', context), ' caution', 'check 1 is never green, whatever the tone says');
+assert.equal(vm.runInContext('toneClass({id: "discharge", ok: false, tone: "stop"})', context), ' bad');
+assert.equal(vm.runInContext('toneClass({id: "fuse", ok: true, tone: "ok"})', context), ' ok');
+assert.equal(vm.runInContext('toneClass({id: "fuse", ok: null})', context), '');
+const css = fs.readFileSync(__dirname + '/guide.html', 'utf8');
+assert.match(css, /\.banner\.caution\{[^}]*#3a2c17/, 'caution banner uses the amber caution colours');
+assert.doesNotMatch(css, /\.banner\.caution\{[^}]*#5bd8c4/, 'caution banner has no green');
 
 // An action error must survive the next status poll (the poll carries no error).
 const els = new Map(), calls = [];

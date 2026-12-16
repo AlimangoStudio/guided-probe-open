@@ -119,7 +119,7 @@ class NumberedChecksTests(unittest.TestCase):
         self.assertTrue(rows['bridge']['overload']); self.assertIs(rows['bridge']['ok'], False); self.assertTrue(rows['bridge']['words'])
         self.assertEqual((rows['bulk-cap']['status'], rows['bulk-cap']['value'], rows['bulk-cap']['ok']), ('current', None, None))
         self.assertEqual(rows['output']['status'], 'waiting')
-        self.assertEqual(set(rows['fuse']), {'n', 'id', 'title', 'value', 'unit', 'overload', 'ok', 'source', 'words', 'status', 'suspect', 'shown', 'typed', 'display_unit', 'beep', 'lone_one', 'unit_source', 'differs', 'verdict_differs', 'same_as_last'})
+        self.assertEqual(set(rows['fuse']), {'n', 'id', 'title', 'value', 'unit', 'overload', 'ok', 'source', 'words', 'status', 'suspect', 'shown', 'typed', 'display_unit', 'beep', 'lone_one', 'unit_source', 'differs', 'verdict_differs', 'same_as_last', 'simulated'})
 
     def test_skipped_row_and_failed_capacitor_do_not_advance(self):
         self.g.submit(DISCHARGE_ID, '12', 'V')
@@ -127,7 +127,7 @@ class NumberedChecksTests(unittest.TestCase):
         self.assertEqual((s['results'][0]['status'], s['results'][0]['ok']), ('current', False))
         self.assertEqual((s['last']['n'], s['last']['ok']), (1, False))
         self.g.submit(DISCHARGE_ID, '0.1', 'V'); self.g.skip('fuse')
-        s = self.g.state(); self.assertEqual(s['results'][1]['status'], 'skipped'); self.assertEqual(s['last'], {'n': 2, 'ok': None, 'words': 'Skipped.'})
+        s = self.g.state(); self.assertEqual(s['results'][1]['status'], 'skipped'); self.assertEqual(s['last'], {'n': 2, 'id': 'fuse', 'ok': None, 'words': 'SIMULATED: Skipped.'})
 
     def test_last_result_carries_the_banner_words(self):
         self.assertIsNone(self.g.state()['last'])
@@ -445,10 +445,10 @@ class CameraServerTests(unittest.TestCase):
         from io import BytesIO
         self.started()
         v = self.g.save_recording(BytesIO(WEBM), len(WEBM), 34.4, 'video/webm', 2)
-        self.assertEqual((v['file'], v['seconds'], v['attempt'], v['check'], v['n']), ('video-01-attempt1-check2.webm', 34, 1, 2, 1))
+        self.assertEqual((v['file'], v['seconds'], v['attempt'], v['check'], v['n']), ('video-01-attempt1-check2-simulated.webm', 34, 1, 2, 1))  # the demo board is simulated
         self.assertEqual((Path(self.tmp.name) / 'videos' / v['file']).read_bytes(), WEBM)
         self.g.restart(); v2 = self.g.save_recording(BytesIO(b'\x00\x00\x00\x18ftypmp42' + b'\x00' * 50), 62, 3, 'video/mp4;codecs=avc1'.split(';')[0], None)
-        self.assertEqual(v2['file'], 'video-02-attempt2-result.mp4')
+        self.assertEqual(v2['file'], 'video-02-attempt2-result-simulated.mp4')
         self.assertEqual([x['file'] for x in self.g.state()['videos']], [v['file'], v2['file']])
         self.assertEqual(self.g.state()['max_recording_mb'], 200)
         self.assertEqual([p.name for p in (Path(self.tmp.name) / 'videos').iterdir() if p.suffix == '.part'], [])
@@ -495,7 +495,7 @@ class CameraServerTests(unittest.TestCase):
                 with urllib.request.urlopen(req) as r: return r.status, json.loads(r.read())
             except urllib.error.HTTPError as e:
                 d = e.read(); e.close(); return e.code, json.loads(d)
-        code, state = post(WEBM); self.assertEqual(code, 200); self.assertEqual(state['videos'][0]['file'], 'video-01-attempt1-check1.webm'); self.assertEqual(state['videos'][0]['seconds'], 12)
+        code, state = post(WEBM); self.assertEqual(code, 200); self.assertEqual(state['videos'][0]['file'], 'video-01-attempt1-check1-simulated.webm'); self.assertEqual(state['videos'][0]['seconds'], 12)
         with mock.patch('probe_guide.MAX_RECORDING_BYTES', 500):
             code, state = post(WEBM); self.assertEqual(code, 409); self.assertIn('bigger than', state['error'])
         code, _ = post(WEBM, ctype='text/plain'); self.assertEqual(code, 409)
@@ -681,7 +681,12 @@ class GuideFlowTests(unittest.TestCase):
         g = GuideSession(self.tmp.name, None); g.acknowledge_safety(); g.import_photo(draw_charger_board(), 'b.png')
         with self.assertRaises(Rejected): g.propose()
         g.add_manual('continuity', {'x': .16, 'y': .31, 'label': 'left end of the fuse'}, {'x': .27, 'y': .31, 'label': 'right end of the fuse'})
-        g.set_no_capacitor(True); g.decide('my-continuity-1', 'CONFIRMED'); g.begin()
+        # No big capacitor: check 1 stays, across the wall input (self-reported absence is not a bypass).
+        g.set_no_capacitor(True); g.decide('my-continuity-1', 'CONFIRMED')
+        with self.assertRaises(Rejected): g.begin()
+        g.move(DISCHARGE_ID, 'red', .05, .45); g.move(DISCHARGE_ID, 'black', .05, .6); g.decide(DISCHARGE_ID, 'CONFIRMED'); g.begin()
+        self.assertEqual(g.capacitor['red'].label, 'one wall input point')
+        g.submit(DISCHARGE_ID, '0.2')
         self.assertEqual(g.submit('my-continuity-1', None, None, overload=True, beep='no')['interpretation'], 'OUTSIDE_EXPECTED')
         self.assertEqual(g.status, 'SUMMARY')
 

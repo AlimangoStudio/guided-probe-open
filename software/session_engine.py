@@ -255,7 +255,8 @@ class Session:
         if self.status!='READY':raise Rejected('Typed readings start from READY')
         for s in self.steps.values():
             validate_step(s)
-            if s.power_state!='UNPOWERED' or s.plan.mode not in TYPED_MODES:raise Rejected('Manual typed mode allows unpowered checks only')
+            # SIMULATED: the photo guide's demo (drawn board, fixture answers); its records then say SIMULATED.
+            if s.power_state not in ('UNPOWERED','SIMULATED') or s.plan.mode not in TYPED_MODES:raise Rejected('Manual typed mode allows unpowered checks only')
         self.control.abort();self.typed_seq=getattr(self,'typed_seq',0)
         self.current=self.sequence.recommended
         self.status='AWAITING_TYPED_READING' if self.current else 'COMPLETE'

@@ -8,7 +8,7 @@ key the person places the markers by hand.
 """
 from pathlib import Path
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
-import argparse, json, secrets
+import argparse, hashlib, json, secrets
 
 from workstation import Rejected
 from probe_guide import GuideSession, FakeProvider, OpenAIProvider, SavedGuideProvider
@@ -20,7 +20,7 @@ MAX_ACTION = 4096
 
 def demo_guide(out):
     from demo_board import draw_charger_board
-    return GuideSession(out, FakeProvider(FIXTURE), demo_photo=draw_charger_board())
+    return GuideSession(out, FakeProvider(FIXTURE), demo_photo=draw_charger_board(), simulated=True)
 
 
 def make_server(guide, port=8766):
@@ -105,8 +105,11 @@ def make_server(guide, port=8766):
         elif a == 'consent': guide.give_consent(cmd['photo_sha256'])
         elif a == 'propose':
             guide.propose()
-            if getattr(guide.provider, 'name', '') == 'SAVED_GUIDE':
-                # A saved guide was prepared and checked by a person for this exact photo: go straight to the readings.
+            saved_for = hashlib.sha256(guide.demo_photo).hexdigest() if guide.demo_photo else None
+            if getattr(guide.provider, 'name', '') == 'SAVED_GUIDE' and saved_for == guide.photo_sha256:
+                # A saved guide was prepared and checked by a person for this exact photo (same SHA-256): confirm its markers
+                # and start. Every marker still passes the same pair and binding checks, and check 1 still needs a reading.
+                # Any other photo stays at marker confirmation.
                 from probe_guide import DISCHARGE_ID
                 if guide.capacitor['red'] and guide.capacitor['black']: guide.decide(DISCHARGE_ID, 'CONFIRMED')
                 for k in list(guide.proposals): guide.decide(k, 'CONFIRMED')
@@ -148,7 +151,7 @@ if __name__ == '__main__':
         if provider is not None and not provider.available: provider = None
         guide = GuideSession(a.output, provider)
     srv = make_server(guide, a.port)
-    print(f'Photo to probe guide: http://127.0.0.1:{srv.server_port} (' + ('SAVED GUIDE, NO NETWORK' if a.guide else 'DEMO, NO NETWORK' if a.demo else ('AI: ' + guide.provider.name if guide.provider else 'NO AI, MARKERS BY HAND')) + ')', flush=True)
+    print(f'Photo to probe guide: http://127.0.0.1:{srv.server_port} (' + ('SAVED GUIDE, NO NETWORK' if a.guide else 'SIMULATED DEMO, NO NETWORK' if a.demo else ('AI: ' + guide.provider.name if guide.provider else 'NO AI, MARKERS BY HAND')) + ')', flush=True)
     try: srv.serve_forever()
     except KeyboardInterrupt: pass
     finally: srv.server_close()

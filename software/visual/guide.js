@@ -86,11 +86,13 @@ function fmtValue(v,unit){
 function resultText(r){
   if(r.status==='skipped')return 'skipped';
   if(r.ok===null||r.ok===undefined)return r.status==='current'?'now':'waiting';
-  return (r.shown||(r.overload?'OL':fmtValue(r.value,r.unit)))+' · '+(r.ok?'OK':'Not OK');
+  return (r.shown||(r.overload?'OL':fmtValue(r.value,r.unit)))+' · '+okWord(r.id,r.ok);
 }
+// Check 1 (stored charge) never says "OK": a low reading only unlocks the next checks, it does not clear the board.
+function okWord(id,ok){return id==='discharge'?(ok?'under 5 V':'5 V or more'):(ok?'OK':'Not OK');}
 function bannerText(s){
   const l=s&&s.last;if(!l)return '';
-  const head=l.ok===null?`Check ${l.n}: skipped.`:`Check ${l.n}: ${l.ok?'OK':'Not OK'}. ${l.words}`;
+  const head=l.ok===null?`Check ${l.n}: skipped.`:`Check ${l.n}: ${okWord(l.id,l.ok)}. ${l.words}`;
   return head+(s.current&&s.current.n!==l.n?` Now check ${s.current.n}.`:'');
 }
 const UNIT_LABEL={OHM:'Ω',KOHM:'kΩ',MOHM:'MΩ',V:'V',MV:'mV'};
@@ -385,6 +387,7 @@ function activePairs(){
 function render(s){
   S=s;const msg=lastErr||s.error||'';$('error').textContent=msg;$('reading-error').textContent=msg; // an action error stays until the next action
  $('mode-note').textContent=s.mode_note;
+  show('sim-badge',!!s.simulated);if(s.simulated_note)$('sim-badge').title=s.simulated_note;
   show('safety',s.status==='SAFETY');
   $('safety-list').replaceChildren(...s.safety.map(t=>el('li',t)));
   const hasPhoto=!!s.photo;show('photo-step',s.safety_ok&&!['READING','SUMMARY'].includes(s.status));show('demo-photo',s.demo_photo);
@@ -431,12 +434,12 @@ function renderResults(s){
 }
 function renderConfirm(s){
   const cap=s.capacitor,box=$('cap-card');box.replaceChildren();
-  box.appendChild(el('h3','First: the big capacitor'));
-  if(cap.none_on_board)box.appendChild(el('p','You said this board has no big cylinder capacitor.'));
-  else if(cap.red&&cap.black){box.appendChild(el('p',`Does the RED marker sit on the ${cap.red.label} and the BLACK marker on the ${cap.black.label}?`));
+  box.appendChild(el('h3','Check 1, always first: '+(cap.title||'the DC volts left on the board')));
+  if(cap.none_on_board)box.appendChild(el('p','You said you see no big cylinder capacitor. Check 1 still measures DC volts, across the wall input, and the other checks stay locked until it reads under 5 V.'));
+  if(cap.red&&cap.black){box.appendChild(el('p',`Does the RED marker sit on the ${cap.red.label} and the BLACK marker on the ${cap.black.label}?`));
     const row=el('div',null,'row');row.append(btn(cap.decision==='CONFIRMED'?'Yes ✓':'Yes',()=>act({action:'decide',check_id:'discharge',decision:'CONFIRMED'})),btn('Move it',()=>startMove('discharge')),btn('Show',()=>{editing='discharge';render(S);}));box.appendChild(row);}
-  else{box.appendChild(el('p','Tap "Place markers", then tap the + leg (red) and the - leg (black) of the big cylinder capacitor.'));box.appendChild(btn('Place markers',()=>startMove('discharge')));}
-  const none=el('label');const cb=el('input');cb.type='checkbox';cb.checked=cap.none_on_board;cb.onchange=()=>act({action:'no_capacitor',value:cb.checked});none.append(cb,' This board has no big cylinder capacitor');box.appendChild(none);
+  else{box.appendChild(el('p',cap.none_on_board?'Tap "Place markers", then tap one wall input point (red) and the other wall input point (black), where the plug wires join the board.':'Tap "Place markers", then tap the + leg (red) and the - leg (black) of the big cylinder capacitor.'));box.appendChild(btn('Place markers',()=>startMove('discharge')));}
+  const none=el('label');const cb=el('input');cb.type='checkbox';cb.checked=cap.none_on_board;cb.onchange=()=>act({action:'no_capacitor',value:cb.checked});none.append(cb,' I see no big cylinder capacitor (check 1 then measures across the wall input)');box.appendChild(none);
   $('check-list').replaceChildren(...s.checks.map(c=>{
     const card=el('div',null,'check '+c.decision.toLowerCase()+(editing===c.id?' active':''));
     card.appendChild(el('h3',c.title));
@@ -447,7 +450,7 @@ function renderConfirm(s){
       btn(c.decision==='SKIPPED'?'Skipped':'Skip',()=>act({action:'decide',check_id:c.id,decision:'SKIPPED'}),'ghost'),btn('Show',()=>{editing=c.id;render(S);},'ghost'));
     card.appendChild(row);card.onclick=e=>{if(e.target.tagName!=='BUTTON'){editing=c.id;render(S);}};return card;}));
   $('dropped').textContent=s.dropped.length?`${s.dropped.length} suggestion(s) were removed because they needed power or were not valid.`:'';
-  const ready=s.checks.some(c=>c.decision==='CONFIRMED')&&!s.checks.some(c=>c.decision==='PENDING')&&(cap.none_on_board||cap.decision==='CONFIRMED');
+  const ready=s.checks.some(c=>c.decision==='CONFIRMED')&&!s.checks.some(c=>c.decision==='PENDING')&&cap.decision==='CONFIRMED';  // the server enforces the same rule
   $('begin').disabled=!ready;
 }
 function startMove(id){editing=id;placing='red';if(id==='manual')manualDraft={red:null,black:null};render(S);}
@@ -466,7 +469,7 @@ function renderReading(s){
   renderQuestion(s,c);
   $('skip').hidden=!c.can_skip;
   $('discharge-wait').hidden=!s.discharge_wait;
-  const l=s.last,bn=$('advance-banner');bn.textContent=bannerText(s);bn.hidden=!l;bn.className='banner'+(l?(l.ok===true?' ok':l.ok===false?' bad':''):'');
+  const l=s.last,bn=$('advance-banner');bn.textContent=bannerText(s);bn.hidden=!l;bn.className='banner'+(l?(l.ok===true?(l.id==='discharge'?'':' ok'):l.ok===false?' bad':''):'');  // check 1 under 5 V is not shown as a green pass
 }
 // A new check: unmissable. Banner is already set; bring the top of the step into view, flash the title, focus the number field.
 let unitTouched=false;

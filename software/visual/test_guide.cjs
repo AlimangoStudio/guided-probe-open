@@ -55,6 +55,10 @@ assert.equal(vm.runInContext('resultText({status: "done", ok: false, overload: t
 assert.equal(vm.runInContext('bannerText({last: {n: 1, ok: true, words: "Good."}, current: {n: 2}})', context), 'Check 1: OK. Good. Now check 2.');
 assert.equal(vm.runInContext('bannerText({last: {n: 1, ok: false, words: "Wait."}, current: {n: 1}})', context), 'Check 1: Not OK. Wait.', 'A failed capacitor check does not say "now check 2"');
 assert.equal(vm.runInContext('bannerText({last: null, current: {n: 1}})', context), '');
+// Check 1 (stored charge) never shows "OK": a low reading only unlocks the next checks.
+assert.equal(vm.runInContext('bannerText({last: {n: 1, id: "discharge", ok: true, words: "The meter read 0.3 V DC."}, current: {n: 2}})', context), 'Check 1: under 5 V. The meter read 0.3 V DC. Now check 2.');
+assert.equal(vm.runInContext('bannerText({last: {n: 1, id: "discharge", ok: false, words: "STOP."}, current: {n: 1}})', context), 'Check 1: 5 V or more. STOP.');
+assert.equal(vm.runInContext('resultText({id: "discharge", status: "done", ok: true, shown: "0.3 V"})', context), '0.3 V · under 5 V');
 
 // An action error must survive the next status poll (the poll carries no error).
 const els = new Map(), calls = [];

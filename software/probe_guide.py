@@ -9,8 +9,11 @@ Later, connected instruments can feed the same steps with source INSTRUMENT.
 
 AI output is only a suggestion. Our validator, not the model, decides what may
 be shown: unplugged checks only (continuity, resistance, diode test). The one
-voltage reading in this version is the fixed "big capacitor is empty" check,
-written here and never taken from a provider.
+voltage reading in this version is the fixed stored-charge check (DC volts left on
+the big capacitor, or across the wall input when the person sees none), written
+here and never taken from a provider. It is always check 1 and locks every other
+check until it reads under 5 V in the same attempt. A reading only says what the
+meter showed between two marked points; no text here may present it as clearance.
 """
 from __future__ import annotations
 
@@ -157,7 +160,7 @@ SAFETY_SCREEN = [
     'Unplug the charger from the wall now, and keep it unplugged for this whole session. Never plug in a charger that is open.',
     'Take out any battery if the device has one.',
     'The big cylinder capacitor can hold a dangerous charge for minutes after unplugging. Do not touch its legs or the metal under it with your fingers.',
-    'Wait at least 5 minutes. Then the first check measures the capacitor voltage, and you go on only when the meter shows less than 5 V.',
+    'Wait at least 5 minutes. Check 1 always measures the DC volts left on the big capacitor (or across the wall input if you see no big capacitor). The other checks stay locked until it reads under 5 V. A low reading does not prove the board is safe: keep your fingers off the metal.',
     'Hold the probes by their plastic handles only, and keep your fingers behind the finger guards.',
 ]
 
@@ -167,12 +170,67 @@ RECORDING_TYPES = {'video/webm': '.webm', 'video/mp4': '.mp4'}
 LONE_ONE = re.compile(r'\s*-?1\s*[.,]?\s*')  # a bare 1 (or 1. / 1 . / -1): over the limit, or the number one?
 
 DISCHARGE = {
-    'title': 'Measure the big capacitor to check it is empty',
+    'title': 'Measure the DC volts left on the big capacitor',
     'part': 'the big capacitor',
-    'why': 'You do not empty the capacitor yourself: it drains on its own once the board is unplugged, and this measurement proves it has, so the board is safe to touch.',
-    'pass': 'Good: the capacitor is empty enough. You can go on to the checks.',
-    'fail': 'STOP. The capacitor still holds a charge. Do not touch the board. Leave it unplugged for 10 more minutes, then measure again: it drains by itself. Never short its legs with a screwdriver or a wire.',
+    'why': 'The big capacitor can keep a charge after unplugging, so this DC volts reading shows how much voltage is left between the two points you marked.',
+    'labels': ('+ leg of the big capacitor', '- leg of the big capacitor'),
+    # The person says there is no big cylinder capacitor. That is self-reported, so check 1 stays: same reading, same rule.
+    'none_title': 'Measure the DC volts left across the wall input',
+    'none_part': 'the wall input',
+    'none_why': 'A charger can keep a charge in parts you cannot see, so this DC volts reading shows how much voltage is left across the wall input points you marked.',
+    'none_labels': ('one wall input point', 'the other wall input point'),
+    'instruction': 'Measure DC volts between the two points you marked.',
+    # {v} is the number the person typed. This says what was measured and where, never that the board is clear.
+    'pass': 'The meter read {v} V DC between the two points you marked. This does not prove the board is safe. Keep your fingers off the metal.',
+    'fail': 'STOP. The meter shows a charge is still there. Do not touch the board. Leave it unplugged for 10 more minutes, then measure again: it drains by itself. Never short its legs with a screwdriver or a wire.',
 }
+STORED_CHARGE_LIMIT_V = 5.0
+LOCKED_WORDS = 'Check 1 (the DC volts left on the board) must read under 5 V in this attempt first. The other checks stay locked until then.'
+SIMULATED_WORDS = 'SIMULATED DEMO: drawn board and fixed answers, not a real measurement.'
+
+# Words a provider may not use: they would read as electrical clearance. Such a suggestion is dropped.
+CLEARANCE_TEXT = re.compile(r'\bsafe(?:ly)?\b|\bprove[sn]?\b|\bproof\b|\bempty\b|\bharmless\b|\bno charge\b|\bdischarged\b|'
+                            r'\bcleared\b|\bok to touch\b|\byou can go on\b', re.I)
+
+# The red and black points must be two different spots, measured in pixels of the stored photo (the oriented original
+# the markers belong to), never in the 0-1 view box: a zoomed or resized view cannot make close points look far apart.
+# Rule: at least 1% of the photo diagonal and never under 12 px. Why: two probe tips need two separate metal points; on a
+# phone photo of a hand-sized board 1% of the diagonal is well under one through-hole pin spacing, so real pairs pass,
+# while a double tap or a slipped drag lands inside it. The 12 px floor covers small photos, where 1% is only a few
+# pixels. This is input checking only: it never shows the points are on the right spots.
+MIN_PAIR_FRACTION = 0.01
+MIN_PAIR_PIXELS = 12
+
+
+def min_pair_pixels(width, height):
+    return max(MIN_PAIR_PIXELS, MIN_PAIR_FRACTION * math.hypot(width, height))
+
+
+def pair_problem(red, black, size):
+    """None when the red/black pair passes input checking, else plain words saying what is wrong.
+    size: (width, height) of the stored photo in pixels; None only for a check validated without a photo."""
+    if red is None or black is None:
+        return 'Place both the red and the black marker first.'
+    for m in (red, black):
+        for v in (m.x, m.y):
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or not 0 <= v <= 1:
+                return 'A marker is outside the photo. Place it again.'
+    if size is None:
+        return 'Red and black markers are on the same spot' if math.hypot(red.x - black.x, red.y - black.y) < 0.005 else None
+    w, h = size
+    if isinstance(w, bool) or isinstance(h, bool) or not isinstance(w, int) or not isinstance(h, int) or w <= 0 or h <= 0:
+        return 'The photo size is not known. Take or choose the photo again.'
+    gap, need = math.hypot((red.x - black.x) * w, (red.y - black.y) * h), min_pair_pixels(w, h)
+    if gap < need:
+        return (f'The red and black markers are too close together ({gap:.0f} pixels apart on the photo, at least {need:.0f} needed). '
+                'Put them on two different metal points.')
+    return None
+
+
+def require_pair(red, black, size):
+    problem = pair_problem(red, black, size)
+    if problem:
+        raise Rejected(problem)
 
 FORBIDDEN_TEXT = re.compile(
     r'\b(plug(?:ged)?\s+(?:it\s+|the\s+\w+\s+)?(?:back\s+)?in(?:to)?|power(?:ed)?\s+(?:it\s+)?(?:on|up)|switch(?:ed)?\s+(?:it\s+)?on|'
@@ -315,7 +373,7 @@ CHECK_FIELDS = {'id', 'title', 'part', 'why', 'meter_setup', 'red', 'black', 'ex
                 'power_state', 'confidence', 'if_pass', 'if_fail', 'repair', 'part_marker'}
 
 
-def validate_check(raw, *, source='AI_SUGGESTION'):
+def validate_check(raw, *, source='AI_SUGGESTION', size=None):
     """Return a Check, or raise Rejected (PoweredCheck for anything needing power)."""
     if not isinstance(raw, dict):
         raise Rejected('Check must be an object')
@@ -335,6 +393,8 @@ def validate_check(raw, *, source='AI_SUGGESTION'):
         texts['part_marker'] = raw['part_marker']['label']
     if any(FORBIDDEN_TEXT.search(t) for t in texts.values()) or FORBIDDEN_TEXT.search(str(raw.get('why', ''))):
         raise PoweredCheck('Suggestion mentions power, mains or a powered measurement')
+    if any(CLEARANCE_TEXT.search(t) for t in texts.values()) or CLEARANCE_TEXT.search(str(raw.get('why', ''))):
+        raise Rejected('Suggestion uses clearance words that no reading can back up')
     if not isinstance(raw['id'], str) or not ID_RE.match(raw['id']) or raw['id'] == DISCHARGE_ID:
         raise Rejected('Invalid check id')
     validate_why(raw['why'])
@@ -347,8 +407,7 @@ def validate_check(raw, *, source='AI_SUGGESTION'):
         raise Rejected('Leads must go in VΩ (red) and COM (black)')
     kind = setup['dial']
     red, black = _marker(raw, 'red'), _marker(raw, 'black')
-    if math.hypot(red.x - black.x, red.y - black.y) < 0.005:
-        raise Rejected('Red and black markers are on the same spot')
+    require_pair(red, black, size)
     exp = raw['expected']
     if not isinstance(exp, dict) or set(exp) != {'min', 'max', 'unit', 'ol_is_pass'}:
         raise Rejected('expected must have min, max, unit and ol_is_pass')
@@ -370,8 +429,10 @@ def validate_check(raw, *, source='AI_SUGGESTION'):
                  None if conf is None else float(conf), texts['if_pass'], texts['if_fail'], raw['repair'], part_marker, source)
 
 
-def validate_response(raw, *, source='AI_SUGGESTION'):
-    """Validate a whole provider answer. Returns (checks, dropped, capacitor_markers)."""
+def validate_response(raw, *, source='AI_SUGGESTION', size=None):
+    """Validate a whole provider answer. Returns (checks, dropped, capacitor_markers).
+    size: (width, height) of the stored photo; marker pairs are checked in its pixels. A capacitor pair that fails
+    is not offered at all (the person places check 1 by hand)."""
     if not isinstance(raw, dict) or set(raw) != {'checks', 'bulk_capacitor'}:
         raise Rejected('Answer must have exactly checks and bulk_capacitor')
     rows = raw['checks']
@@ -383,7 +444,7 @@ def validate_response(raw, *, source='AI_SUGGESTION'):
     for row in rows:
         ident = row.get('id') if isinstance(row, dict) else None
         try:
-            c = validate_check(row, source=source)
+            c = validate_check(row, source=source, size=size)
             if c.id in seen:
                 raise Rejected('Duplicate check id')
             seen.add(c.id); checks.append(c)
@@ -397,6 +458,9 @@ def validate_response(raw, *, source='AI_SUGGESTION'):
         if not isinstance(cap, dict) or set(cap) != {'red', 'black'}:
             raise Rejected('bulk_capacitor must have red and black')
         capacitor = {'red': _marker(cap, 'red'), 'black': _marker(cap, 'black')}
+        problem = pair_problem(capacitor['red'], capacitor['black'], size)
+        if problem:
+            dropped.append({'id': DISCHARGE_ID, 'reason': 'INVALID', 'detail': problem}); capacitor = None
     return checks, dropped, capacitor
 
 
@@ -593,9 +657,12 @@ CLOSING = 'Do not plug the charger in with the case open to test it. After any r
 class GuideSession:
     """Safety -> photo -> consent -> proposals -> confirm markers -> typed readings -> summary."""
 
-    def __init__(self, out_dir, provider=None, *, demo_photo=None, context=None):
+    def __init__(self, out_dir, provider=None, *, demo_photo=None, context=None, simulated=False):
         self.out = Path(out_dir); self.out.mkdir(parents=True, exist_ok=True)
         self.provider = provider; self.demo_photo = demo_photo; self.context = dict(context or {})
+        # Fixed for the life of this object: nothing (restart, new photo, retype) can turn a demo into a real session or
+        # drop the label. Fixture answers are always simulated; a saved guide for a real board photo is not.
+        self._simulated = bool(simulated) or getattr(provider, 'name', None) == 'FAKE_FIXTURE'
         self.lock = threading.RLock()
         self.safety_ok = False
         self._reset_photo(); self.photo_path = None; self.view = None; self.manifest = None
@@ -604,7 +671,7 @@ class GuideSession:
     # -- photo binding
     def _reset_photo(self):
         self.consent_for = None; self.proposals = OrderedDict(); self.dropped = []; self.session = None
-        self.capacitor = {'red': None, 'black': None, 'decision': 'PENDING', 'source': None}
+        self.capacitor = {'red': None, 'black': None, 'decision': 'PENDING', 'source': None, 'bound': None}
         self.no_capacitor = False; self.verdicts = {}; self.discharge_wait = False; self.proposing = False
         self.order = []; self.last = None; self.pending = None; self.answers = {}; self.attempt_no = 1; self.attempts = []; self.videos = []
 
@@ -629,6 +696,17 @@ class GuideSession:
     def photo_sha256(self):
         return self.manifest['original_sha256'] if self.manifest else None
 
+    @property
+    def simulated(self):
+        return self._simulated
+
+    def _size(self):
+        return (self.view.width, self.view.height) if self.view is not None else None
+
+    def _binding(self, red, black):
+        """What a Yes is bound to: this photo and these exact marker coordinates."""
+        return (self.photo_sha256, red.x, red.y, black.x, black.y)
+
     def give_consent(self, photo_sha256):
         with self.lock:
             if not self.manifest or photo_sha256 != self.photo_sha256:
@@ -647,11 +725,11 @@ class GuideSession:
                 raise Rejected('Checks already started')
             if self.proposing:
                 raise Rejected('Already waiting for suggestions')
-            digest, image = self.photo_sha256, self.view.png
+            digest, image, size = self.photo_sha256, self.view.png, self._size()
             self.proposing = True; self.error = None
         try:
             raw = self.provider.propose_checks(image, dict(self.context))  # outside the lock: may be slow
-            checks, dropped, capacitor = validate_response(raw, source=getattr(self.provider, 'name', 'AI_SUGGESTION'))
+            checks, dropped, capacitor = validate_response(raw, source=getattr(self.provider, 'name', 'AI_SUGGESTION'), size=size)
         except Rejected as exc:
             with self.lock:
                 self.proposing = False
@@ -664,8 +742,10 @@ class GuideSession:
             for c in checks:
                 self.proposals[c.id] = {'check': c, 'decision': 'PENDING'}
             self.dropped = dropped
-            if capacitor and self.capacitor['decision'] == 'PENDING':
-                self.capacitor.update(red=capacitor['red'], black=capacitor['black'], source=getattr(self.provider, 'name', 'AI_SUGGESTION'))
+            cap = self.capacitor
+            if capacitor and not self.no_capacitor and (cap['red'], cap['black']) != (capacitor['red'], capacitor['black']):
+                cap.update(red=capacitor['red'], black=capacitor['black'], source=getattr(self.provider, 'name', 'AI_SUGGESTION'),
+                           decision='PENDING', bound=None)  # other markers: the earlier Yes no longer applies
             self.status = 'CONFIRM'
             return checks
 
@@ -685,7 +765,7 @@ class GuideSession:
                    'red': red, 'black': black, 'expected': dict(t['expected']), 'expected_text': t['expected_text'],
                    'power_state': 'unplugged', 'confidence': None, 'if_pass': t['if_pass'], 'if_fail': t['if_fail'], 'repair': t['repair'],
                    'part_marker': None}
-            c = validate_check(raw, source='PLACED_BY_USER')
+            c = validate_check(raw, source='PLACED_BY_USER', size=self._size())
             self.proposals[c.id] = {'check': c, 'decision': 'PENDING'}
             self.status = 'CONFIRM'
             return c
@@ -703,9 +783,10 @@ class GuideSession:
                 raise Rejected('Choose the red or black marker')
             if check_id == DISCHARGE_ID:
                 old = self.capacitor[which]
-                label = old.label if old else ('+ leg of the big capacitor' if which == 'red' else '- leg of the big capacitor')
+                labels = DISCHARGE['none_labels' if self.no_capacitor else 'labels']
+                label = old.label if old else labels[0 if which == 'red' else 1]
                 self.capacitor[which] = _marker({'m': {'x': x, 'y': y, 'label': label}}, 'm')
-                self.capacitor['decision'] = 'PENDING'
+                self.capacitor['decision'] = 'PENDING'; self.capacitor['bound'] = None
                 self.capacitor['source'] = self.capacitor['source'] or 'PLACED_BY_USER'
                 return
             p = self.proposals.get(check_id)
@@ -713,7 +794,7 @@ class GuideSession:
                 raise Rejected('Unknown check')
             old = getattr(p['check'], which)
             m = _marker({'m': {'x': x, 'y': y, 'label': old.label}}, 'm')
-            p['check'] = replace(p['check'], **{which: m}); p['decision'] = 'PENDING'
+            p['check'] = replace(p['check'], **{which: m}); p['decision'] = 'PENDING'; p['bound'] = None
 
     def decide(self, check_id, decision):
         with self.lock:
@@ -721,20 +802,28 @@ class GuideSession:
             if decision not in ('CONFIRMED', 'SKIPPED'):
                 raise Rejected('Answer yes or skip')
             if check_id == DISCHARGE_ID:
-                if decision == 'CONFIRMED' and not (self.capacitor['red'] and self.capacitor['black']):
-                    raise Rejected('Place both capacitor markers first')
                 if decision == 'SKIPPED':
-                    raise Rejected('The capacitor check cannot be skipped; say the board has no big capacitor instead')
-                self.capacitor['decision'] = decision
+                    raise Rejected('Check 1 cannot be skipped. If you see no big capacitor, tick that box and mark the two wall input points instead.')
+                cap = self.capacitor
+                require_pair(cap['red'], cap['black'], self._size())
+                cap['decision'] = decision; cap['bound'] = self._binding(cap['red'], cap['black'])
                 return
             if check_id not in self.proposals:
                 raise Rejected('Unknown check')
-            self.proposals[check_id]['decision'] = decision
+            p = self.proposals[check_id]
+            if decision == 'CONFIRMED':
+                require_pair(p['check'].red, p['check'].black, self._size())
+            p['decision'] = decision; p['bound'] = self._binding(p['check'].red, p['check'].black) if decision == 'CONFIRMED' else None
 
     def set_no_capacitor(self, value):
+        """The person says there is (or is not) a big cylinder capacitor. That is self-reported, so it never removes
+        check 1: it only moves its two points to the wall input. The old points and any Yes are dropped."""
         with self.lock:
             self._require_editing()
-            self.no_capacitor = bool(value)
+            value = value is True
+            if value != self.no_capacitor:
+                self.no_capacitor = value
+                self.capacitor.update(red=None, black=None, decision='PENDING', source=None, bound=None)
 
     # -- reading
     def _point(self, m, source, confidence):
@@ -751,32 +840,66 @@ class GuideSession:
             confirmed = [p['check'] for p in self.proposals.values() if p['decision'] == 'CONFIRMED']
             if not confirmed:
                 raise Rejected('Confirm at least one check')
-            if not self.no_capacitor and self.capacitor['decision'] != 'CONFIRMED':
-                raise Rejected('Confirm the big capacitor markers first (or say the board has none)')
             self.attempt_no = 1; self.attempts = []
             self._start_attempt()
 
+    def _check_gates(self):
+        """The one gate before any attempt starts (begin, do the checks again, start over). Runs on whatever state this
+        object holds, so a changed or restored state gets no pass. A failing Yes goes back to PENDING."""
+        if self.manifest is None or self.view is None or self.photo_path is None:
+            raise Rejected('Take or choose a photo first')
+        if self.context.get('device_input', 'unplugged') != 'unplugged':
+            raise Rejected('The device input is not marked as unplugged. The checks stay locked: unplug it and start again.')
+        size, cap = self._size(), self.capacitor
+        rows = [('check 1', cap)] + [(k, p) for k, p in self.proposals.items() if p['decision'] == 'CONFIRMED']
+        for name, item in rows:
+            red, black = (cap['red'], cap['black']) if item is cap else (item['check'].red, item['check'].black)
+            problem = None if item is not cap or cap['decision'] == 'CONFIRMED' else 'Place and confirm the two points for check 1 first.'
+            problem = problem or pair_problem(red, black, size)
+            if problem is None and item.get('bound') != self._binding(red, black):
+                problem = 'The photo or the markers changed after you said Yes. Look at the markers again and confirm them.'
+            if problem:
+                item['decision'] = 'PENDING'; item['bound'] = None
+                raise Rejected(f'{problem} ({name})' if item is not cap else problem)
+        if not any(p['decision'] == 'CONFIRMED' for p in self.proposals.values()):
+            raise Rejected('Confirm at least one check')
+
+    def _charge_words(self):
+        none = self.no_capacitor
+        return {'title': DISCHARGE['none_title' if none else 'title'], 'part': DISCHARGE['none_part' if none else 'part'],
+                'why': DISCHARGE['none_why' if none else 'why']}
+
+    def _charge_passed(self):
+        """True only when check 1 of THIS attempt has a typed reading under the limit. Missing, OL, over the limit or
+        retyped all count as not passed (fail closed)."""
+        if self.session is None:
+            return False
+        res = self.session.sequence.results.get(DISCHARGE_ID)
+        return bool(res) and res['interpretation'] == 'WITHIN_EXPECTED' and (self.verdicts.get(DISCHARGE_ID) or {}).get('ok') is True
+
+    def _sim(self, words):
+        return f'SIMULATED: {words}' if self.simulated else words
+
     def _start_attempt(self):
-        """Build a fresh session over the confirmed checks (same photo, guide and markers). The capacitor check always comes first."""
+        """Build a fresh session over the confirmed checks (same photo, guide and markers). The stored-charge check is
+        always check 1 and every other check requires it, in every attempt."""
         from session_engine import Session, Step, HandHeldMeter
         with self.lock:
+            self._check_gates()
             confirmed = [p['check'] for p in self.proposals.values() if p['decision'] == 'CONFIRMED']
             sha, w, h = self.photo_sha256, self.view.width, self.view.height
-            steps = []
-            if not self.no_capacitor:
-                cap = self.capacitor
-                plan = ProbePlan('PHOTO/' + DISCHARGE_ID, sha, self._point(cap['red'], cap['source'], None),
-                                 self._point(cap['black'], cap['source'], None), 'VOLT:DC', -5.0, 5.0, 'V')
-                steps.append(Step(DISCHARGE_ID, plan, DISCHARGE['why'], DISCHARGE['title'], 'UNPOWERED',
-                                  instruction='Measure DC volts across the big capacitor legs.'))
+            sim = self.simulated; power = 'SIMULATED' if sim else 'UNPOWERED'
+            cap = self.capacitor; words = self._charge_words()
+            plan = ProbePlan('PHOTO/' + DISCHARGE_ID, sha, self._point(cap['red'], cap['source'], None),
+                             self._point(cap['black'], cap['source'], None), 'VOLT:DC', -STORED_CHARGE_LIMIT_V, STORED_CHARGE_LIMIT_V, 'V', sim)
+            steps = [Step(DISCHARGE_ID, plan, words['why'], words['title'], power, instruction=DISCHARGE['instruction'])]
             for c in confirmed:
                 lo, hi = c.base_range(); mode = KINDS[c.kind]['mode']
                 unit = 'V' if mode == 'DIOD' else 'OHM'
                 plan = ProbePlan('PHOTO/' + c.id, sha, self._point(c.red, c.source, c.confidence),
-                                 self._point(c.black, c.source, c.confidence), mode, lo, hi, unit)
-                steps.append(Step(c.id, plan, c.why, c.title, 'UNPOWERED', instruction=c.expected_text or expected_words(c),
-                                  details=f'Source: {c.source}.', requires=(DISCHARGE_ID,) if not self.no_capacitor else (),
-                                  overload_within=c.ol_is_pass))
+                                 self._point(c.black, c.source, c.confidence), mode, lo, hi, unit, sim)
+                steps.append(Step(c.id, plan, c.why, c.title, power, instruction=c.expected_text or expected_words(c),
+                                  details=f'Source: {c.source}.', requires=(DISCHARGE_ID,), overload_within=c.ol_is_pass))
             session = Session(steps, self.photo_path, w, h, HandHeldMeter(), self.out / 'guide-readings.jsonl')
             session.attempt = self.attempt_no
             session.begin_typed()
@@ -801,7 +924,8 @@ class GuideSession:
             if not isinstance(seconds, (int, float)) or isinstance(seconds, bool) or not 0 <= seconds < 24 * 3600:
                 raise Rejected('Unknown recording length')
             k = len(self.videos) + 1
-            name = f"video-{k:02d}-attempt{self.attempt_no}-{'check' + str(check_n) if check_n else 'result'}{RECORDING_TYPES[mime]}"
+            name = (f"video-{k:02d}-attempt{self.attempt_no}-{'check' + str(check_n) if check_n else 'result'}"
+                    f"{'-simulated' if self.simulated else ''}{RECORDING_TYPES[mime]}")
             folder = (self.out / 'videos'); folder.mkdir(parents=True, exist_ok=True)
             part = folder / (name + '.part'); got = 0
             try:
@@ -816,14 +940,22 @@ class GuideSession:
                 part.replace(folder / name)
             finally:
                 part.unlink(missing_ok=True)
-            self.videos.append({'n': k, 'file': name, 'attempt': self.attempt_no, 'check': check_n, 'seconds': int(seconds)})
+            self.videos.append({'n': k, 'file': name, 'attempt': self.attempt_no, 'check': check_n, 'seconds': int(seconds), 'simulated': self.simulated})
             return self.videos[-1]
 
     def restart(self):
-        """Do the checks again: keep the photo, guide and markers, start the next attempt at check 1."""
+        """Do the checks again: keep the photo, guide and markers, start the next attempt at check 1 (the stored-charge
+        reading is needed again). The same gate as begin() runs first; if it fails, the readings stop and the person
+        is back at the markers, and nothing of this attempt is carried over."""
         with self.lock:
             if self.session is None or self.status not in ('READING', 'SUMMARY'):
                 raise Rejected('There is nothing to do again yet')
+            try:
+                self._check_gates()
+            except Rejected:
+                self.session = None; self.status = 'CONFIRM'; self.pending = None; self.last = None; self.verdicts = {}
+                self.answers = {}; self.order = []; self.discharge_wait = False
+                raise
             self.attempts.append({'attempt': self.attempt_no, 'results': self.results(), 'finished': self.status == 'SUMMARY'})
             self.attempt_no += 1
             self._start_attempt()
@@ -841,6 +973,10 @@ class GuideSession:
                 raise Rejected('No check is waiting for a reading')
             if step_id != self.session.current:
                 raise Rejected('Type the result for the current check')
+            if step_id != DISCHARGE_ID and not self._charge_passed():
+                raise Rejected(LOCKED_WORDS)
+            if step_id == DISCHARGE_ID and unit not in (None, 'V'):
+                raise Rejected('For check 1 type the number as volts, the way the 600 V range shows it. Do not change the unit.')
             if not overload and (not isinstance(text, str) or not (re.fullmatch(r'\s*-?(?:\d+(?:[.,]\d*)?|[.,]\d+)\s*', text) or LONE_ONE.fullmatch(text))):
                 raise Rejected('Type the number shown on the meter, for example 0.62')
             kind = self._kind(step_id)
@@ -910,9 +1046,11 @@ class GuideSession:
         self.answers[step_id] = {'typed': 'OL' if overload else text, 'display_unit': None if (overload or kind == 'continuity') else unit,
                                  'unit_source': unit_source, 'lone_one': p['one'], 'beep': None if kind != 'continuity' else p['beep'] == 'yes'}
         with open(self.out / 'guide-answers.jsonl', 'a', encoding='utf-8') as fh:
-            fh.write(json.dumps({'attempt': self.attempt_no, 'step': step_id, 'kind': kind, 'position': self._position(step_id)} | self.answers[step_id]) + '\n')
+            fh.write(json.dumps({'attempt': self.attempt_no, 'step': step_id, 'kind': kind, 'position': self._position(step_id),
+                                 'simulated': self.simulated} | self.answers[step_id]) + '\n')
         if step_id == DISCHARGE_ID:
-            self.verdicts[step_id] = {'ok': ok, 'words': DISCHARGE['pass'] if ok else DISCHARGE['fail']}
+            ok = ok and not overload and value is not None and abs(value) < STORED_CHARGE_LIMIT_V  # belt and braces: fail closed
+            self.verdicts[step_id] = {'ok': ok, 'words': self._sim(DISCHARGE['pass'].format(v=text) if ok else DISCHARGE['fail'])}
             if not ok:
                 self.discharge_wait = True
                 self.session.retype(DISCHARGE_ID)  # nothing else unlocks until it reads under 5 V
@@ -920,8 +1058,8 @@ class GuideSession:
                 self.discharge_wait = False
         else:
             c = self.proposals[step_id]['check']
-            self.verdicts[step_id] = {'ok': ok, 'words': c.if_pass if ok else c.if_fail}
-        self.last = {'n': self.step_number(step_id), 'ok': ok, 'words': self.verdicts[step_id]['words']}
+            self.verdicts[step_id] = {'ok': ok, 'words': self._sim(c.if_pass if ok else c.if_fail)}
+        self.last = {'n': self.step_number(step_id), 'id': step_id, 'ok': ok, 'words': self.verdicts[step_id]['words']}
         if self.session.status == 'COMPLETE':
             self.status = 'SUMMARY'
         return entry
@@ -930,15 +1068,19 @@ class GuideSession:
         with self.lock:
             if self.session is None:
                 raise Rejected('No checks started')
+            if step_id != DISCHARGE_ID and not self._charge_passed():
+                raise Rejected(LOCKED_WORDS)
             self.session.retype(step_id); self.verdicts.pop(step_id, None); self.answers.pop(step_id, None); self.pending = None; self.last = None; self.status = 'READING'
 
     def skip(self, step_id):
         with self.lock:
             if self.session is None or step_id == DISCHARGE_ID:
-                raise Rejected('The capacitor check cannot be skipped')
+                raise Rejected('Check 1 cannot be skipped')
+            if not self._charge_passed():
+                raise Rejected(LOCKED_WORDS)
             self.pending = None
-            self.session.skip_typed(step_id); self.verdicts[step_id] = {'ok': None, 'words': 'Skipped.'}
-            self.last = {'n': self.step_number(step_id), 'ok': None, 'words': 'Skipped.'}
+            self.session.skip_typed(step_id); self.verdicts[step_id] = {'ok': None, 'words': self._sim('Skipped.')}
+            self.last = {'n': self.step_number(step_id), 'id': step_id, 'ok': None, 'words': self.verdicts[step_id]['words']}
             if self.session.status == 'COMPLETE':
                 self.status = 'SUMMARY'
 
@@ -993,7 +1135,9 @@ class GuideSession:
                 headline = 'All the basic checks passed.'
                 advice = ('The fault is somewhere these simple checks cannot reach, for example the control chip or a part that only fails '
                           'when powered. This needs more than a basic repair: ask a repair shop or someone with test equipment.')
-            return {'headline': headline, 'suspects': suspects, 'unsure': unsure, 'differing': differing, 'attempt_line': attempt_line, 'pointer': suspect_words(suspects, unsure), 'failed': failed, 'passed': passed, 'skipped': skipped, 'advice': advice, 'closing': CLOSING,
+            if self.simulated:
+                headline = 'SIMULATED DEMO, not a real board. ' + headline
+            return {'simulated': self.simulated, 'headline': headline, 'suspects': suspects, 'unsure': unsure, 'differing': differing, 'attempt_line': attempt_line, 'pointer': suspect_words(suspects, unsure), 'failed': failed, 'passed': passed, 'skipped': skipped, 'advice': advice, 'closing': CLOSING,
                     'records': 'guide-readings.jsonl', 'reading_source': 'TYPED_BY_USER'}
 
     # -- view
@@ -1003,10 +1147,11 @@ class GuideSession:
         key = self.session.current
         if key == DISCHARGE_ID:
             words = meter_words('dc_volts'); more = meter_step_data('dc_volts')
-            return {'id': key, 'kind': 'dc_volts', 'title': DISCHARGE['title'], 'part': DISCHARGE['part'], 'why': DISCHARGE['why'],
+            cw = self._charge_words()
+            return {'id': key, 'kind': 'dc_volts', 'title': cw['title'], 'part': cw['part'], 'why': cw['why'],
                     'red': asdict(self.capacitor['red']), 'black': asdict(self.capacitor['black']), 'meter_guide': words,
-                    'expected_words': 'Less than 5 V (a minus sign in front is fine). If it shows more, touch nothing, wait 10 minutes and measure again: it drains by itself.',
-                    'units': ['V', 'MV'], 'can_skip': False, 'unit_fixed': unit_fixed('dc_volts', self._position(key))} | more | self.numbering(key)
+                    'expected_words': 'Less than 5 V (a minus sign in front is fine). If it shows more, touch nothing, wait 10 minutes and measure again: it drains by itself. Under 5 V only unlocks the next checks; it does not prove the board is safe.',
+                    'units': ['V'], 'can_skip': False, 'unit_fixed': unit_fixed('dc_volts', self._position(key))} | more | self.numbering(key)
         c = self.proposals[key]['check']
         return c.public() | {'units': list(KINDS[c.kind]['units']) if c.kind != 'continuity' else ['OHM'], 'can_skip': True, 'unit_fixed': unit_fixed(c.kind, self._position(key))} | self.numbering(key)
 
@@ -1019,7 +1164,7 @@ class GuideSession:
 
     def _step_points(self, key):
         if key == DISCHARGE_ID:
-            return DISCHARGE['title'], self.capacitor['red'], self.capacitor['black']
+            return self._charge_words()['title'], self.capacitor['red'], self.capacitor['black']
         c = self.proposals[key]['check']
         return c.title, c.red, c.black
 
@@ -1034,7 +1179,8 @@ class GuideSession:
             v = self.verdicts.get(key); h = latest.get(key)
             row = {'n': i + 1, 'id': key, 'title': self._step_points(key)[0], 'value': None, 'unit': None, 'overload': False,
                    'ok': None, 'source': None, 'words': None, 'suspect': None, 'shown': None, 'typed': None, 'display_unit': None, 'beep': None, 'lone_one': None, 'unit_source': None,
-                   'differs': False, 'verdict_differs': False, 'same_as_last': None, 'status': 'current' if key == cur else 'waiting'}
+                   'differs': False, 'verdict_differs': False, 'same_as_last': None, 'status': 'current' if key == cur else 'waiting',
+                   'simulated': self.simulated}
             if v is not None and v['ok'] is None:
                 row['status'] = 'skipped'; row['words'] = v['words']
             elif v is not None and h is not None:
@@ -1105,6 +1251,7 @@ class GuideSession:
             cap = self.capacitor
             history = list(self.session.history) if self.session else []
             return {'status': self.status, 'error': self.error, 'safety': SAFETY_SCREEN, 'safety_ok': self.safety_ok,
+                    'simulated': self.simulated, 'simulated_note': SIMULATED_WORDS if self.simulated else None,
                     'mode': 'MANUAL', 'mode_note': 'Manual mode: you read the meter and type the result. Later the same steps can be read automatically from connected instruments.',
                     'photo': self.manifest and {'sha256': self.photo_sha256, 'width': self.view.width, 'height': self.view.height,
                                                 'source': self.manifest.get('capture_source', 'FILE_UPLOAD')},
@@ -1114,6 +1261,7 @@ class GuideSession:
                     'checks': checks, 'dropped': self.dropped, 'max_checks': MAX_CHECKS,
                     'capacitor': {'red': cap['red'] and asdict(cap['red']), 'black': cap['black'] and asdict(cap['black']),
                                   'decision': cap['decision'], 'source': cap['source'], 'none_on_board': self.no_capacitor,
+                                  'title': self._charge_words()['title'], 'labels': list(DISCHARGE['none_labels' if self.no_capacitor else 'labels']),
                                   'verdict': self.verdicts.get(DISCHARGE_ID)},
                     'discharge_wait': self.discharge_wait, 'current': self.current_step(), 'history': history,
                     'videos': list(self.videos), 'max_recording_mb': MAX_RECORDING_BYTES // 2**20, 'attempt': self.attempt_no, 'attempts': self.attempts_view(), 'results': self.results(), 'overview': self.overview(), 'last': self.last, 'question': self._question(),

@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="session-token" content="__TOKEN__"><title>Guided Probe: photo to probe guide</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101820;color:#e6eef3;font:16px/1.45 system-ui}header{padding:14px 22px;background:#152533;border-bottom:1px solid #304552;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 10px}h3{font-size:16px;margin:0 0 6px}
-.badge{color:#ffcd67;background:#45371e;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:600}main{max-width:1500px;margin:auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:16px;padding:16px 22px;align-items:start}.col{display:grid;gap:16px;min-width:0}
+.badge.sim{color:#fff;background:#6a1b9a}.badge{color:#ffcd67;background:#45371e;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:600}main{max-width:1500px;margin:auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:16px;padding:16px 22px;align-items:start}.col{display:grid;gap:16px;min-width:0}
 .card{background:#152533;border:1px solid #304552;border-radius:10px;padding:16px;min-width:0}.card[hidden],[hidden]{display:none!important}.muted{color:#a7bdc9}.warn{border-left:4px solid #ffb74d;background:#3a2c17}.danger{border-left:4px solid #ef5350;background:#3b1c1f;padding:10px 12px;border-radius:6px}
 button{padding:11px 16px;border:0;border-radius:7px;font:inherit;font-weight:600;cursor:pointer;background:#5bd8c4;color:#092923;min-height:44px}button.ghost{background:#243b49;color:#e6eef3;border:1px solid #57717f}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #91e7dc;outline-offset:2px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.filebtn{display:inline-block;padding:11px 16px;border-radius:7px;background:#243b49;border:1px solid #57717f;cursor:pointer;font-weight:600}.filebtn input{display:none}
@@ -34,7 +34,7 @@ button{padding:11px 16px;border:0;border-radius:7px;font:inherit;font-weight:600
 @media(max-width:860px){.col{display:contents}main{display:flex;flex-direction:column;gap:12px}#step-bar{order:-1}#safety{order:0}#board{order:1}#photo-step{order:2}#ai{order:3}#confirm{order:4}#reading{order:5}#summary{order:6}#results{order:7}#error{order:8}main[data-status=SUMMARY] #results{order:5}#reading-grid{grid-template-columns:1fr}#dial{width:100%;max-width:340px}}
 
 </style></head><body>
-<header><div><h1>Photo to probe guide</h1><small class="muted" id="mode-note"></small></div><span class="badge">MANUAL MODE · EXPERIMENTAL · UNPLUGGED CHECKS ONLY</span></header>
+<header><div><h1>Photo to probe guide</h1><small class="muted" id="mode-note"></small></div><span class="badge">MANUAL MODE · EXPERIMENTAL · UNPLUGGED CHECKS ONLY</span><span class="badge sim" id="sim-badge" hidden>SIMULATED DEMO · NOT A REAL BOARD</span></header>
 <main id="main" data-status="">
 <section class="card" id="step-bar" hidden><p id="advance-banner" class="banner" role="status" aria-live="polite" hidden></p><h2 id="step-title"></h2></section>
 <div class="col" id="left">

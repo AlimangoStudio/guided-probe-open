@@ -45,7 +45,10 @@ def raw_to_view(x,y,orientation):
     if not 0<=x<=1 or not 0<=y<=1 or orientation not in range(1,9):raise Rejected('Invalid original-image coordinate')
     return {1:(x,y),2:(1-x,y),3:(1-x,1-y),4:(x,1-y),5:(y,x),6:(1-y,x),7:(1-y,1-x),8:(y,1-x)}[orientation]
 
-def store_original(data,directory,filename='original'):
+PHOTO_SOURCES=('FILE_UPLOAD','CAMERA_STILL')
+
+def store_original(data,directory,filename='original',source='FILE_UPLOAD'):
+    if source not in PHOTO_SOURCES:raise Rejected('Unknown photo source')
     view=decode_original(data);directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
     ext='.jpg' if view.original_format=='JPEG' else '.png';path=directory/(view.original_sha256+ext)
     if path.exists():
@@ -53,7 +56,7 @@ def store_original(data,directory,filename='original'):
     else:path.write_bytes(data)
     manifest=view.manifest()|{'file':path.name,'source_filename':Path(filename).name[:200],
                            'coordinate_frame':'EXIF_ORIENTED_ORIGINAL_VIEW_NORMALIZED',
-                           'original_bytes_preserved':True,'AI_generated_or_reconstructed':False}
+                           'original_bytes_preserved':True,'AI_generated_or_reconstructed':False,'capture_source':source}
     (directory/(view.original_sha256+'.json')).write_text(json.dumps(manifest,indent=2),encoding='utf-8')
     return path,manifest
 

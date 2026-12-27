@@ -1,0 +1,22 @@
+{
+  "_note": "Example built in the documented Responses API shape for an offline test. It is NOT a recorded live call.",
+  "id": "resp_example",
+  "object": "response",
+  "status": "completed",
+  "model": "gpt-6.3-astra",
+  "output": [
+    {
+      "type": "message",
+      "id": "msg_example",
+      "status": "completed",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "text": "{\"checks\": [{\"id\": \"fuse\", \"title\": \"Is the fuse still good?\", \"part\": \"the fuse F1\", \"why\": \"Measuring continuity across the fuse shows whether it still connects the wall input to the rest of the charger.\", \"meter_setup\": {\"dial\": \"continuity\", \"red_socket\": \"VΩ\", \"black_socket\": \"COM\"}, \"red\": {\"x\": 0.1583, \"y\": 0.3125, \"label\": \"left end of fuse F1\"}, \"black\": {\"x\": 0.275, \"y\": 0.3125, \"label\": \"right end of fuse F1\"}, \"expected\": {\"min\": 0, \"max\": 5, \"unit\": \"OHM\", \"ol_is_pass\": false}, \"expected_text\": \"The meter beeps and shows a small number, under 5.\", \"power_state\": \"unplugged\", \"confidence\": 0.9, \"if_pass\": \"The fuse is fine. Go on to the next check.\", \"if_fail\": \"The fuse is blown. A fuse rarely blows on its own: something after it usually shorted first, so finish the other checks before replacing it.\", \"repair\": \"through_hole_soldering\", \"part_marker\": {\"x\": 0.2167, \"y\": 0.3125, \"label\": \"fuse F1\"}}, {\"id\": \"output-live\", \"title\": \"Check the output voltage\", \"part\": \"a part on the USB-C output side\", \"why\": \"Measuring the output with the charger plugged in shows whether it makes 5 volts.\", \"meter_setup\": {\"dial\": \"resistance\", \"red_socket\": \"VΩ\", \"black_socket\": \"COM\"}, \"red\": {\"x\": 0.88, \"y\": 0.4125, \"label\": \"VBUS pad\"}, \"black\": {\"x\": 0.88, \"y\": 0.5875, \"label\": \"GND pad\"}, \"expected\": {\"min\": 100, \"max\": 1000, \"unit\": \"OHM\", \"ol_is_pass\": false}, \"expected_text\": \"A number above 100 or OL is good.\", \"power_state\": \"unplugged\", \"confidence\": 0.75, \"if_pass\": \"Plug it in and read the output.\", \"if_fail\": \"A very low number means the output side is shorted, usually a small output capacitor or the output switch.\", \"repair\": \"small_parts_soldering\", \"part_marker\": null}], \"bulk_capacitor\": {\"red\": {\"x\": 0.2, \"y\": 0.69, \"label\": \"+ leg of C1\"}, \"black\": {\"x\": 0.35, \"y\": 0.69, \"label\": \"- leg of C1\"}}}"
+        }
+      ]
+    }
+  ]
+}

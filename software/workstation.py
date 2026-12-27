@@ -276,20 +276,54 @@ def overlay_svg(photo: Path, plan: ProbePlan, width: int, height: int) -> str:
     return "\n".join(parts)
 
 
-def record_measurement(path: Path, plan: ProbePlan, readings: list[Reading], value: float, *, step_metadata=None, execution=None):
+READING_SOURCES = ("INSTRUMENT", "TYPED_BY_USER")
+
+
+def record_measurement(path: Path, plan: ProbePlan, readings: list[Reading], value: float | None, *, step_metadata=None, execution=None,
+                       source="INSTRUMENT", overload_within=False):
+    """One record shape for every reading source.
+
+    INSTRUMENT: fresh contact-verified readings from a connected instrument.
+    TYPED_BY_USER: manual mode; one value the person read from a hand-held
+    meter and typed. value None with status OVERLOAD means the meter showed
+    OL (or "1"); overload_within says whether OL is the expected answer.
+    """
     plan.validate()
-    if not readings or not math.isfinite(value):
-        raise Rejected("Missing evidence")
-    if any((r.target, r.mode, r.unit, r.simulated, r.status, r.contact) !=
-           (plan.target, plan.mode, plan.unit, plan.simulated, "OK", "VERIFIED")
-           or not math.isfinite(r.value) or not math.isfinite(r.timestamp) for r in readings):
-        raise Rejected("Reading evidence differs from plan or is invalid")
+    if source not in READING_SOURCES:
+        raise Rejected("Unknown reading source")
+    if source == "INSTRUMENT":
+        if not readings or value is None or not math.isfinite(value):
+            raise Rejected("Missing evidence")
+        if any((r.target, r.mode, r.unit, r.simulated, r.status, r.contact) !=
+               (plan.target, plan.mode, plan.unit, plan.simulated, "OK", "VERIFIED")
+               or not math.isfinite(r.value) or not math.isfinite(r.timestamp) for r in readings):
+            raise Rejected("Reading evidence differs from plan or is invalid")
+        interpretation = "WITHIN_EXPECTED" if plan.expected_min <= value <= plan.expected_max else "OUTSIDE_EXPECTED"
+    else:
+        if len(readings) != 1:
+            raise Rejected("A typed result is exactly one reading")
+        r = readings[0]
+        if ((r.target, r.mode, r.unit, r.simulated, r.contact) !=
+                (plan.target, plan.mode, plan.unit, plan.simulated, "USER_REPORTED")
+                or not math.isfinite(r.timestamp)):
+            raise Rejected("Typed reading differs from plan or is invalid")
+        if r.status == "OVERLOAD":
+            if value is not None or r.value is not None:
+                raise Rejected("An OL reading carries no number")
+            interpretation = "WITHIN_EXPECTED" if overload_within else "OUTSIDE_EXPECTED"
+        elif r.status == "OK":
+            if (value is None or isinstance(value, bool) or not math.isfinite(value) or r.value != value):
+                raise Rejected("Typed value missing or not finite")
+            interpretation = "WITHIN_EXPECTED" if plan.expected_min <= value <= plan.expected_max else "OUTSIDE_EXPECTED"
+        else:
+            raise Rejected("Unsupported typed reading status")
     if step_metadata is not None:
         from learning import validate_why
         validate_why(step_metadata.get('why_this_test'))
     entry = {"schema": 2, "verification": "SIMULATED" if plan.simulated else "UNVERIFIED_PHYSICAL",
+             "source": source,
              "plan": asdict(plan), "value": value, "readings": [asdict(r) for r in readings],
-             "interpretation": "WITHIN_EXPECTED" if plan.expected_min <= value <= plan.expected_max else "OUTSIDE_EXPECTED",
+             "interpretation": interpretation,
              "diagnosis": None}
     if step_metadata is not None:entry['diagnostic_step']=dict(step_metadata)
     if execution is not None:entry['execution']=dict(execution)

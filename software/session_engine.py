@@ -2,7 +2,7 @@
 from dataclasses import dataclass, asdict
 from pathlib import Path
 import time, math,json,threading,functools,xml.etree.ElementTree as ET
-from workstation import ProbePlan, Point, Rejected, StableWindow, admit, record_measurement, overlay_svg
+from workstation import ProbePlan, Point, Rejected, StableWindow, admit, record_measurement, overlay_svg, Reading, Capabilities
 from learning import validate_step,metadata,validate_why
 from control_model import ControlAuthority
 from planning import Sequence
@@ -28,6 +28,17 @@ class Step:
     instrument_id:str='meter'
     requested_range:str|float='AUTO'
     requires:tuple[str,...]=()
+    overload_within:bool=False # manual mode: an OL screen is the expected answer
+
+TYPED_MODES=('CONT','RES','DIOD','VOLT:DC')
+
+class HandHeldMeter:
+    """Placeholder for manual mode: the person reads the meter and types the result.
+
+    It exposes no functions, so nothing can be configured or switched through it.
+    """
+    capabilities=Capabilities('HAND_HELD_METER_TYPED_BY_USER',frozenset())
+    def abort(self):pass
 
 class Session:
     def __init__(self,steps,photo,width,height,instrument,records,*,clock=time.monotonic):
@@ -222,7 +233,7 @@ class Session:
             else:
                 entry={'schema':2,'record_kind':'MANUAL_MEASUREMENT','verification':'SIMULATED' if p.simulated else 'UNVERIFIED_PHYSICAL',
                        'value':stable,'unit':p.unit,'readings':[asdict(r) for r in self.window.samples],
-                       'execution':self.execution(),'diagnostic_step':None,'probe_points_verified':False,'interpretation':'UNASSESSED_MANUAL','diagnosis':None}
+                       'source':'INSTRUMENT','execution':self.execution(),'diagnostic_step':None,'probe_points_verified':False,'interpretation':'UNASSESSED_MANUAL','diagnosis':None}
                 self.records.parent.mkdir(parents=True,exist_ok=True)
                 with self.records.open('a',encoding='utf-8') as stream:stream.write(json.dumps(entry,allow_nan=False)+'\n')
             self.history.append({'step':step.id if self.linked_step() else 'Manual measurement','value':stable,'unit':p.unit,'interpretation':entry['interpretation'],'simulated':p.simulated,'operating_mode':self.control.mode,'plan_revision':self.sequence.revision})
@@ -234,6 +245,55 @@ class Session:
             if nxt is None:self.status='COMPLETE'
             else:self._enter(nxt)
         except Exception as exc:self.fail(exc)
+    # Manual mode: the same steps and records, with the reading typed by the person.
+    # The PC commands no instrument here, so instrument admission (admit/configure)
+    # does not apply; only unpowered checks are allowed. Later an instrument adapter
+    # can feed the same steps with source INSTRUMENT.
+    @synchronized
+    def begin_typed(self):
+        if self.review_photo is not None:raise Rejected('Imported photograph needs confirmed probe points')
+        if self.status!='READY':raise Rejected('Typed readings start from READY')
+        for s in self.steps.values():
+            validate_step(s)
+            # SIMULATED: the photo guide's demo (drawn board, fixture answers); its records then say SIMULATED.
+            if s.power_state not in ('UNPOWERED','SIMULATED') or s.plan.mode not in TYPED_MODES:raise Rejected('Manual typed mode allows unpowered checks only')
+        self.control.abort();self.typed_seq=getattr(self,'typed_seq',0)
+        self.current=self.sequence.recommended
+        self.status='AWAITING_TYPED_READING' if self.current else 'COMPLETE'
+    @synchronized
+    def submit_typed_reading(self,step_id,value,*,overload=False):
+        if self.status!='AWAITING_TYPED_READING' or step_id!=self.current:raise Rejected('Type the result for the current check')
+        if not self.sequence.available(step_id):raise Rejected('Test prerequisites are missing, skipped or invalidated')
+        step=self.steps[step_id];validate_step(step);p=step.plan
+        overlay_svg(self.photo,p,self.width,self.height) # markers still bound to this photo
+        if overload:value=None
+        elif isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value):raise Rejected('Type a number or choose OL')
+        self.typed_seq+=1
+        reading=Reading(self.typed_seq,p.target,p.mode,None if overload else float(value),p.unit,self.clock(),
+                        status='OVERLOAD' if overload else 'OK',contact='USER_REPORTED',simulated=p.simulated)
+        execution={'operating_mode':'MANUAL_TYPED','control_revision':self.control.revision,'plan_revision':self.sequence.revision,'origin':'USER','setting':None,'attempt':getattr(self,'attempt',1)}
+        entry=record_measurement(self.records,p,[reading],None if overload else float(value),step_metadata=metadata(step),
+                                 execution=execution,source='TYPED_BY_USER',overload_within=step.overload_within)
+        self.value=entry['value']
+        self.history.append({'step':step.id,'value':entry['value'],'overload':overload,'unit':p.unit,'interpretation':entry['interpretation'],
+                             'simulated':p.simulated,'operating_mode':'MANUAL_TYPED','source':'TYPED_BY_USER','plan_revision':self.sequence.revision})
+        self.sequence.record(step.id,entry)
+        nxt=self.sequence.recommended
+        if nxt is None:self.status='COMPLETE'
+        else:self.current=nxt
+        return entry
+    @synchronized
+    def retype(self,step_id):
+        if self.status not in ('AWAITING_TYPED_READING','COMPLETE') or step_id not in self.steps:raise Rejected('Nothing to type again')
+        self._revision_event(self.sequence.revise('RETEST',step_id,preferred=step_id))
+        self.current=step_id;self.status='AWAITING_TYPED_READING'
+    @synchronized
+    def skip_typed(self,step_id):
+        if self.status!='AWAITING_TYPED_READING' or step_id!=self.current:raise Rejected('Only the current check can be skipped')
+        self._revision_event(self.sequence.revise('SKIP',step_id))
+        nxt=self.sequence.recommended
+        if nxt is None:self.status='COMPLETE'
+        else:self.current=nxt
     @synchronized
     def state(self):
         s=self.steps[self.current or self.first]

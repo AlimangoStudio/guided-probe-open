@@ -11,6 +11,8 @@ def main():
              'guided-probe-publication-20261208',py,'-m','unittest','discover','-s','software','-v']),
           ('javascript-selection',['node','software/visual/test_selection.cjs']),
           ('javascript-syntax',['node','--check','software/visual/app.js']),
+          ('javascript-guide',['node','software/visual/test_guide.cjs']),
+          ('javascript-guide-syntax',['node','--check','software/visual/guide.js']),
           ('javascript-evidence',['node','software/visual/test_evidence.cjs']),
           ('javascript-evidence-syntax',['node','--check','software/visual/evidence.js']),
           ('javascript-camera-fixture-syntax',['node','--check','software/visual/browser_checks/evidence_setup.js']),
